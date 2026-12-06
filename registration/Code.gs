@@ -48,6 +48,13 @@ function doGet(e) {
       .addMetaTag("viewport", "width=device-width, initial-scale=1");
   }
 
+  if (String(params.page || "").toLowerCase() === "sports") {
+    return HtmlService.createHtmlOutputFromFile("Sports")
+      .setTitle("Sports Registration | SYMPHYSIS'26")
+      .addMetaTag("viewport", "width=device-width, initial-scale=1")
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
+
   return HtmlService.createHtmlOutputFromFile("Index")
     .setTitle("Basic Registration for SYMPHYSIS'26")
     .addMetaTag("viewport", "width=device-width, initial-scale=1")
@@ -366,4 +373,81 @@ function assertDeploymentUrl_() {
       ". Do not run setup until the deployment IDs match."
     );
   }
+}
+
+
+/* SPORTS REGISTRATION: independent tab; existing basic-registration rows are preserved. */
+const SPORTS_CONFIG = Object.freeze({
+  tabName: "Sports Registrations",
+  headers: ["BR Number","Timestamp (IST)","Sport","Registration Type","Gender Category","Captain / Participant","Captain Roll No.","Captain Batch","Captain Contact","Captain Email","Team Players (JSON)","Approval Status"],
+  individualSports: ["Table Tennis","Badminton","Athletics","Carrom","Chess"],
+  teamSports: ["Cricket","Football","Volleyball","Kabaddi","Tug of War","Kho-Kho","Throwball","E-Sports","Chess"]
+});
+
+function verifyBrNumber(brNumber) {
+  const br=String(brNumber||"").trim().toUpperCase();
+  if(!/^SY26-BR-[A-F0-9]{8}$/.test(br)) return {valid:false,message:"Enter a valid SY26 BR number."};
+  const ss=getSpreadsheet_();
+  if(!ss) return {valid:false,message:"Registration database is not available. Contact the organisers."};
+  const sheet=ss.getSheetByName(CONFIG.sheetTabName);
+  if(!sheet||sheet.getLastRow()<2) return {valid:false,message:"No basic registrations were found yet."};
+  const found=sheet.createTextFinder(br).matchEntireCell(true).findNext();
+  if(!found||found.getColumn()!==1) return {valid:false,message:"BR number not found. Check the number and try again."};
+  const row=sheet.getRange(found.getRow(),1,1,CONFIG.headers.length).getDisplayValues()[0];
+  return {valid:true,participant:{brNumber:row[0],name:row[2],batch:row[3],rollNo:row[4],email:row[5],contact:row[6]}};
+}
+
+function submitSportsRegistration(data) {
+  if(!data||typeof data!=="object") throw new Error("Please complete the sports registration.");
+  const br=String(data.brNumber||"").trim().toUpperCase();
+  const verified=verifyBrNumber(br);
+  if(!verified.valid) throw new Error(verified.message);
+  if(!Array.isArray(data.entries)||!data.entries.length||data.entries.length>12) throw new Error("Select at least one sport (maximum 12).");
+  const person=verified.participant,seen={};
+  const entries=data.entries.map(function(entry) {
+    const sport=String(entry.sport||"").trim(),type=String(entry.type||"").trim().toLowerCase(),gender=String(entry.gender||"").trim();
+    const entryKey=sport+"|"+type;
+    if(seen[entryKey]) throw new Error("A registration type has been selected more than once for "+sport+".");
+    seen[entryKey]=true;
+    if(SPORTS_CONFIG.individualSports.indexOf(sport)<0&&SPORTS_CONFIG.teamSports.indexOf(sport)<0) throw new Error("Invalid sport selected.");
+    if(type==="individual"&&SPORTS_CONFIG.individualSports.indexOf(sport)<0) throw new Error(sport+" is not available under Individual Sports.");
+    if(type==="team"&&SPORTS_CONFIG.teamSports.indexOf(sport)<0) throw new Error(sport+" is not available under Team Sports.");
+    if(type!=="individual"&&type!=="team") throw new Error("Choose Individual or Team for "+sport+".");
+    if(["Boys","Girls"].indexOf(gender)<0&&!(type==="team"&&gender==="Mixed")) throw new Error("Choose a valid gender category for "+sport+".");
+    let players=[];
+    if(type==="team") {
+      if(!Array.isArray(entry.players)||entry.players.length<1||entry.players.length>60) throw new Error("Enter the team roster for "+sport+".");
+      players=entry.players.map(function(player) {
+        const p={name:String(player.name||"").trim().replace(/\\s+/g," "),batch:String(player.batch||"").trim(),rollNo:String(player.rollNo||"").trim(),contact:String(player.contact||"").replace(/[^0-9+]/g,"")};
+        if(!p.name||p.name.length>100||!p.batch||p.batch.length>30||!p.rollNo||p.rollNo.length>40||!/^\\+?[0-9]{10,13}$/.test(p.contact)) throw new Error("Complete name, batch, roll number and valid contact for every team member in "+sport+".");
+        return p;
+      });
+      if(players[0].name.toLowerCase()!==person.name.toLowerCase()||players[0].rollNo.toLowerCase()!==person.rollNo.toLowerCase()) throw new Error("The verified BR holder must be listed as the team captain/first player for "+sport+".");
+    }
+    return {sport:sport,type:type,gender:gender,players:players};
+  });
+
+  const lock=LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss=getSpreadsheet_();
+    if(!ss) throw new Error("Registration database is unavailable.");
+    let sheet=ss.getSheetByName(SPORTS_CONFIG.tabName);
+    if(!sheet) {
+      sheet=ss.insertSheet(SPORTS_CONFIG.tabName);
+      sheet.getRange(1,1,1,SPORTS_CONFIG.headers.length).setValues([SPORTS_CONFIG.headers]);
+      sheet.setFrozenRows(1);
+    }
+    const existing=sheet.getLastRow()>1?sheet.getRange(2,1,sheet.getLastRow()-1,4).getDisplayValues():[];
+    entries.forEach(function(entry) {
+      const registrationType=entry.type==="team"?"Team":"Individual";
+      if(existing.some(function(row){return row[0]===br&&row[2]===entry.sport&&row[3]===registrationType;})) throw new Error("Your BR is already registered for "+entry.sport+" ("+registrationType+"). Contact the sports head if you need a correction.");
+    });
+    const timestamp=Utilities.formatDate(new Date(),CONFIG.timezone,"dd-MMM-yyyy HH:mm:ss");
+    const rows=entries.map(function(entry) {
+      return [safeSheetValue_(br),timestamp,safeSheetValue_(entry.sport),entry.type==="team"?"Team":"Individual",entry.gender,safeSheetValue_(person.name),safeSheetValue_(person.rollNo),safeSheetValue_(person.batch),safeSheetValue_(person.contact),safeSheetValue_(person.email),entry.type==="team"?JSON.stringify(entry.players):"","Approved"];
+    });
+    sheet.getRange(sheet.getLastRow()+1,1,rows.length,SPORTS_CONFIG.headers.length).setValues(rows);
+    return {success:true,count:rows.length,sports:entries.map(function(e){return e.sport;}),status:"Approved"};
+  } finally { lock.releaseLock(); }
 }
