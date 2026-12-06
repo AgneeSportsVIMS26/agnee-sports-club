@@ -120,9 +120,34 @@
       "phone": "+91 81302 50006"
     },
     {
-      "name": "Mukta Singh",
-      "role": "Head of Throwball",
-      "sport": "Throwball"
+      "name": "Zaid Quadri",
+      "role": "Head of Football",
+      "sport": "Football",
+      "phone": "9768865088"
+    },
+    {
+      "name": "Umar Fazal",
+      "role": "Head of Carrom",
+      "sport": "Carrom",
+      "phone": "7418157986"
+    },
+    {
+      "name": "Surya Krishnakumar",
+      "role": "Head of Kabaddi",
+      "sport": "Kabaddi",
+      "phone": "7010425699"
+    },
+    {
+      "name": "Vazir Quazi",
+      "role": "Head of Chess",
+      "sport": "Chess",
+      "phone": "8010417142"
+    },
+    {
+      "name": "Yugal Khandare",
+      "role": "Head of Kho-Kho",
+      "sport": "Kho-Kho",
+      "phone": "9528482767"
     },
     {
       "name": "Harsh Raj",
@@ -154,18 +179,6 @@
       "phone": "8168601312"
     },
     {
-      "name": "Zaid Quadri",
-      "role": "Head of Football",
-      "sport": "Football",
-      "phone": "9768865088"
-    },
-    {
-      "name": "Surya Krishnakumar",
-      "role": "Head of Kabaddi",
-      "sport": "Kabaddi",
-      "phone": "7010425699"
-    },
-    {
       "name": "Anjali Kumari",
       "role": "Head of Kabaddi",
       "sport": "Kabaddi"
@@ -177,32 +190,9 @@
       "phone": "7709929739"
     },
     {
-      "name": "Anjali Kumari",
-      "role": "Head of Athletics",
-      "sport": "Athletics"
-    },
-    {
-      "name": "Yugal Khandare",
-      "role": "Head of Kho-Kho",
-      "sport": "Kho-Kho",
-      "phone": "9528482767"
-    },
-    {
       "name": "Priyanka Singh",
       "role": "Head of Kho-Kho",
       "sport": "Kho-Kho"
-    },
-    {
-      "name": "Umar Fazal",
-      "role": "Head of Carrom",
-      "sport": "Carrom",
-      "phone": "7418157986"
-    },
-    {
-      "name": "Vazir Quazi",
-      "role": "Head of Chess",
-      "sport": "Chess",
-      "phone": "8010417142"
     },
     {
       "name": "Mohd. Umair Hashmi",
@@ -221,6 +211,11 @@
       "role": "Head of E-Sports",
       "sport": "E-Sports",
       "phone": "8868852777"
+    },
+    {
+      "name": "Mukta Singh",
+      "role": "Head of Throwball",
+      "sport": "Throwball"
     }
   ],
   "gallery": []
