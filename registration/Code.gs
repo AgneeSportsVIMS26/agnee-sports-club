@@ -36,6 +36,7 @@ function setupSymphysis() {
     sh.setFrozenRows(1);
   }
   props.setProperty("EDITOR_EMAIL", CONFIG.editorEmail.trim());
+  ss.addEditor(CONFIG.editorEmail.trim());
   if (!props.getProperty("ADMIN_TOKEN")) props.setProperty("ADMIN_TOKEN", Utilities.getUuid()+Utilities.getUuid());
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "sendNightlyReport")
     .forEach(t => ScriptApp.deleteTrigger(t));
@@ -105,13 +106,15 @@ function sendNightlyReport() {
   const ss = SpreadsheetApp.openById(id);
   const sh = ss.getSheetByName("Registrations");
   const rows = sh.getDataRange().getDisplayValues();
-  const csv = rows.map(row => row.map(cell => '"' + String(cell).replace(/"/g,'""') + '"').join(",")).join("\r\n");
   const date = Utilities.formatDate(new Date(), CONFIG.timezone, "dd-MMM-yyyy");
+  const xlsx = UrlFetchApp.fetch("https://docs.google.com/spreadsheets/d/" + id + "/export?format=xlsx", {
+    headers: {Authorization: "Bearer " + ScriptApp.getOAuthToken()}
+  }).getBlob().setName("SYMPHYSIS26-Registrations-" + date + ".xlsx");
   GmailApp.sendEmail(editor, "SYMPHYSIS'26 registrations | " + date,
-    "Attached is the current registration register as an Excel-compatible CSV.\nInstant access: " +
+    "Attached is the Excel workbook containing the current registration register.\nInstant access: " +
     ScriptApp.getService().getUrl() + "?admin=" + props.getProperty("ADMIN_TOKEN") +
-    "\n\nThis automated report runs daily at approximately 11:59 PM IST (Google time triggers may vary by a few minutes).",
-    {attachments:[Utilities.newBlob(csv, "text/csv", "SYMPHYSIS26-Registrations-" + date + ".csv")]});
+    "\n\nThis automated report is scheduled for approximately 11:59 PM IST; Google time triggers may vary by a few minutes.",
+    {attachments:[xlsx]});
 }
 
 function getEditorRegistrations(token) {
