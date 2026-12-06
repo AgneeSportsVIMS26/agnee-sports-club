@@ -1,0 +1,77 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+content:
+  - name: site_content
+    label: Website content
+    type: file
+    path: data/site-content.json
+    fields:
+      - name: site
+        label: Homepage and About
+        type: object
+        fields:
+          - { name: announcement, label: Top announcement, type: string }
+          - { name: heroHeading, label: Main headline, type: string }
+          - { name: heroLead, label: Main introduction, type: text }
+          - { name: heroImage, label: Homepage background photo, type: image }
+          - { name: aboutHeading, label: About heading, type: string }
+          - { name: aboutLead, label: About introduction, type: text }
+          - { name: aboutParagraphs, label: About paragraphs, type: text, list: true }
+          - { name: contactEmail, label: Official contact email, type: string }
+      - name: sports
+        label: Sports
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Sport name, type: string, required: true }
+          - { name: category, label: Category, type: select, options: { values: [team, individual] } }
+          - { name: tagline, label: Short description, type: string }
+          - { name: image, label: Sport photo, type: image }
+          - { name: enabled, label: Show on website, type: boolean }
+          - { name: featured, label: Feature this sport, type: boolean }
+      - name: events
+        label: Events and announcements
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Event title, type: string, required: true }
+          - { name: date, label: Event date, type: date }
+          - { name: status, label: Status, type: select, options: { values: [upcoming, registration-open, completed, postponed] } }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Event photo, type: image }
+          - { name: location, label: Venue, type: string }
+      - name: results
+        label: Fixtures and results
+        type: object
+        list: true
+        fields:
+          - { name: sport, label: Sport, type: string }
+          - { name: event, label: Match or event, type: string }
+          - { name: date, label: Date, type: date }
+          - { name: teamA, label: First team, type: string }
+          - { name: scoreA, label: First score, type: string }
+          - { name: teamB, label: Second team, type: string }
+          - { name: scoreB, label: Second score, type: string }
+          - { name: status, label: Status, type: string }
+      - name: teams
+        label: Committee and team members
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: role, label: Role or position, type: string }
+          - { name: sport, label: Sport or department, type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: bio, label: Short introduction, type: text }
+      - name: gallery
+        label: Photo gallery
+        type: object
+        list: true
+        fields:
+          - { name: caption, label: Caption, type: string }
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: alt, label: Image description, type: string }
+settings:
+  content:
+    merge: true
