@@ -7,11 +7,12 @@ Public website: https://agneesportsvims26.github.io/agnee-sports-club/
 The website now includes a visual editor configuration powered by [Pages CMS](https://pagescms.org/).
 
 1. Open the admin page: https://agneesportsvims26.github.io/agnee-sports-club/admin.html
-2. Choose **Open Website Editor**.
-3. Sign in with the GitHub account that has write access to this repository.
-4. Open **Website content** to edit homepage text, sports, events, scores, committee/team members and gallery.
-5. Open the media library to upload approved photos. You can drag photos from your computer into the media pane or an image field.
-6. Save. Pages CMS commits the update to GitHub; GitHub Pages publishes it after deployment completes.
+2. Sign in with GitHub.
+3. Install/authorize the Pages CMS GitHub App for the AGNEE organization.
+4. Select **agnee-sports-club** from the repository list.
+5. Open **Website content** to edit homepage text, sports, events, scores, committee/team members and gallery.
+6. Open the media library to upload approved photos. You can drag photos from your computer into the media pane or an image field.
+7. Save. Pages CMS commits the update to GitHub; GitHub Pages publishes it after deployment completes.
 
 The CMS edits the file `data/site-content.json`. Its fields are described in `.pages.yml`. Uploaded photos are stored in `assets/uploads/`.
 
