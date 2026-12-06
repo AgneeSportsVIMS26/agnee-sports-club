@@ -402,7 +402,7 @@ function submitSportsRegistration(data) {
   const br=String(data.brNumber||"").trim().toUpperCase();
   const verified=verifyBrNumber(br);
   if(!verified.valid) throw new Error(verified.message);
-  if(!Array.isArray(data.entries)||!data.entries.length||data.entries.length>12) throw new Error("Select at least one sport (maximum 12).");
+  if(!Array.isArray(data.entries)||!data.entries.length||data.entries.length>14) throw new Error("Select at least one sport (maximum 14).");
   const person=verified.participant,seen={};
   const entries=data.entries.map(function(entry) {
     const sport=String(entry.sport||"").trim(),type=String(entry.type||"").trim().toLowerCase(),gender=String(entry.gender||"").trim();
