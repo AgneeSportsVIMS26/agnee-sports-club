@@ -29,6 +29,16 @@ jobs:
         with:
           enablement: true
 
+      - name: Clear any stale custom domain
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.repos.updatePages({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              cname: null
+            });
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
