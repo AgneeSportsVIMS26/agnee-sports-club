@@ -27,7 +27,7 @@ The CMS edits the file `data/site-content.json`. Its fields are described in `.p
 
 ## Important operational notes
 
-- Keep the website repository private to trusted maintainers? The public site can remain public, but never put passwords, API keys, private student records or confidential information in this repository.
+- The public website repository may remain public, but give write access only to trusted maintainers. Never put passwords, API keys, private student records or confidential information in this repository.
 - Admin access is controlled by GitHub repository permissions. Do not share your GitHub password. Give write access only to trusted editors.
 - Only upload photos that AGNEE/VIMS is authorised to publish, with the necessary consent.
 - The current student interest form is **not connected to online storage**. It does not create a registration record or send data to a database. Do not advertise it as a completed online registration until an approved form service/backend and privacy notice are configured.
