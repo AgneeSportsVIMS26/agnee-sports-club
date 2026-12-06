@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: agnee-pages-deploy
   cancel-in-progress: true
 
 jobs:
@@ -32,8 +32,11 @@ jobs:
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
+          name: agnee-static-site
           path: .
 
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: agnee-static-site
