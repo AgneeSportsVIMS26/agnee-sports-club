@@ -115,110 +115,110 @@
   "teams": [
     {
       "name": "Ayush Mathur",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Volleyball",
       "phone": "+91 81302 50006"
     },
     {
       "name": "Mukta Singh",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Throwball"
     },
     {
       "name": "Harsh Raj",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Badminton",
       "phone": "9910732607"
     },
     {
       "name": "Vandita Shekhar",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Badminton"
     },
     {
       "name": "Pushpender Singh",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Cricket",
       "phone": "8287745568"
     },
     {
       "name": "Rajat Verma",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Cricket",
       "phone": "8299325628"
     },
     {
       "name": "Bhupender Singh",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Table Tennis",
       "phone": "8168601312"
     },
     {
       "name": "Zaid Quadri",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Football",
       "phone": "9768865088"
     },
     {
       "name": "Surya Krishnakumar",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Kabaddi",
       "phone": "7010425699"
     },
     {
       "name": "Anjali Kumari",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Kabaddi"
     },
     {
       "name": "Mihir Dhawale",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Athletics",
       "phone": "7709929739"
     },
     {
       "name": "Anjali Kumari",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Athletics"
     },
     {
       "name": "Yugal Khandare",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Kho-Kho",
       "phone": "9528482767"
     },
     {
       "name": "Priyanka Singh",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Kho-Kho"
     },
     {
       "name": "Umar Fazal",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Carrom",
       "phone": "7418157986"
     },
     {
       "name": "Vazir Quazi",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Chess",
       "phone": "8010417142"
     },
     {
       "name": "Mohd. Umair Hashmi",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "Tug of War",
       "phone": "9520238386"
     },
     {
       "name": "Ram Chandra",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "E-Sports",
       "phone": "9949785017"
     },
     {
       "name": "Akash Alam",
-      "role": "Sport Coordinator",
+      "role": "Head of Sport",
       "sport": "E-Sports",
       "phone": "8868852777"
     }
