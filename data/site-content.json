@@ -1,0 +1,101 @@
+{
+  "site": {
+    "announcement": "VIMS SPORTS CLUB / One campus. Many sports. One spirit.",
+    "heroHeading": "MORE THAN JUST A GAME.",
+    "heroLead": "A community built on passion, discipline, teamwork and the courage to play.",
+    "heroImage": "",
+    "aboutHeading": "THE SPIRIT OF AGNEE.",
+    "aboutLead": "Where future healthcare professionals find their competitive spirit.",
+    "aboutParagraphs": [
+      "AGNEE is the sports club initiative of Venkateshwara Institute of Medical Sciences, created to bring students together through the power of sport.",
+      "From the first serve to the final whistle, we believe sport builds more than strength. It builds confidence, friendships, leadership and a sense of belonging that lasts well beyond the playing field."
+    ],
+    "contactEmail": ""
+  },
+  "sports": [
+    {
+      "name": "Cricket",
+      "category": "team",
+      "tagline": "Patience. Precision. Partnership.",
+      "image": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1000&q=85",
+      "enabled": true,
+      "featured": true
+    },
+    {
+      "name": "Football",
+      "category": "team",
+      "tagline": "Move as one.",
+      "image": "https://images.unsplash.com/photo-1574629810360-7ef10b5b7b1b?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Volleyball",
+      "category": "team",
+      "tagline": "Rise. Reach. Rally.",
+      "image": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Table Tennis",
+      "category": "individual",
+      "tagline": "Fast hands. Sharp focus.",
+      "image": "https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Badminton",
+      "category": "individual",
+      "tagline": "Speed meets strategy.",
+      "image": "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Athletics",
+      "category": "individual",
+      "tagline": "Beat your own best.",
+      "image": "https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Carrom",
+      "category": "individual",
+      "tagline": "Precision wins.",
+      "image": "https://images.unsplash.com/photo-1606503153255-59d8b8b8219b?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Chess",
+      "category": "individual",
+      "tagline": "Think ahead. Play smart.",
+      "image": "https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Tug of War",
+      "category": "team",
+      "tagline": "Stronger together.",
+      "image": "https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "Kho-Kho",
+      "category": "team",
+      "tagline": "Agility. Awareness. Action.",
+      "image": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    }
+  ],
+  "events": [],
+  "results": [],
+  "teams": [],
+  "gallery": []
+}
