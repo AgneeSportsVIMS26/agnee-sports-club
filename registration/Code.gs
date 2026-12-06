@@ -83,7 +83,7 @@ function validateRegistration_(d) {
   if (!v.name || v.name.length > 100) throw new Error("Enter a valid name.");
   if (!v.batch || v.batch.length > 30) throw new Error("Enter your batch.");
   if (!v.rollNo || v.rollNo.length > 40) throw new Error("Enter your roll number.");
-  if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(v.email)) throw new Error("Enter a valid email address.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) throw new Error("Enter a valid email address.");
   if (!/^\+?[0-9]{10,13}$/.test(v.contact)) throw new Error("Enter a valid contact number.");
   if (d.terms !== true) throw new Error("Please accept the Terms & Conditions.");
   return v;
