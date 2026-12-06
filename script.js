@@ -1,83 +1,76 @@
-/*
-  AGNEE WEBSITE SETTINGS
-  1. Replace the email below with the official club email.
-  2. Save and upload this file to GitHub to publish the change.
-*/
-const AGNEE_CONTACT_EMAIL = "REPLACE-WITH-OFFICIAL-EMAIL@example.com";
-
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-menuToggle?.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-});
-
-mainNav?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    menuToggle?.setAttribute("aria-expanded", "false");
+/* AGNEE public website. Content is managed in data/site-content.json. */
+(() => {
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const imageURL = value => value ? String(value) : "";
+  const setText = (selector, value) => { const el=$(selector); if(el && value) el.textContent=value; };
+  const menuToggle=$("#menuToggle"), mainNav=$("#mainNav");
+  menuToggle?.addEventListener("click", () => {
+    const open=mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(open));
+    menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
   });
-});
+  mainNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+    mainNav.classList.remove("open"); menuToggle?.setAttribute("aria-expanded","false");
+  }));
+  const year=$("#year"); if(year) year.textContent=new Date().getFullYear();
 
-const filterButtons = document.querySelectorAll(".filter-button");
-const sportCards = [...document.querySelectorAll(".sport-card")];
-const sportSearch = document.getElementById("sportSearch");
-const sportsEmpty = document.getElementById("sportsEmpty");
-let activeFilter = "all";
-
-function updateSports() {
-  const term = (sportSearch?.value || "").trim().toLowerCase();
-  let visible = 0;
-  sportCards.forEach(card => {
-    const matchesType = activeFilter === "all" || card.dataset.type === activeFilter;
-    const matchesSearch = card.dataset.name.includes(term);
-    const show = matchesType && matchesSearch;
-    card.hidden = !show;
-    if (show) visible++;
-  });
-  if (sportsEmpty) sportsEmpty.hidden = visible !== 0;
-}
-
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    activeFilter = button.dataset.filter;
-    updateSports();
-  });
-});
-sportSearch?.addEventListener("input", updateSports);
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const joinForm = document.getElementById("joinForm");
-joinForm?.addEventListener("submit", event => {
-  event.preventDefault();
-  const formData = new FormData(joinForm);
-  const name = String(formData.get("name") || "").trim();
-  const id = String(formData.get("id") || "").trim();
-  const email = String(formData.get("email") || "").trim();
-  const sport = String(formData.get("sport") || "").trim();
-  const message = String(formData.get("message") || "").trim();
-
-  if (!name || !email || !sport) {
-    document.getElementById("formHelp").textContent = "Please complete your name, email and sport of interest.";
-    return;
+  function renderSports(sports=[]) {
+    const grid=$("#sportsGrid"); if(!grid) return;
+    const active=document.querySelector(".filter-button.active")?.dataset.filter || "all";
+    const term=($("#sportSearch")?.value || "").trim().toLowerCase();
+    const visible=sports.filter(s=>s.enabled!==false && (active==="all" || s.category===active) && (s.name||"").toLowerCase().includes(term));
+    grid.innerHTML=visible.map((s,i)=>'<article class="sport-card '+(s.featured?'sport-featured':'')+'" data-type="'+escapeHTML(s.category)+'" data-name="'+escapeHTML((s.name||"").toLowerCase())+'"><img loading="lazy" src="'+escapeHTML(imageURL(s.image))+'" alt="'+escapeHTML(s.name)+'"><div class="sport-overlay"></div><div class="sport-number">'+String(i+1).padStart(2,"0")+'</div><div class="sport-info"><span>'+escapeHTML(s.category==="team"?"TEAM SPORT":"INDIVIDUAL SPORT")+'</span><h3>'+escapeHTML((s.name||"").toUpperCase())+'</h3><p>'+escapeHTML(s.tagline)+'</p></div><span class="sport-arrow" aria-hidden="true">↗</span></article>').join("");
+    const empty=$("#sportsEmpty"); if(empty) empty.hidden=visible.length!==0;
+    document.querySelectorAll(".filter-button").forEach(b=>b.classList.toggle("active",b.dataset.filter===active));
   }
-  if (AGNEE_CONTACT_EMAIL.startsWith("REPLACE-")) {
-    document.getElementById("formHelp").textContent = "The club's official email has not been configured yet. Please contact the AGNEE team directly for now.";
-    return;
+  function renderEvents(events=[]) {
+    const section=$("#events"); if(!section || !events.length) return;
+    const e=events.filter(x=>x.status!=="hidden").sort((a,b)=>(a.date||"").localeCompare(b.date||""))[0];
+    if(!e) return;
+    const copy=$(".event-feature-copy",section), photo=$(".event-feature-image img",section);
+    if(copy) copy.innerHTML='<span class="event-label"><i></i> '+escapeHTML((e.status||"EVENT").replaceAll("-"," ").toUpperCase())+'</span><h3>'+escapeHTML(e.title||"AGNEE EVENT")+'</h3><p>'+escapeHTML(e.description||"")+(e.date?"<br><br>"+escapeHTML(e.date):"")+(e.location?" · "+escapeHTML(e.location):"")+'</p><a href="#join" class="text-link">Get involved <span>↗</span></a>';
+    if(photo && e.image) { photo.src=e.image; photo.alt=e.title||"AGNEE event"; }
+    const side=$(".section-side-copy",section); if(side) side.textContent="Confirmed events, registrations and club announcements.";
   }
+  function renderResults(results=[]) {
+    const board=$(".scoreboard"); if(!board || !results.length) return;
+    const items=results.map(r=>'<div class="score-empty"><span class="score-icon">↗</span><strong>'+escapeHTML(r.event||r.sport||"RESULT")+'</strong><p>'+escapeHTML(r.teamA||"")+' '+escapeHTML(r.scoreA||"")+' — '+escapeHTML(r.scoreB||"")+' '+escapeHTML(r.teamB||"")+(r.status?" · "+escapeHTML(r.status):"")+'</p></div>').join("");
+    const old=$(".score-empty",board); if(old) old.outerHTML=items;
+  }
+  function renderTeams(teams=[]) {
+    const host=$(".team-placeholder"); if(!host || !teams.length) return;
+    host.innerHTML=teams.map(t=>'<article class="team-person"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':escapeHTML((t.name||"A").slice(0,1).toUpperCase()))+'</div><div><h3>'+escapeHTML(t.name)+'</h3><p>'+escapeHTML(t.role||"AGNEE")+(t.sport?" · "+escapeHTML(t.sport):"")+(t.bio?"<br>"+escapeHTML(t.bio):"")+'</p></div></article>').join("");
+  }
+  function renderGallery(items=[]) {
+    const grid=$(".gallery-grid"); if(!grid || !items.length) return;
+    grid.innerHTML=items.filter(x=>x.image).slice(0,9).map((g,i)=>'<figure class="'+(i===0?'gallery-large':'')+'"><img loading="lazy" src="'+escapeHTML(g.image)+'" alt="'+escapeHTML(g.alt||g.caption||"AGNEE gallery photo")+'"><figcaption>'+escapeHTML(g.caption||"AGNEE MOMENT")+' <span>'+String(i+1).padStart(2,"0")+'</span></figcaption></figure>').join("");
+    const note=$(".gallery-disclaimer"); if(note) note.hidden=true;
+  }
+  document.querySelectorAll(".filter-button").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter-button").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active"); refreshSports();
+  }));
+  $("#sportSearch")?.addEventListener("input",refreshSports);
+  let savedSports=[];
+  function refreshSports(){renderSports(savedSports);}
+  fetch("data/site-content.json").then(response=>{if(!response.ok) throw new Error("Content unavailable"); return response.json();}).then(data=>{
+    const site=data.site||{};
+    const announcement=$(".announcement"); if(announcement && site.announcement) announcement.lastElementChild.textContent=site.announcement;
+    const h1=$(".hero h1"); if(h1 && site.heroHeading) h1.innerHTML=escapeHTML(site.heroHeading).replace(" JUST "," JUST<br><em>")+(site.heroHeading.includes("JUST")?"</em>":"");
+    setText(".hero-lead",site.heroLead);
+    if(site.heroImage) { const hero=$(".hero-image"); if(hero) hero.style.backgroundImage='url("'+imageURL(site.heroImage).replace(/["\\]/g,"")+'")'; }
+    setText(".about-section .section-title",site.aboutHeading);
+    setText(".about-section .large-copy",site.aboutLead);
+    const paragraphs=$(".about-copy"); if(paragraphs && Array.isArray(site.aboutParagraphs) && site.aboutParagraphs.length) paragraphs.querySelectorAll("p").forEach((p,i)=>{if(site.aboutParagraphs[i]) p.textContent=site.aboutParagraphs[i];});
+    savedSports=Array.isArray(data.sports)?data.sports:[]; renderSports(savedSports);
+    renderEvents(data.events); renderResults(data.results); renderTeams(data.teams); renderGallery(data.gallery);
+  }).catch(error=>console.warn("AGNEE content could not be loaded:",error));
 
-  const subject = encodeURIComponent("AGNEE Registration Interest - " + name);
-  const body = encodeURIComponent(
-    "Hello AGNEE Team,\n\nI would like to get involved with the club.\n\n" +
-    "Name: " + name + "\nStudent / Staff ID: " + (id || "Not provided") +
-    "\nEmail: " + email + "\nSport of interest: " + sport +
-    "\nMessage: " + (message || "Not provided") + "\n\nThank you."
-  );
-  window.location.href = `mailto:${AGNEE_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-  document.getElementById("formHelp").textContent = "Your email app should open with a prepared message. Review it and press Send.";
-});
+  const form=$("#joinForm");
+  form?.addEventListener("submit",event=>{
+    event.preventDefault();
+    const help=$("#formHelp");
+    if(help) help.textContent="Online registration is not connected yet. Please contact the AGNEE team through its verified official channel.";
+  });
+})();
