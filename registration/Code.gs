@@ -197,7 +197,21 @@ function sendParticipantConfirmation_(person, brNumber) {
     "E-mail ID: " + person.email + "\n" +
     "Contact No.: " + person.contact + "\n\n" +
     "Your Basic Registration Number (BR Number): " + brNumber + "\n\n" +
-    "Keep this BR number safe. Sports-specific registration details will be shared by the respective sports heads.\n\n" +
+    "Keep this BR number safe. For sport-specific queries, contact the respective Sports Head below.\n\n" +
+    "SPORTS HEADS & CONTACTS\n" +
+    "VOLLEYBALL — Ayush Mathur: +91 81302 50006\n" +
+    "THROWBALL — Mukta Singh (contact number not provided)\n" +
+    "BADMINTON — Harsh Raj: 9910732607; Vandita Shekhar (contact number not provided)\n" +
+    "CRICKET — Pushpender Singh: 8287745568; Rajat Verma: 8299325628\n" +
+    "TABLE TENNIS — Bhupender Singh: 8168601312\n" +
+    "FOOTBALL — Zaid Quadri: 9768865088\n" +
+    "KABADDI — Surya Krishnakumar: 7010425699; Anjali Kumari (contact number not provided)\n" +
+    "ATHLETICS — Mihir Dhawale: 7709929739; Anjali Kumari (contact number not provided)\n" +
+    "KHO-KHO — Yugal Khandare: 9528482767; Priyanka Singh (contact number not provided)\n" +
+    "CARROM — Umar Fazal: 7418157986\n" +
+    "CHESS — Vazir Quazi: 8010417142\n" +
+    "TUG OF WAR — Mohd. Umair Hashmi: 9520238386\n" +
+    "E-SPORTS — Ram Chandra: 9949785017; Akash Alam: 8868852777\n\n" +
     "Regards,\nAGNEE | SYMPHYSIS'26";
 
   GmailApp.sendEmail(person.email, subject, body, {
