@@ -217,7 +217,7 @@ function sendParticipantConfirmation_(person, brNumber) {
     "BADMINTON — Harsh Raj: 9910732607; Vandita Shekhar (contact number not provided)\n" +
     "CRICKET — Pushpender Singh: 8287745568; Rajat Verma: 8299325628\n" +
     "TABLE TENNIS — Bhupender Singh: 8168601312\n" +
-    "ATHLETICS — Mihir Dhawale: 7709929739; Anjali Kumari (contact number not provided)\n" +
+    "ATHLETICS — Mihir Dhawale: 7709929739\n" +
     "TUG OF WAR — Mohd. Umair Hashmi: 9520238386\n" +
     "E-SPORTS — Ram Chandra: 9949785017; Akash Alam: 8868852777\n\n" +
     "THROWBALL — Mukta Singh (contact number not provided)\n" +
