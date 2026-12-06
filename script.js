@@ -57,7 +57,7 @@
   fetch("data/site-content.json").then(response=>{if(!response.ok) throw new Error("Content unavailable"); return response.json();}).then(data=>{
     const site=data.site||{};
     const announcement=$(".announcement"); if(announcement && site.announcement) announcement.lastElementChild.textContent=site.announcement;
-    const h1=$(".hero h1"); if(h1 && site.heroHeading) h1.innerHTML=escapeHTML(site.heroHeading).replace(" JUST "," JUST<br><em>")+(site.heroHeading.includes("JUST")?"</em>":"");
+    const h1=$(".hero h1"); if(h1 && site.heroHeading) { const parts=site.heroHeading.split(" JUST "); h1.innerHTML=parts.length>1?escapeHTML(parts[0])+"<br><em>JUST "+escapeHTML(parts.slice(1).join(" JUST "))+"</em>":escapeHTML(site.heroHeading); }
     setText(".hero-lead",site.heroLead);
     if(site.heroImage) { const hero=$(".hero-image"); if(hero) hero.style.backgroundImage='url("'+imageURL(site.heroImage).replace(/["\\]/g,"")+'")'; }
     setText(".about-section .section-title",site.aboutHeading);
