@@ -54,7 +54,7 @@
   $("#sportSearch")?.addEventListener("input",refreshSports);
   let savedSports=[];
   function refreshSports(){renderSports(savedSports);}
-  fetch("data/site-content.json").then(response=>{if(!response.ok) throw new Error("Content unavailable"); return response.json();}).then(data=>{
+  fetch("data/site-content.json?v=7c23a8b", {cache:"no-store"}).then(response=>{if(!response.ok) throw new Error("Content unavailable"); return response.json();}).then(data=>{
     const site=data.site||{};
     const announcement=$(".announcement"); if(announcement && site.announcement) announcement.lastElementChild.textContent=site.announcement;
     const h1=$(".hero h1"); if(h1 && site.heroHeading) { const parts=site.heroHeading.split(" JUST "); h1.innerHTML=parts.length>1?escapeHTML(parts[0])+"<br><em>JUST "+escapeHTML(parts.slice(1).join(" JUST "))+"</em>":escapeHTML(site.heroHeading); }
