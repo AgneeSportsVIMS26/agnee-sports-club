@@ -1,51 +1,49 @@
-# AGNEE — VIMS Sports Club Website
+# AGNEE — VIMS Sports Club
 
-A responsive, modern static website for AGNEE, the sports club of Venkateshwara Institute of Medical Sciences.
+Public website: https://agneesportsvims26.github.io/agnee-sports-club/
 
-## What's included
+## Visual website administration
 
-- Responsive homepage with AGNEE branding
-- About and club values
-- Ten sports with category filters and search
-- Events and announcements section
-- Fixtures/results scoreboard placeholder
-- Teams and committee placeholder
-- Sports photo gallery
-- Student interest/registration form
-- Mobile navigation
-- Custom AGNEE SVG logo
+The website now includes a visual editor configuration powered by [Pages CMS](https://pagescms.org/).
 
-## Publish / update on GitHub Pages
+1. Open the admin page: https://agneesportsvims26.github.io/agnee-sports-club/admin.html
+2. Choose **Open Website Editor**.
+3. Sign in with the GitHub account that has write access to this repository.
+4. Open **Website content** to edit homepage text, sports, events, scores, committee/team members and gallery.
+5. Open the media library to upload approved photos. You can drag photos from your computer into the media pane or an image field.
+6. Save. Pages CMS commits the update to GitHub; GitHub Pages publishes it after deployment completes.
 
-1. Open the repository: https://github.com/AgneeSportsVIMS26/agnee-sports-club
-2. Open the `agnee-sports-club` repository's **Code** tab.
-3. Choose **Add file → Upload files**.
-4. Extract this ZIP on your computer.
-5. Open the extracted `AGNEE_VIMS_Upgraded_Website` folder.
-6. Drag the contents of that folder (the `index.html`, `styles.css`, `script.js`, `README.md` and `assets` folder) into GitHub's upload area. Upload the files and the `assets` folder; do not upload only the ZIP.
-7. Scroll down, choose **Commit changes**, and confirm.
-8. Wait a few minutes, then refresh: https://agneesportsvims26.github.io/agnee-sports-club/
+The CMS edits the file `data/site-content.json`. Its fields are described in `.pages.yml`. Uploaded photos are stored in `assets/uploads/`.
 
-GitHub will replace files with matching names and add the new `assets` folder. Keep `index.html`, `styles.css`, `script.js`, and `assets` together in the repository root.
+## What is editable
 
-## IMPORTANT: configure the registration email
+- Homepage announcement, headline, intro and background photo
+- About section copy
+- Sports list, categories, photos and visibility
+- Event announcements and dates
+- Match fixtures and results
+- Committee members, captains and profiles
+- Gallery photos and captions
 
-Open `script.js` and replace:
+## Important operational notes
 
-`REPLACE-WITH-OFFICIAL-EMAIL@example.com`
+- Keep the website repository private to trusted maintainers? The public site can remain public, but never put passwords, API keys, private student records or confidential information in this repository.
+- Admin access is controlled by GitHub repository permissions. Do not share your GitHub password. Give write access only to trusted editors.
+- Only upload photos that AGNEE/VIMS is authorised to publish, with the necessary consent.
+- The current student interest form is **not connected to online storage**. It does not create a registration record or send data to a database. Do not advertise it as a completed online registration until an approved form service/backend and privacy notice are configured.
+- No confirmed event, result, committee or captain data has been invented. Add only verified information.
+- The public site uses GitHub Pages. A custom domain is not configured.
 
-with the club's real official email address. Until this is configured, the form will not send or store registrations.
+## Developer files
 
-The form uses `mailto:`. It opens the visitor's email application with a draft; it does not save submissions to a database. To collect registrations online without relying on the visitor's email app, connect a form service or backend later.
+- `index.html` — public page
+- `styles.css` — visual design and responsive layout
+- `script.js` — navigation, search and content loading
+- `data/site-content.json` — editable website content
+- `.pages.yml` — visual editor configuration
+- `admin.html` — administrator launch page
+- `assets/agnee-logo.svg` — AGNEE logo used by the site
 
-## Before official launch
+## Local content test
 
-- Replace illustrative sports photos with approved VIMS / AGNEE photographs.
-- Add verified event dates, fixtures, results and achievements.
-- Add approved committee members, captains and contact details.
-- Confirm institutional branding permission and official spelling.
-- Add official social media links when available.
-
-## Important limitations
-
-This is a static website hosted on GitHub Pages. There is no admin dashboard, login, database, live score feed or automatic registration storage. Events, scores and team details are edited in the website files and republished through GitHub.
+The site fetches `data/site-content.json` from the same project. Keep that file and the public page in the repository. When changing image paths manually, use paths relative to the repository root, such as `assets/uploads/team-photo.jpg`.
