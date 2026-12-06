@@ -50,7 +50,8 @@ function doGet(e) {
 
   return HtmlService.createHtmlOutputFromFile("Index")
     .setTitle("Basic Registration for SYMPHYSIS'26")
-    .addMetaTag("viewport", "width=device-width, initial-scale=1");
+    .addMetaTag("viewport", "width=device-width, initial-scale=1")
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 /**
