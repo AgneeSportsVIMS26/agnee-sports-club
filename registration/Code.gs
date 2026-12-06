@@ -343,7 +343,7 @@ function assertConfiguration_() {
  */
 function assertDeploymentUrl_() {
   const deployedUrl = ScriptApp.getService().getUrl();
-  if (!deployedUrl || deployedUrl.replace(/\\/$/, "") !== CONFIG.webAppUrl.replace(/\\/$/, "")) {
+  if (!deployedUrl || deployedUrl.replace(/\/$/, "") !== CONFIG.webAppUrl.replace(/\/$/, "")) {
     throw new Error(
       "Deployment mismatch. This Apps Script project is not serving the participant portal URL configured in CONFIG.webAppUrl. " +
       "Open the Apps Script project whose deployment URL is exactly: " + CONFIG.webAppUrl +
