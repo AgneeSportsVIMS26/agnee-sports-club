@@ -1,28 +1,55 @@
-# SYMPHYSIS'26 registration portal — activation
+# SYMPHYSIS'26 registration portal — maintenance notes
 
-The registration form, BR-number workflow, participant email, Google Sheet register and private editor dashboard are prepared in the Apps Script files in this folder.
+## Current architecture
 
-**Important:** GitHub Pages is static hosting and cannot safely store participant details or send email. The public `registration/index.html` is a preview only and deliberately does not submit or store personal data. The real registration app is served by Google Apps Script.
+- The public AGNEE website is hosted on GitHub Pages.
+- `registration/index.html` is the public registration page. It embeds the Google Apps Script participant forms directly in the page.
+- Google Apps Script serves the Basic Registration form, Sports Registration form, and private editor dashboard.
+- The spreadsheet already exists and contains the existing participant records. The project has already been initially set up.
 
-## One-time setup
+## Important safety rules
 
-1. Sign in to the Google account that should own the register and send participant emails. Open https://script.google.com/ and create a new project.
-2. Copy `Code.gs` into the Apps Script code editor.
-3. Create HTML files named `Index` and `Admin`. Copy `Index.html` and `Admin.html` into them.
-4. In `Code.gs`, replace `REPLACE_WITH_EDITOR_EMAIL` with the editor's email address.
-5. Save, then choose **Deploy → New deployment → Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Deploy and approve the requested Google permissions.
-6. Open the deployed URL ending in `/exec` once. It should show the form.
-7. In the Apps Script function selector, choose `setupSymphysis` and click **Run**. Approve permissions. This creates the Google Sheet, sets the nightly email trigger and sends the editor a private instant-access dashboard link.
-8. Replace the main AGNEE website's `registration/` link with the deployed `/exec` URL. Until this is done, the GitHub Pages registration page remains a preview and does not accept registrations.
+- **Do not run `setupSymphysis()` again.** Initial setup has already been completed. Running it again can rotate the private dashboard link and recreate the nightly report trigger.
+- Do not delete, rename, clear, or recreate the existing spreadsheet or its tabs.
+- Do not share the private editor dashboard URL or admin token.
+- Do not put participant data, admin tokens, or private credentials in GitHub.
+- Sports registration email notifications are not yet configured. Keep that work on hold until the Sports Heads' email IDs are collected and confirmed.
 
-## Features prepared
+## Updating the public website
 
-- Required participant details: name, batch, roll number, email and contact number.
-- Decorum rules and required consent checkbox.
-- Unique BR number in the format `SY26-BR-XXXXXXXX`.
-- Confirmation email to the participant with all submitted details, BR number and the greeting: “You're All Set! Thanks For Being a Participant. Enjoy the Fest and be a good Sportsman.”
-- Google Sheet with all registrations.
-- Editor-only tokenised dashboard for instant access, live refresh, opening the Sheet and downloading an Excel-compatible CSV.
-- Daily CSV email to the editor, scheduled for approximately 11:59 PM IST. Google Apps Script time triggers are approximate and can run a few minutes either side of the selected time.
+1. Edit the relevant HTML, CSS, JavaScript, or JSON file in this repository.
+2. Commit the change to the `main` branch.
+3. Wait for the GitHub Pages workflow to finish successfully.
+4. Check the live website at https://agneesportsvims26.github.io/agnee-sports-club/.
 
-The editor dashboard link is a private bearer link: anyone who gets the link can view the register. Keep it confidential. Participant data is personal information; only authorised organisers should access it. Google Apps Script mail quotas apply.
+GitHub Pages changes do not automatically update the Google Apps Script deployment.
+
+## Updating the Apps Script registration app
+
+When a change is made to `registration/Code.gs`, `registration/Index.html`, `registration/Admin.html`, or `registration/Sports.html`:
+
+1. Open the existing Google Apps Script project that owns the live registration deployment.
+2. Copy the latest `registration/Code.gs` into the existing `Code.gs` file.
+3. Keep the existing HTML files named exactly `Index` and `Admin`. Update their contents only when their source files change.
+4. Create or update an Apps Script HTML file named exactly `Sports` using `registration/Sports.html`.
+5. Save the project.
+6. Choose **Deploy → Manage deployments**, edit the existing Web App deployment, select **New version**, and deploy.
+7. Confirm the deployment still uses **Execute as: Me** and **Who has access: Anyone**.
+8. Test BR verification and a controlled sports registration before announcing the change as live.
+
+Do not create a fresh deployment unless the existing deployment cannot be edited. Keep the deployed `/exec` URL unchanged so the embedded website forms continue to point to the same app.
+
+## Existing registration features
+
+- Basic registration issues a unique BR number and emails the participant.
+- Participant records are stored in the existing Google Sheet.
+- The private editor dashboard provides access to the register and CSV export.
+- A nightly report trigger is already configured for approximately 11:59 PM IST.
+- Sports registration verifies the BR number against the existing Basic Registration sheet.
+- Individual and team sports are supported; Chess is available in both categories.
+- A participant can select multiple sports. Team entries require the verified BR holder to be the captain/first player.
+- Sports entries are stored in the separate `Sports Registrations` tab and are automatically marked Approved.
+
+## Current email status
+
+Basic Registration participant confirmation emails are part of the existing workflow. Sports registration notification emails (to the organiser and the relevant Sports Heads) are a separate pending change and must not be enabled with guessed email addresses.
