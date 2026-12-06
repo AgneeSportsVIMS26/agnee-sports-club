@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#081321;--navy2:#101f31;--lime:#c9f31d;--paper:#f3f4ef;--muted:#9ba7b4;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--navy);color:white;font-family:Arial,sans-serif}.top{padding:15px max(22px,calc((100% - 1080px)/2));background:var(--lime);color:var(--navy);font-size:11px;font-weight:900;letter-spacing:2px}.wrap{width:min(760px,calc(100% - 32px));margin:48px auto 70px}.eyebrow{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2px}.title{font-size:clamp(42px,8vw,76px);line-height:.88;letter-spacing:-2px;margin:17px 0 12px;font-weight:900}.title span{color:var(--lime)}.sub{color:#bdc6cf;line-height:1.6;margin:0 0 28px}.panel{background:#f4f5f0;color:var(--navy);padding:clamp(22px,5vw,42px);border-top:5px solid var(--lime);box-shadow:0 24px 70px #0005}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label,.terms-title{font-size:10px;font-weight:900;letter-spacing:1.3px}.field input{width:100%;height:48px;border:1px solid #d1d5d0;background:#fff;padding:0 13px;color:var(--navy);outline:none}.field input:focus{border-color:#8aa900;box-shadow:0 0 0 3px #c9f31d55}.terms{margin-top:24px;padding:20px;background:#e9ece5}.terms h2{font-size:12px;letter-spacing:1px;margin:0 0 12px}.terms ol{padding-left:18px;margin:0;color:#394657;font-size:12px;line-height:1.7}.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12px;line-height:1.5}.agree input{accent-color:#607a00;margin-top:2px}.submit{margin-top:23px;width:100%;border:0;background:var(--navy);color:var(--lime);padding:18px;font-weight:900;letter-spacing:1.5px;cursor:pointer}.submit:disabled{opacity:.55;cursor:not-allowed}.note{margin-top:13px;color:#687481;font-size:10px;line-height:1.5}.flash{display:none;margin:0 0 20px;padding:17px;background:#e5f6a9;color:#203000;font-weight:900;line-height:1.5}.flash.show{display:block}.error{background:#ffe3df;color:#721d13}.footer{text-align:center;color:#84909c;font-size:10px;letter-spacing:1px;margin-top:24px}@media(max-width:600px){.wrap{margin-top:32px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:22px}}
+</style></head><body><div class="top">AGNEE · VIMS SPORTS CLUB</div><main class="wrap">
+<div class="eyebrow">OFFICIAL PARTICIPANT ENTRY · 2026</div><h1 class="title">BASIC REGISTRATION<br>FOR <span>SYMPHYSIS'26</span></h1><p class="sub">One registration. Your entry into the fest. Fill in your details carefully; your BR number will be sent to your email address.</p>
+<div id="flash" class="flash" role="status" aria-live="polite"></div>
+<form id="registrationForm" class="panel">
+<div class="grid">
+<div class="field full"><label for="name">1. NAME</label><input id="name" name="name" autocomplete="name" maxlength="100" required placeholder="Your full name"></div>
+<div class="field"><label for="batch">2. BATCH</label><input id="batch" name="batch" maxlength="30" required placeholder="e.g. 2024"></div>
+<div class="field"><label for="rollNo">3. ROLL NO.</label><input id="rollNo" name="rollNo" maxlength="40" required placeholder="Your roll number"></div>
+<div class="field"><label for="email">4. E-MAIL ID</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+<div class="field"><label for="contact">5. CONTACT NO.</label><input id="contact" name="contact" type="tel" inputmode="tel" maxlength="14" required placeholder="10-digit mobile number"></div>
+</div>
+<div class="terms"><h2>6. TERMS & CONDITIONS FOR MAINTAINING DECORUM</h2><ol>
+<li>Respect fellow participants, organisers, officials, volunteers and spectators at all times.</li>
+<li>Follow the instructions, schedules, venue rules and decisions of authorised event officials.</li>
+<li>Compete fairly. Cheating, deliberate misconduct, harassment, bullying, abusive language and intimidation are not permitted.</li>
+<li>Do not damage campus, sports equipment or event property. Keep venues clean and use facilities responsibly.</li>
+<li>Maintain discipline and punctuality. Report to events on time and carry your BR number when asked.</li>
+<li>Do not participate under the influence of alcohol or prohibited substances. Follow all applicable campus rules.</li>
+<li>Any unsafe conduct, disturbance or violation may lead to disqualification or removal from the event, subject to the organisers' decision.</li>
+<li>Provide accurate registration details. Your BR number confirms basic registration only; individual/team sports may require separate registration.</li>
+</ol></div>
+<label class="agree"><input type="checkbox" id="terms" required><span>I have read and agree to the Terms & Conditions and consent to the use of these details for SYMPHYSIS'26 registration and event communication.</span></label>
+<button class="submit" id="submitBtn" type="submit">SUBMIT YOUR DETAILS ↗</button>
+<p class="note">Your information is used for event registration and related communication. Please check your email address carefully. Do not submit someone else's details.</p>
+</form><div class="footer">AGNEE · PLAY BOLD. PLAY TOGETHER.</div></main>
+<script>
+const form=document.getElementById('registrationForm'),btn=document.getElementById('submitBtn'),flash=document.getElementById('flash');
+function message(text,isError){flash.textContent=text;flash.className='flash show'+(isError?' error':'');flash.scrollIntoView({behavior:'smooth',block:'center'});}
+form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;
+ if(!(window.google&&google.script&&google.script.run)){message('REGISTRATION PORTAL IS BEING ACTIVATED. Please check back shortly; your details have not been submitted.',true);return;}
+ const data={name:form.name.value,batch:form.batch.value,rollNo:form.rollNo.value,email:form.email.value,contact:form.contact.value,terms:document.getElementById('terms').checked};
+ btn.disabled=true;btn.textContent='SUBMITTING…';
+ google.script.run.withSuccessHandler(function(r){btn.disabled=false;btn.textContent='SUBMIT YOUR DETAILS ↗';if(r&&r.success){message('BR NUMBER GENERATED AND MAILED TO YOUR EMAIL ID · '+r.brNumber,false);form.reset();}else{message('We could not complete your registration. Please try again.',true);}})
+ .withFailureHandler(function(err){btn.disabled=false;btn.textContent='SUBMIT YOUR DETAILS ↗';message(err&&err.message?err.message:'Registration failed. Please try again.',true);})
+ .submitRegistration(data);
+});
+</script></body></html>
