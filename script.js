@@ -40,7 +40,7 @@
   }
   function renderTeams(teams=[]) {
     const host=$(".team-placeholder"); if(!host || !teams.length) return;
-    host.innerHTML=teams.map(t=>'<article class="team-person"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':escapeHTML((t.name||"A").slice(0,1).toUpperCase()))+'</div><div><h3>'+escapeHTML(t.name)+'</h3><p>'+escapeHTML(t.role||"AGNEE")+(t.sport?" · "+escapeHTML(t.sport):"")+(t.bio?"<br>"+escapeHTML(t.bio):"")+'</p></div></article>').join("");
+    host.innerHTML=teams.map(t=>'<article class="team-person"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':escapeHTML((t.name||"A").slice(0,1).toUpperCase()))+'</div><div><h3>'+escapeHTML(t.name)+'</h3><p>'+escapeHTML(t.role||"AGNEE")+(t.sport?" · "+escapeHTML(t.sport):"")+(t.phone?'<br><a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"")+(t.bio?"<br>"+escapeHTML(t.bio):"")+'</p></div></article>').join("");
   }
   function renderGallery(items=[]) {
     const grid=$(".gallery-grid"); if(!grid || !items.length) return;
