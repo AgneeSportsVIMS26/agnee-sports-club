@@ -202,6 +202,7 @@ function sendParticipantConfirmation_(person, brNumber) {
     "VOLLEYBALL — Ayush Mathur: +91 81302 50006\n" +
     "FOOTBALL — Zaid Quadri: 9768865088\n" +
     "CARROM — Umar Fazal: 7418157986\n" +
+    "MEDIA — Umar Fazal: 7418157986\n" +
     "KABADDI — Surya Krishnakumar: 7010425699; Anjali Kumari (contact number not provided)\n" +
     "CHESS — Vazir Quazi: 8010417142\n" +
     "KHO-KHO — Yugal Khandare: 9528482767; Priyanka Singh (contact number not provided)\n" +
