@@ -31,7 +31,7 @@ The CMS edits the file `data/site-content.json`. Its fields are described in `.p
 - The public website repository may remain public, but give write access only to trusted maintainers. Never put passwords, API keys, private student records or confidential information in this repository.
 - Admin access is controlled by GitHub repository permissions. Do not share your GitHub password. Give write access only to trusted editors.
 - Only upload photos that AGNEE/VIMS is authorised to publish, with the necessary consent.
-- The current student interest form is **not connected to online storage**. It does not create a registration record or send data to a database. Do not advertise it as a completed online registration until an approved form service/backend and privacy notice are configured.
+- The participant portal at `registration/` is designed to use the Apps Script Web App for Basic Registration and Sports Registration. Basic registrations are stored in the `Registrations` tab; sports entries are stored separately in `Sports Registrations`, preserving the existing basic-registration records. The Apps Script project must be updated and redeployed separately from GitHub Pages before the sports form is live. Sports-registration email notifications are not enabled yet; do not claim that Sports Heads receive registration emails until their email IDs are configured and delivery is tested.
 - No confirmed event, result, committee or captain data has been invented. Add only verified information.
 - The public site uses GitHub Pages. A custom domain is not configured.
 
