@@ -418,8 +418,8 @@ function submitSportsRegistration(data) {
     if(type==="team") {
       if(!Array.isArray(entry.players)||entry.players.length<1||entry.players.length>60) throw new Error("Enter the team roster for "+sport+".");
       players=entry.players.map(function(player) {
-        const p={name:String(player.name||"").trim().replace(/\\s+/g," "),batch:String(player.batch||"").trim(),rollNo:String(player.rollNo||"").trim(),contact:String(player.contact||"").replace(/[^0-9+]/g,"")};
-        if(!p.name||p.name.length>100||!p.batch||p.batch.length>30||!p.rollNo||p.rollNo.length>40||!/^\\+?[0-9]{10,13}$/.test(p.contact)) throw new Error("Complete name, batch, roll number and valid contact for every team member in "+sport+".");
+        const p={name:String(player.name||"").trim().replace(/\s+/g," "),batch:String(player.batch||"").trim(),rollNo:String(player.rollNo||"").trim(),contact:String(player.contact||"").replace(/[^0-9+]/g,"")};
+        if(!p.name||p.name.length>100||!p.batch||p.batch.length>30||!p.rollNo||p.rollNo.length>40||!/^\+?[0-9]{10,13}$/.test(p.contact)) throw new Error("Complete name, batch, roll number and valid contact for every team member in "+sport+".");
         return p;
       });
       if(players[0].name.toLowerCase()!==person.name.toLowerCase()||players[0].rollNo.toLowerCase()!==person.rollNo.toLowerCase()) throw new Error("The verified BR holder must be listed as the team captain/first player for "+sport+".");
