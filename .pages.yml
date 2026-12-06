@@ -1,6 +1,6 @@
 media:
   input: assets/uploads
-  output: /assets/uploads
+  output: assets/uploads
 content:
   - name: site_content
     label: Website content
