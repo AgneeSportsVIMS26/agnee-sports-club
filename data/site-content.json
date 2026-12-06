@@ -92,10 +92,136 @@
       "image": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
+    },
+    {
+      "name": "Throwball",
+      "category": "team",
+      "tagline": "Teamwork in every throw.",
+      "image": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
+    },
+    {
+      "name": "E-Sports",
+      "category": "team",
+      "tagline": "Strategy. Skill. Competition.",
+      "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=85",
+      "enabled": true,
+      "featured": false
     }
   ],
   "events": [],
   "results": [],
-  "teams": [],
+  "teams": [
+    {
+      "name": "Ayush Mathur",
+      "role": "Sport Coordinator",
+      "sport": "Volleyball",
+      "phone": "+91 81302 50006"
+    },
+    {
+      "name": "Mukta Singh",
+      "role": "Sport Coordinator",
+      "sport": "Throwball"
+    },
+    {
+      "name": "Harsh Raj",
+      "role": "Sport Coordinator",
+      "sport": "Badminton",
+      "phone": "9910732607"
+    },
+    {
+      "name": "Vandita Shekhar",
+      "role": "Sport Coordinator",
+      "sport": "Badminton"
+    },
+    {
+      "name": "Pushpender Singh",
+      "role": "Sport Coordinator",
+      "sport": "Cricket",
+      "phone": "8287745568"
+    },
+    {
+      "name": "Rajat Verma",
+      "role": "Sport Coordinator",
+      "sport": "Cricket",
+      "phone": "8299325628"
+    },
+    {
+      "name": "Bhupender Singh",
+      "role": "Sport Coordinator",
+      "sport": "Table Tennis",
+      "phone": "8168601312"
+    },
+    {
+      "name": "Zaid Quadri",
+      "role": "Sport Coordinator",
+      "sport": "Football",
+      "phone": "9768865088"
+    },
+    {
+      "name": "Surya Krishnakumar",
+      "role": "Sport Coordinator",
+      "sport": "Kabaddi",
+      "phone": "7010425699"
+    },
+    {
+      "name": "Anjali Kumari",
+      "role": "Sport Coordinator",
+      "sport": "Kabaddi"
+    },
+    {
+      "name": "Mihir Dhawale",
+      "role": "Sport Coordinator",
+      "sport": "Athletics",
+      "phone": "7709929739"
+    },
+    {
+      "name": "Anjali Kumari",
+      "role": "Sport Coordinator",
+      "sport": "Athletics"
+    },
+    {
+      "name": "Yugal Khandare",
+      "role": "Sport Coordinator",
+      "sport": "Kho-Kho",
+      "phone": "9528482767"
+    },
+    {
+      "name": "Priyanka Singh",
+      "role": "Sport Coordinator",
+      "sport": "Kho-Kho"
+    },
+    {
+      "name": "Umar Fazal",
+      "role": "Sport Coordinator",
+      "sport": "Carrom",
+      "phone": "7418157986"
+    },
+    {
+      "name": "Vazir Quazi",
+      "role": "Sport Coordinator",
+      "sport": "Chess",
+      "phone": "8010417142"
+    },
+    {
+      "name": "Mohd. Umair Hashmi",
+      "role": "Sport Coordinator",
+      "sport": "Tug of War",
+      "phone": "9520238386"
+    },
+    {
+      "name": "Ram Chandra",
+      "role": "Sport Coordinator",
+      "sport": "E-Sports",
+      "phone": "9949785017"
+    },
+    {
+      "name": "Akash Alam",
+      "role": "Sport Coordinator",
+      "sport": "E-Sports",
+      "phone": "8868852777"
+    }
+  ],
   "gallery": []
 }
