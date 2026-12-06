@@ -60,6 +60,7 @@ function doGet(e) {
  */
 function setupSymphysis() {
   assertConfiguration_();
+  assertDeploymentUrl_();
 
   const props = PropertiesService.getScriptProperties();
   let ss = getSpreadsheet_();
@@ -100,6 +101,7 @@ function setupSymphysis() {
  */
 function refreshAdminAccess() {
   assertConfiguration_();
+  assertDeploymentUrl_();
   if (!getSpreadsheet_()) {
     throw new Error("The registration spreadsheet is not set up yet. Run setupSymphysis() first.");
   }
@@ -331,5 +333,21 @@ function assertConfiguration_() {
   }
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(CONFIG.webAppUrl)) {
     throw new Error("CONFIG.webAppUrl must be the deployed Apps Script /exec URL.");
+  }
+}
+
+
+/**
+ * Prevents sending dashboard links to a different Apps Script deployment.
+ * The project being edited must own the same /exec URL used by participants.
+ */
+function assertDeploymentUrl_() {
+  const deployedUrl = ScriptApp.getService().getUrl();
+  if (!deployedUrl || deployedUrl.replace(/\\/$/, "") !== CONFIG.webAppUrl.replace(/\\/$/, "")) {
+    throw new Error(
+      "Deployment mismatch. This Apps Script project is not serving the participant portal URL configured in CONFIG.webAppUrl. " +
+      "Open the Apps Script project whose deployment URL is exactly: " + CONFIG.webAppUrl +
+      ". Do not run setup until the deployment IDs match."
+    );
   }
 }
