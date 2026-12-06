@@ -1,129 +1,335 @@
-const CONFIG = {
+/**
+ * AGNEE | SYMPHYSIS'26 Registration Backend
+ * Timezone: Asia/Kolkata
+ *
+ * IMPORTANT:
+ * - Deploy this Apps Script project as a Web App.
+ * - Execute as: Me
+ * - Who has access: Anyone
+ * - Keep the admin dashboard URL private.
+ */
+
+const CONFIG = Object.freeze({
   editorEmail: "sportsclubvims@gmail.com",
   timezone: "Asia/Kolkata",
-  sheetName: "SYMPHYSIS'26 Registrations"
-};
+  sheetName: "SYMPHYSIS'26 Registrations",
+  // Use the exact deployed /exec URL supplied for the live participant portal.
+  webAppUrl: "https://script.google.com/macros/s/AKfycbx6-q9XZkt361UFXrWOgn0poxgioHWJifHJZtHhxrOdVVaMGczm0EOz9UwndJ1nfb3f/exec",
+  sheetTabName: "Registrations",
+  headers: [
+    "BR Number", "Timestamp (IST)", "Name", "Batch",
+    "Roll No.", "Email ID", "Contact No.", "Terms Accepted"
+  ]
+});
 
+const PROP = Object.freeze({
+  sheetId: "SHEET_ID",
+  editorEmail: "EDITOR_EMAIL",
+  adminToken: "ADMIN_TOKEN"
+});
+
+/**
+ * Public registration page; private dashboard requires the secret admin token.
+ */
 function doGet(e) {
-  const token = e && e.parameter ? e.parameter.admin : "";
+  const params = (e && e.parameter) ? e.parameter : {};
+  const token = String(params.admin || "");
+
   if (token) {
-    if (!isAdminToken_(token)) return HtmlService.createHtmlOutput("Access denied.");
-    const t = HtmlService.createTemplateFromFile("Admin");
-    t.adminToken = token;
-    return t.evaluate().setTitle("SYMPHYSIS'26 | Editor Dashboard");
+    if (!isAdminToken_(token)) {
+      return HtmlService.createHtmlOutput(
+        "<h2>Access denied</h2><p>This dashboard link is invalid or has expired. Contact the event editor.</p>"
+      ).setTitle("Access denied");
+    }
+    const page = HtmlService.createTemplateFromFile("Admin");
+    page.adminToken = token;
+    return page.evaluate()
+      .setTitle("SYMPHYSIS'26 | Editor Dashboard")
+      .addMetaTag("viewport", "width=device-width, initial-scale=1");
   }
+
   return HtmlService.createHtmlOutputFromFile("Index")
     .setTitle("Basic Registration for SYMPHYSIS'26")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
+/**
+ * Run once manually after deploying the Web App.
+ * Creates/reuses the spreadsheet, grants editor access, installs the report
+ * trigger, rotates the private dashboard token, and emails the new link.
+ */
 function setupSymphysis() {
-  if (!CONFIG.editorEmail || CONFIG.editorEmail.indexOf("REPLACE_") === 0) {
-    throw new Error("Add the editor's email in CONFIG.editorEmail before running setupSymphysis().");
-  }
-  const props = PropertiesService.getScriptProperties();
-  let sheetId = props.getProperty("SHEET_ID");
-  let ss;
-  if (sheetId) {
-    ss = SpreadsheetApp.openById(sheetId);
-  } else {
-    ss = SpreadsheetApp.create(CONFIG.sheetName);
-    sheetId = ss.getId();
-    props.setProperty("SHEET_ID", sheetId);
-    const sh = ss.getSheets()[0];
-    sh.setName("Registrations");
-    sh.appendRow(["BR Number","Timestamp (IST)","Name","Batch","Roll No.","Email ID","Contact No.","Terms Accepted"]);
-    sh.setFrozenRows(1);
-  }
-  props.setProperty("EDITOR_EMAIL", CONFIG.editorEmail.trim());
-  ss.addEditor(CONFIG.editorEmail.trim());
-  if (!props.getProperty("ADMIN_TOKEN")) props.setProperty("ADMIN_TOKEN", Utilities.getUuid()+Utilities.getUuid());
-  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "sendNightlyReport")
-    .forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger("sendNightlyReport").timeBased().atHour(23).nearMinute(59)
-    .everyDays(1).inTimezone(CONFIG.timezone).create();
+  assertConfiguration_();
 
-  const url = ScriptApp.getService().getUrl();
-  if (!url) throw new Error("Deploy this project as a web app first, then run setupSymphysis() again.");
-  const adminUrl = url + "?admin=" + props.getProperty("ADMIN_TOKEN");
-  GmailApp.sendEmail(CONFIG.editorEmail, "SYMPHYSIS'26 editor access", 
-    "Your private instant-access registration dashboard:\n" + adminUrl +
-    "\nKeep this link private. It gives access to participant data.");
-  return "Setup complete. Spreadsheet: " + ss.getUrl() + " | Editor access link emailed to " + CONFIG.editorEmail;
+  const props = PropertiesService.getScriptProperties();
+  let ss = getSpreadsheet_();
+
+  if (!ss) {
+    ss = SpreadsheetApp.create(CONFIG.sheetName);
+    props.setProperty(PROP.sheetId, ss.getId());
+    const sheet = ss.getSheets()[0];
+    sheet.setName(CONFIG.sheetTabName);
+    sheet.getRange(1, 1, 1, CONFIG.headers.length).setValues([CONFIG.headers]);
+    sheet.setFrozenRows(1);
+  } else {
+    ensureHeaders_(ss.getSheetByName(CONFIG.sheetTabName) || ss.insertSheet(CONFIG.sheetTabName));
+  }
+
+  ss.addEditor(CONFIG.editorEmail);
+  props.setProperty(PROP.editorEmail, CONFIG.editorEmail);
+
+  // Replace old copies so only one nightly report trigger remains.
+  ScriptApp.getProjectTriggers()
+    .filter(trigger => trigger.getHandlerFunction() === "sendNightlyReport")
+    .forEach(trigger => ScriptApp.deleteTrigger(trigger));
+
+  ScriptApp.newTrigger("sendNightlyReport")
+    .timeBased()
+    .atHour(23)
+    .nearMinute(59)
+    .everyDays(1)
+    .inTimezone(CONFIG.timezone)
+    .create();
+
+  return rotateAdminAccess_();
 }
 
+/**
+ * Generates a fresh private dashboard token and emails the dashboard link.
+ * Run this if the previous admin link was exposed or does not open.
+ */
+function refreshAdminAccess() {
+  assertConfiguration_();
+  if (!getSpreadsheet_()) {
+    throw new Error("The registration spreadsheet is not set up yet. Run setupSymphysis() first.");
+  }
+  return rotateAdminAccess_();
+}
+
+function rotateAdminAccess_() {
+  const props = PropertiesService.getScriptProperties();
+  const token = Utilities.getUuid() + Utilities.getUuid();
+  props.setProperty(PROP.adminToken, token);
+
+  const dashboardUrl = CONFIG.webAppUrl + "?admin=" + encodeURIComponent(token);
+  GmailApp.sendEmail(
+    CONFIG.editorEmail,
+    "SYMPHYSIS'26 | Private editor dashboard",
+    "Your new private registration dashboard is ready:\n\n" +
+      dashboardUrl +
+      "\n\nKeep this link confidential. It provides access to participant information. " +
+      "The previous dashboard token has been invalidated."
+  );
+
+  return "A new private dashboard link has been emailed to " + CONFIG.editorEmail +
+    ". Spreadsheet: " + getSpreadsheet_().getUrl();
+}
+
+/**
+ * Called by Index.html through google.script.run.
+ */
 function submitRegistration(data) {
+  const clean = validateRegistration_(data);
   const lock = LockService.getScriptLock();
+
   lock.waitLock(20000);
   try {
-    const clean = validateRegistration_(data);
-    const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("SHEET_ID"));
-    const sh = ss.getSheetByName("Registrations");
-    const br = createBrNumber_();
+    const ss = getSpreadsheet_();
+    if (!ss) {
+      throw new Error("Registration is not activated yet. Please contact the event organisers.");
+    }
+    const sheet = ss.getSheetByName(CONFIG.sheetTabName);
+    if (!sheet) {
+      throw new Error("Registration database is unavailable. Please contact the event organisers.");
+    }
+
+    const brNumber = createBrNumber_(sheet);
     const timestamp = Utilities.formatDate(new Date(), CONFIG.timezone, "dd-MMM-yyyy HH:mm:ss");
-    sh.appendRow([br, timestamp, clean.name, clean.batch, clean.rollNo, clean.email, clean.contact, "Yes"]);
-    const subject = "Your SYMPHYSIS'26 Basic Registration | " + br;
-    const body = "Hi " + clean.name + ",\n\nYou're All Set! Thanks For Being a Participant. Enjoy the Fest and be a good Sportsman.\n\nBASIC REGISTRATION DETAILS\nName: " + clean.name + "\nBatch: " + clean.batch + "\nRoll No.: " + clean.rollNo + "\nE-mail ID: " + clean.email + "\nContact No.: " + clean.contact + "\n\nYour Basic Registration Number (BR Number): " + br + "\n\nKeep this BR number safe. Sports-specific registration details will be shared by the respective sports heads.\n\nRegards,\nAGNEE | SYMPHYSIS'26";
-    GmailApp.sendEmail(clean.email, subject, body, {name:"AGNEE | SYMPHYSIS'26"});
-    return {success:true, brNumber:br, email:clean.email};
+    sheet.appendRow([
+      safeSheetValue_(brNumber),
+      timestamp,
+      safeSheetValue_(clean.name),
+      safeSheetValue_(clean.batch),
+      safeSheetValue_(clean.rollNo),
+      safeSheetValue_(clean.email),
+      safeSheetValue_(clean.contact),
+      "Yes"
+    ]);
+
+    // The row is committed before sending. If mail delivery fails, retain the
+    // registration and report the BR number so the participant is not asked
+    // to submit repeatedly.
+    let emailSent = true;
+    let emailError = "";
+    try {
+      sendParticipantConfirmation_(clean, brNumber);
+    } catch (err) {
+      emailSent = false;
+      emailError = String(err && err.message ? err.message : err);
+      console.error("Confirmation email failed for " + brNumber + ": " + emailError);
+    }
+
+    return {
+      success: true,
+      brNumber: brNumber,
+      email: clean.email,
+      emailSent: emailSent,
+      message: emailSent
+        ? "Registration saved and confirmation email sent."
+        : "Registration saved, but the confirmation email could not be sent. Please contact the organisers with your BR number."
+    };
   } finally {
     lock.releaseLock();
   }
 }
 
-function validateRegistration_(d) {
-  if (!d) throw new Error("Please complete the form.");
-  const v = {
-    name: String(d.name || "").trim().replace(/\s+/g," "),
-    batch: String(d.batch || "").trim(),
-    rollNo: String(d.rollNo || "").trim(),
-    email: String(d.email || "").trim().toLowerCase(),
-    contact: String(d.contact || "").replace(/[^0-9+]/g,"")
+function sendParticipantConfirmation_(person, brNumber) {
+  const subject = "Your SYMPHYSIS'26 Basic Registration | " + brNumber;
+  const body =
+    "Hi " + person.name + ",\n\n" +
+    "You're All Set! Thanks For Being a Participant. Enjoy the Fest and be a good Sportsman.\n\n" +
+    "BASIC REGISTRATION DETAILS\n" +
+    "Name: " + person.name + "\n" +
+    "Batch: " + person.batch + "\n" +
+    "Roll No.: " + person.rollNo + "\n" +
+    "E-mail ID: " + person.email + "\n" +
+    "Contact No.: " + person.contact + "\n\n" +
+    "Your Basic Registration Number (BR Number): " + brNumber + "\n\n" +
+    "Keep this BR number safe. Sports-specific registration details will be shared by the respective sports heads.\n\n" +
+    "Regards,\nAGNEE | SYMPHYSIS'26";
+
+  GmailApp.sendEmail(person.email, subject, body, {
+    name: "AGNEE | SYMPHYSIS'26",
+    replyTo: CONFIG.editorEmail
+  });
+}
+
+function validateRegistration_(data) {
+  if (!data || typeof data !== "object") {
+    throw new Error("Please complete the registration form.");
+  }
+
+  const person = {
+    name: String(data.name || "").trim().replace(/\s+/g, " "),
+    batch: String(data.batch || "").trim(),
+    rollNo: String(data.rollNo || "").trim(),
+    email: String(data.email || "").trim().toLowerCase(),
+    contact: String(data.contact || "").replace(/[^0-9+]/g, "")
   };
-  if (!v.name || v.name.length > 100) throw new Error("Enter a valid name.");
-  if (!v.batch || v.batch.length > 30) throw new Error("Enter your batch.");
-  if (!v.rollNo || v.rollNo.length > 40) throw new Error("Enter your roll number.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) throw new Error("Enter a valid email address.");
-  if (!/^\+?[0-9]{10,13}$/.test(v.contact)) throw new Error("Enter a valid contact number.");
-  if (d.terms !== true) throw new Error("Please accept the Terms & Conditions.");
-  return v;
+
+  if (!person.name || person.name.length > 100) throw new Error("Enter a valid name.");
+  if (!person.batch || person.batch.length > 30) throw new Error("Enter your batch.");
+  if (!person.rollNo || person.rollNo.length > 40) throw new Error("Enter your roll number.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(person.email)) throw new Error("Enter a valid email address.");
+  if (!/^\+?[0-9]{10,13}$/.test(person.contact)) throw new Error("Enter a valid contact number.");
+  if (data.terms !== true) throw new Error("Please accept the Terms & Conditions.");
+
+  return person;
 }
 
-function createBrNumber_() {
-  const sh = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("SHEET_ID")).getSheetByName("Registrations");
-  let br;
+function createBrNumber_(sheet) {
+  let brNumber;
   do {
-    br = "SY26-BR-" + Utilities.getUuid().replace(/-/g,"").slice(0,8).toUpperCase();
-  } while (sh.createTextFinder(br).matchEntireCell(true).findNext());
-  return br;
+    brNumber = "SY26-BR-" + Utilities.getUuid().replace(/-/g, "").slice(0, 8).toUpperCase();
+  } while (sheet.createTextFinder(brNumber).matchEntireCell(true).findNext());
+  return brNumber;
 }
 
+/**
+ * Nightly Excel workbook emailed to the editor. Google time triggers are
+ * approximate and may run a few minutes before/after 23:59 IST.
+ */
 function sendNightlyReport() {
   const props = PropertiesService.getScriptProperties();
-  const editor = props.getProperty("EDITOR_EMAIL");
-  const id = props.getProperty("SHEET_ID");
-  if (!editor || !id) throw new Error("Run setupSymphysis() first.");
-  const ss = SpreadsheetApp.openById(id);
-  const sh = ss.getSheetByName("Registrations");
-  const rows = sh.getDataRange().getDisplayValues();
+  const editor = props.getProperty(PROP.editorEmail) || CONFIG.editorEmail;
+  const ss = getSpreadsheet_();
+  if (!ss) throw new Error("Registration spreadsheet is not configured.");
+
   const date = Utilities.formatDate(new Date(), CONFIG.timezone, "dd-MMM-yyyy");
-  const xlsx = UrlFetchApp.fetch("https://docs.google.com/spreadsheets/d/" + id + "/export?format=xlsx", {
-    headers: {Authorization: "Bearer " + ScriptApp.getOAuthToken()}
-  }).getBlob().setName("SYMPHYSIS26-Registrations-" + date + ".xlsx");
-  GmailApp.sendEmail(editor, "SYMPHYSIS'26 registrations | " + date,
-    "Attached is the Excel workbook containing the current registration register.\nInstant access: " +
-    ScriptApp.getService().getUrl() + "?admin=" + props.getProperty("ADMIN_TOKEN") +
-    "\n\nThis automated report is scheduled for approximately 11:59 PM IST; Google time triggers may vary by a few minutes.",
-    {attachments:[xlsx]});
+  const exportUrl = "https://docs.google.com/spreadsheets/d/" + ss.getId() + "/export?format=xlsx";
+  const response = UrlFetchApp.fetch(exportUrl, {
+    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() },
+    muteHttpExceptions: true
+  });
+
+  if (response.getResponseCode() !== 200) {
+    throw new Error("Excel export failed with HTTP " + response.getResponseCode());
+  }
+
+  const workbook = response.getBlob().setName("SYMPHYSIS26-Registrations-" + date + ".xlsx");
+  const token = props.getProperty(PROP.adminToken) || "";
+  const dashboardUrl = CONFIG.webAppUrl + "?admin=" + encodeURIComponent(token);
+
+  GmailApp.sendEmail(
+    editor,
+    "SYMPHYSIS'26 registrations | " + date,
+    "Attached is the Excel workbook containing the registration register.\n\n" +
+      "Private dashboard: " + dashboardUrl + "\n\n" +
+      "The report is scheduled for approximately 11:59 PM IST. Google time triggers may vary by a few minutes.",
+    { attachments: [workbook] }
+  );
 }
 
+/**
+ * Called by Admin.html. A valid private token is required on every request.
+ */
 function getEditorRegistrations(token) {
-  if (!isAdminToken_(token)) throw new Error("Access denied.");
-  const id = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
-  const sh = SpreadsheetApp.openById(id).getSheetByName("Registrations");
-  return {rows: sh.getDataRange().getDisplayValues(), sheetUrl: SpreadsheetApp.openById(id).getUrl()};
+  if (!isAdminToken_(String(token || ""))) {
+    throw new Error("Access denied. Open the latest private dashboard link emailed to the editor.");
+  }
+
+  const ss = getSpreadsheet_();
+  if (!ss) throw new Error("Registration spreadsheet is not configured.");
+  const sheet = ss.getSheetByName(CONFIG.sheetTabName);
+  if (!sheet) throw new Error("Registration sheet is missing.");
+
+  return {
+    rows: sheet.getDataRange().getDisplayValues(),
+    sheetUrl: ss.getUrl()
+  };
 }
+
 function isAdminToken_(token) {
-  const saved = PropertiesService.getScriptProperties().getProperty("ADMIN_TOKEN");
-  return !!saved && !!token && token === saved;
+  const saved = PropertiesService.getScriptProperties().getProperty(PROP.adminToken);
+  return Boolean(saved && token && constantTimeEquals_(saved, token));
+}
+
+function constantTimeEquals_(a, b) {
+  if (a.length !== b.length) return false;
+  let result = 0;
+  for (let i = 0; i < a.length; i++) result |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return result === 0;
+}
+
+function getSpreadsheet_() {
+  const id = PropertiesService.getScriptProperties().getProperty(PROP.sheetId);
+  if (!id) return null;
+  return SpreadsheetApp.openById(id);
+}
+
+function ensureHeaders_(sheet) {
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1, 1, CONFIG.headers.length).setValues([CONFIG.headers]);
+    sheet.setFrozenRows(1);
+    return;
+  }
+  const existing = sheet.getRange(1, 1, 1, CONFIG.headers.length).getDisplayValues()[0];
+  if (existing.join("|") !== CONFIG.headers.join("|")) {
+    throw new Error("The existing registration sheet headers do not match the expected format. No data was changed.");
+  }
+  sheet.setFrozenRows(1);
+}
+
+function safeSheetValue_(value) {
+  const text = String(value == null ? "" : value);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
+}
+
+function assertConfiguration_() {
+  if (!CONFIG.editorEmail || CONFIG.editorEmail.indexOf("@") < 1) {
+    throw new Error("Set a valid editor email in CONFIG.editorEmail.");
+  }
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(CONFIG.webAppUrl)) {
+    throw new Error("CONFIG.webAppUrl must be the deployed Apps Script /exec URL.");
+  }
 }
