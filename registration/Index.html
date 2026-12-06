@@ -32,7 +32,7 @@ const form=document.getElementById('registrationForm'),btn=document.getElementBy
 function message(text,isError){flash.textContent=text;flash.className='flash show'+(isError?' error':'');flash.scrollIntoView({behavior:'smooth',block:'center'});}
 form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;
  if(!(window.google&&google.script&&google.script.run)){message('REGISTRATION PORTAL IS BEING ACTIVATED. Please check back shortly; your details have not been submitted.',true);return;}
- const data={name:form.name.value,batch:form.batch.value,rollNo:form.rollNo.value,email:form.email.value,contact:form.contact.value,terms:document.getElementById('terms').checked};
+ const data={name:form.elements.namedItem("name").value,batch:form.elements.namedItem("batch").value,rollNo:form.elements.namedItem("rollNo").value,email:form.elements.namedItem("email").value,contact:form.elements.namedItem("contact").value,terms:document.getElementById("terms").checked};
  btn.disabled=true;btn.textContent='SUBMITTING…';
  google.script.run.withSuccessHandler(function(r){btn.disabled=false;btn.textContent='SUBMIT YOUR DETAILS ↗';if(r&&r.success){message('BR NUMBER GENERATED AND MAILED TO YOUR EMAIL ID · '+r.brNumber,false);form.reset();}else{message('We could not complete your registration. Please try again.',true);}})
  .withFailureHandler(function(err){btn.disabled=false;btn.textContent='SUBMIT YOUR DETAILS ↗';message(err&&err.message?err.message:'Registration failed. Please try again.',true);})
