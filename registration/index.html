@@ -4,59 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081321">
-  <meta name="description" content="Register your interest for SYMPHYSIS'26, the VIMS campus sports festival presented by AGNEE.">
-  <title>Register for SYMPHYSIS'26 | AGNEE</title>
+  <meta name="description" content="Basic participant registration for SYMPHYSIS'26, presented by AGNEE.">
+  <title>Basic Registration | SYMPHYSIS'26</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline"><a href="../index.html" class="brand"><span class="brand-mark">A<span>✳</span></span><span><b>AGNEE</b><small>VIMS SPORTS CLUB</small></span></a><a class="back-link" href="../index.html">← BACK TO AGNEE</a></div>
+  <header class="topline">
+    <a href="../index.html" class="brand"><span class="brand-mark">A<span>✳</span></span><span><b>AGNEE</b><small>VIMS SPORTS CLUB</small></span></a>
+    <a class="back-link" href="../index.html">← BACK TO AGNEE</a>
+  </header>
   <main>
     <section class="hero">
       <div class="hero-glow"></div><div class="hero-grid"></div>
       <div class="hero-content">
         <div class="eyebrow"><i></i> AGNEE PRESENTS · VIMS SPORTS FESTIVAL</div>
-        <p class="edition">THE CAMPUS IS YOUR ARENA <span> / 2026</span></p>
-        <h1>REGISTER FOR<br><em>SYMPHYSIS’26</em></h1>
-        <p class="hero-copy">Bring your team. Bring your game. Be part of the energy, the rivalry and the memories.</p>
-        <a href="#registration" class="hero-cta">START REGISTRATION <span>↓</span></a>
+        <p class="edition">PARTICIPANT PORTAL <span>/ 2026</span></p>
+        <h1>BASIC REGISTRATION<br>FOR <em>SYMPHYSIS’26</em></h1>
+        <p class="hero-copy">One registration. One BR number. Get ready to be part of the fest.</p>
+        <a href="#registration" class="hero-cta">REGISTER NOW <span>↓</span></a>
       </div>
       <div class="hero-side">PLAY BOLD · PLAY TOGETHER · PLAY FOR PRIDE</div>
-      <div class="hero-index"><b>01</b><span>REGISTRATION PORTAL</span></div>
+      <div class="hero-index"><b>01</b><span>BASIC REGISTRATION</span></div>
     </section>
-
     <section class="registration-wrap" id="registration">
       <div class="intro">
-        <div class="section-tag">01 / YOUR DETAILS</div>
-        <h2>YOUR GAME.<br><span>YOUR MOMENT.</span></h2>
-        <p>Fill in your details below to begin your SYMPHYSIS’26 registration. Please enter accurate contact information.</p>
-        <div class="info-note"><span>✳</span><p><b>Before you begin</b><br>Keep your student details and event preferences ready. The organising team will share confirmed event rules and schedules separately.</p></div>
+        <div class="section-tag">01 / PARTICIPANT DETAILS</div>
+        <h2>YOUR ENTRY.<br><span>YOUR BR NUMBER.</span></h2>
+        <p>Enter your details carefully. Your Basic Registration (BR) number will be issued after your registration is successfully received.</p>
+        <div class="info-note"><span>✳</span><p><b>What's next?</b><br>Keep your BR number safe. Sports heads will share separate instructions for individual and team event registrations.</p></div>
       </div>
-      <form class="form-card" id="registrationForm" novalidate>
-        <div class="form-heading"><div><span>SYMPHYSIS’26</span><h3>PARTICIPANT DETAILS</h3></div><span class="step">FORM / 01</span></div>
+      <form class="form-card" id="registrationForm">
+        <div class="form-heading"><div><span>SYMPHYSIS’26</span><h3>BASIC REGISTRATION</h3></div><span class="step">FORM / 01</span></div>
         <div class="form-grid">
-          <label class="field full"><span>FULL NAME <b>*</b></span><input name="fullName" autocomplete="name" placeholder="Enter your full name" required></label>
-          <label class="field"><span>EMAIL ADDRESS <b>*</b></span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
-          <label class="field"><span>MOBILE NUMBER <b>*</b></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" pattern="[0-9+() -]{10,16}" required></label>
-          <label class="field"><span>COLLEGE / INSTITUTION <b>*</b></span><input name="institution" placeholder="Enter your institution" required></label>
-          <label class="field"><span>COURSE / DEPARTMENT</span><input name="department" placeholder="e.g. MBBS, Nursing, Pharmacy"></label>
-          <label class="field"><span>YEAR OF STUDY <b>*</b></span><select name="year" required><option value="">Select your year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Intern</option><option>Postgraduate</option><option>Faculty / Staff</option><option>Other</option></select></label>
-          <label class="field"><span>PARTICIPATION TYPE <b>*</b></span><select name="participation" required><option value="">Choose one</option><option>Individual</option><option>Team</option><option>Volunteer</option></select></label>
-          <label class="field full"><span>SPORT / EVENT INTEREST <b>*</b></span><select name="event" required><option value="">Select your preferred event</option><option>Cricket</option><option>Football</option><option>Volleyball</option><option>Basketball</option><option>Badminton</option><option>Table Tennis</option><option>Athletics</option><option>Chess</option><option>Carrom</option><option>Kho-Kho</option><option>Tug of War</option><option>Multiple events / Not sure yet</option><option>Volunteering</option></select><small>Final event categories and eligibility will be confirmed by the organisers.</small></label>
-          <label class="field full"><span>TEAM NAME (IF APPLICABLE)</span><input name="teamName" placeholder="Enter your team name, if you have one"></label>
-          <label class="field full"><span>ANY NOTE FOR THE ORGANISING TEAM</span><textarea name="notes" rows="3" placeholder="Optional"></textarea></label>
+          <label class="field full"><span>1. NAME <b>*</b></span><input name="name" autocomplete="name" placeholder="Enter your full name" maxlength="120" required></label>
+          <label class="field"><span>2. BATCH <b>*</b></span><input name="batch" placeholder="Enter your batch" maxlength="40" required></label>
+          <label class="field"><span>3. ROLL NO. <b>*</b></span><input name="rollNo" placeholder="Enter your roll number" maxlength="40" required></label>
+          <label class="field full"><span>4. E-MAIL ID <b>*</b></span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></label>
+          <label class="field full"><span>5. CONTACT NO. <b>*</b></span><input type="tel" name="contact" autocomplete="tel" inputmode="tel" placeholder="Enter your contact number" pattern="[0-9+() -]{10,16}" required></label>
         </div>
-        <label class="consent"><input type="checkbox" name="consent" required><span>I confirm that the details provided are accurate and agree to be contacted by the SYMPHYSIS’26 organising team regarding the event. <b>*</b></span></label>
-        <button class="submit-button" type="submit">SUBMIT REGISTRATION <span>↗</span></button>
-        <p class="form-disclaimer" id="formMessage" role="status">Registration submissions are not connected yet. This form is currently a website preview and will not send or store your details.</p>
+        <button class="submit-button" id="submitButton" type="submit">6. SUBMIT YOUR DETAILS <span>↗</span></button>
+        <p class="form-disclaimer" id="formMessage" role="status" aria-live="polite">Your BR number and confirmation email will be issued once the registration service is connected.</p>
       </form>
     </section>
-
-    <section class="bottom-strip"><div><span class="section-tag">02 / THE SPIRIT</span><h2>ONE CAMPUS.<br><em>ONE BIG GAME.</em></h2></div><p>Presented by AGNEE · VIMS Sports Club<br><a href="../index.html">Visit the AGNEE website ↗</a></p></section>
+    <section class="bottom-strip"><div><span class="section-tag">02 / THE SPIRIT</span><h2>YOU’RE ALL SET.<br><em>SEE YOU AT THE FEST.</em></h2></div><p>Presented by AGNEE · VIMS Sports Club<br><a href="../index.html">Visit the AGNEE website ↗</a></p></section>
   </main>
-  <footer><span>© 2026 AGNEE · VIMS</span><span>SYMPHYSIS’26 REGISTRATION</span><a href="../index.html">BACK TO HOME ↑</a></footer>
+  <div class="flash-message" id="flashMessage" role="status" aria-live="polite">BR NUMBER GENERATED AND MAILED TO YOUR EMAIL ID</div>
+  <footer><span>© 2026 AGNEE · VIMS</span><span>SYMPHYSIS’26 BASIC REGISTRATION</span><a href="../index.html">BACK TO HOME ↑</a></footer>
   <script src="script.js"></script>
 </body>
 </html>
