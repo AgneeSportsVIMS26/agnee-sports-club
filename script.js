@@ -65,7 +65,7 @@
     host.innerHTML=items.map(p=>'<article class="patron-card"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(p.photo)+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>PLACEHOLDER</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name)+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
   }
   function renderInstitutionalLogos(site={}) {
-    [["vimsLogo",site.vimsLogo],["agneeLogo",site.agneeLogo]].forEach(([id,url])=>{
+    [["vimsLogo",site.vimsLogo]].forEach(([id,url])=>{
       const img=$("#"+id); if(!img) return;
       const slot=img.closest(".institutional-logo-slot"), fallback=slot?.querySelector("span");
       if(url){img.src=imageURL(url);img.hidden=false;if(fallback)fallback.hidden=true;}
@@ -74,8 +74,6 @@
     if(site.agneeLogo){
       const brandLogo=$(".brand-logo");
       if(brandLogo) brandLogo.src=imageURL(site.agneeLogo);
-      const favicon=document.querySelector('link[rel="icon"]');
-      if(favicon) favicon.href=imageURL(site.agneeLogo);
     }
   }
   function renderGallery(items=[]) {
