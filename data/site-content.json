@@ -11,15 +11,14 @@
       "From the first serve to the final whistle, we believe sport builds more than strength. It builds confidence, friendships, leadership and a sense of belonging that lasts well beyond the playing field."
     ],
     "contactEmail": "",
-    "vimsLogo": "",
-    "agneeLogo": ""
+    "vimsLogo": "/assets/uploads/OIP.webp",
+    "agneeLogo": "/assets/uploads/1F9E890B-5480-4887-9A19-FBF3324F7518_L0_001-13_8_2025, 1_09_15 PM.jpg"
   },
   "sports": [
     {
       "name": "Cricket",
       "category": "team",
       "tagline": "Patience. Precision. Partnership.",
-      "image": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1000&q=85",
       "enabled": true,
       "featured": true
     },
@@ -27,7 +26,6 @@
       "name": "Football",
       "category": "team",
       "tagline": "Move as one.",
-      "image": "https://images.unsplash.com/photo-1574629810360-7ef10b5b7b1b?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -35,7 +33,6 @@
       "name": "Kabaddi",
       "category": "team",
       "tagline": "Strength. Strategy. Team spirit.",
-      "image": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -43,7 +40,6 @@
       "name": "Volleyball",
       "category": "team",
       "tagline": "Rise. Reach. Rally.",
-      "image": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -51,7 +47,6 @@
       "name": "Table Tennis",
       "category": "individual",
       "tagline": "Fast hands. Sharp focus.",
-      "image": "https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -59,7 +54,6 @@
       "name": "Badminton",
       "category": "team",
       "tagline": "Speed meets strategy.",
-      "image": "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -67,7 +61,6 @@
       "name": "Athletics",
       "category": "individual",
       "tagline": "Beat your own best.",
-      "image": "https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -75,7 +68,6 @@
       "name": "Carrom",
       "category": "individual",
       "tagline": "Precision wins.",
-      "image": "https://images.unsplash.com/photo-1606503153255-59d8b8b8219b?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -83,7 +75,6 @@
       "name": "Chess",
       "category": "individual",
       "tagline": "Think ahead. Play smart.",
-      "image": "https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -91,7 +82,6 @@
       "name": "Tug of War",
       "category": "team",
       "tagline": "Stronger together.",
-      "image": "https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -99,7 +89,6 @@
       "name": "Kho-Kho",
       "category": "team",
       "tagline": "Agility. Awareness. Action.",
-      "image": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -107,7 +96,6 @@
       "name": "Throwball",
       "category": "team",
       "tagline": "Teamwork in every throw.",
-      "image": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     },
@@ -115,151 +103,12 @@
       "name": "E-Sports",
       "category": "team",
       "tagline": "Strategy. Skill. Competition.",
-      "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=85",
       "enabled": true,
       "featured": false
     }
   ],
   "events": [],
   "results": [],
-  "teams": [
-    {
-      "name": "Ayush Mathur",
-      "role": "Head of Volleyball",
-      "sport": "Volleyball",
-      "phone": "+91 81302 50006",
-      "bio": "Leading volleyball activities with a focus on coordination, teamwork and confident play."
-    },
-    {
-      "name": "Zaid Quadri",
-      "role": "Head of Football",
-      "sport": "Football",
-      "phone": "9768865088",
-      "bio": "Guiding football participation and encouraging discipline, strategy and team spirit."
-    },
-    {
-      "name": "Umar Fazal",
-      "role": "Head of Carrom",
-      "sport": "Carrom",
-      "phone": "7418157986",
-      "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
-    },
-    {
-      "name": "Surya Krishnakumar",
-      "role": "Head of Kabaddi",
-      "sport": "Kabaddi",
-      "phone": "7010425699",
-      "bio": "Supporting kabaddi players through teamwork, agility and match readiness."
-    },
-    {
-      "name": "Vazir Quazi",
-      "role": "Head of Chess",
-      "sport": "Chess",
-      "phone": "8010417142",
-      "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
-    },
-    {
-      "name": "Yugal Khandare",
-      "role": "Head of Kho-Kho",
-      "sport": "Kho-Kho",
-      "phone": "9528482767",
-      "bio": "Promoting agility, coordination and team play in kho-kho."
-    },
-    {
-      "name": "Harsh Raj",
-      "role": "Head of Badminton",
-      "sport": "Badminton",
-      "phone": "9910732607",
-      "bio": "Encouraging skill development, speed and sportsmanship in badminton."
-    },
-    {
-      "name": "Vandita Shekhar",
-      "role": "Head of Badminton",
-      "sport": "Badminton",
-      "bio": "Supporting badminton participation with a focus on technique and confident play."
-    },
-    {
-      "name": "Pushpender Singh",
-      "role": "Head of Cricket",
-      "sport": "Cricket",
-      "phone": "8287745568",
-      "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
-    },
-    {
-      "name": "Rajat Verma",
-      "role": "Head of Cricket",
-      "sport": "Cricket",
-      "phone": "8299325628",
-      "bio": "Supporting cricket activities through coordination, practice and team spirit."
-    },
-    {
-      "name": "Bhupender Singh",
-      "role": "Head of Table Tennis",
-      "sport": "Table Tennis",
-      "phone": "8168601312",
-      "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
-    },
-    {
-      "name": "Anjali Kumari",
-      "role": "Head of Kabaddi",
-      "sport": "Kabaddi",
-      "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
-    },
-    {
-      "name": "Mihir Dhawale",
-      "role": "Head of Athletics",
-      "sport": "Athletics",
-      "phone": "7709929739",
-      "bio": "Supporting athletic development through consistency, determination and personal bests."
-    },
-    {
-      "name": "Priyanka Singh",
-      "role": "Head of Kho-Kho",
-      "sport": "Kho-Kho",
-      "bio": "Encouraging kho-kho participation, agility and a positive team environment."
-    },
-    {
-      "name": "Mohd. Umair Hashmi",
-      "role": "Head of Tug of War",
-      "sport": "Tug of War",
-      "phone": "9520238386",
-      "bio": "Building teamwork, strength and coordination through tug of war."
-    },
-    {
-      "name": "Ram Chandra",
-      "role": "Head of E-Sports",
-      "sport": "E-Sports",
-      "phone": "9949785017",
-      "bio": "Supporting e-sports participation through strategy, focus and respectful competition."
-    },
-    {
-      "name": "Akash Alam",
-      "role": "Head of E-Sports",
-      "sport": "E-Sports",
-      "phone": "8868852777",
-      "bio": "Encouraging strategic play, teamwork and sportsmanship in e-sports."
-    },
-    {
-      "name": "Mukta Singh",
-      "role": "Head of Throwball",
-      "sport": "Throwball",
-      "bio": "Supporting throwball activities with an emphasis on teamwork and coordination."
-    },
-    {
-      "name": "Umar Fazal",
-      "role": "Head of Media & IT",
-      "sport": "Media",
-      "phone": "7418157986",
-      "bio": "THE ALL-ROUNDER. THE MASTERMIND. THE TECH BRAIN. The creative force behind AGNEE’s media, technology and digital presence. A strategist with an eye for detail, a problem-solver with a vision, and the mind turning ideas into reality."
-    },
-    {
-      "name": "Parul Arora",
-      "role": "Head of Fun Games",
-      "sport": "Fun Games",
-      "bio": "Coordinating fun games and encouraging participation, energy and friendly competition."
-    }
-  ],
-  "gallery": [],
   "patrons": [
     {
       "name": "Dr. Prabhu MH",
@@ -289,5 +138,128 @@
       "photo": "",
       "bio": "Sharing experience and mentorship to support the club's development and promote discipline, fair play and student engagement."
     }
-  ]
+  ],
+  "teams": [
+    {
+      "name": "Ayush Mathur",
+      "role": "Head of Volleyball",
+      "sport": "Volleyball",
+      "bio": "Leading volleyball activities with a focus on coordination, teamwork and confident play."
+    },
+    {
+      "name": "Zaid Quadri",
+      "role": "Head of Football",
+      "sport": "Football",
+      "bio": "Guiding football participation and encouraging discipline, strategy and team spirit."
+    },
+    {
+      "name": "Umar Fazal",
+      "role": "Head of Carrom",
+      "sport": "Carrom",
+      "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
+    },
+    {
+      "name": "Surya Krishnakumar",
+      "role": "Head of Kabaddi",
+      "sport": "Kabaddi",
+      "bio": "Supporting kabaddi players through teamwork, agility and match readiness."
+    },
+    {
+      "name": "Vazir Quazi",
+      "role": "Head of Chess",
+      "sport": "Chess",
+      "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
+    },
+    {
+      "name": "Yugal Khandare",
+      "role": "Head of Kho-Kho",
+      "sport": "Kho-Kho",
+      "bio": "Promoting agility, coordination and team play in kho-kho."
+    },
+    {
+      "name": "Harsh Raj",
+      "role": "Head of Badminton",
+      "sport": "Badminton",
+      "bio": "Encouraging skill development, speed and sportsmanship in badminton."
+    },
+    {
+      "name": "Vandita Shekhar",
+      "role": "Head of Badminton",
+      "sport": "Badminton",
+      "bio": "Supporting badminton participation with a focus on technique and confident play."
+    },
+    {
+      "name": "Pushpender Singh",
+      "role": "Head of Cricket",
+      "sport": "Cricket",
+      "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
+    },
+    {
+      "name": "Rajat Verma",
+      "role": "Head of Cricket",
+      "sport": "Cricket",
+      "bio": "Supporting cricket activities through coordination, practice and team spirit."
+    },
+    {
+      "name": "Bhupender Singh",
+      "role": "Head of Table Tennis",
+      "sport": "Table Tennis",
+      "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
+    },
+    {
+      "name": "Anjali Kumari",
+      "role": "Head of Kabaddi",
+      "sport": "Kabaddi",
+      "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
+    },
+    {
+      "name": "Mihir Dhawale",
+      "role": "Head of Athletics",
+      "sport": "Athletics",
+      "bio": "Supporting athletic development through consistency, determination and personal bests."
+    },
+    {
+      "name": "Priyanka Singh",
+      "role": "Head of Kho-Kho",
+      "sport": "Kho-Kho",
+      "bio": "Encouraging kho-kho participation, agility and a positive team environment."
+    },
+    {
+      "name": "Mohd. Umair Hashmi",
+      "role": "Head of Tug of War",
+      "sport": "Tug of War",
+      "bio": "Building teamwork, strength and coordination through tug of war."
+    },
+    {
+      "name": "Ram Chandra",
+      "role": "Head of E-Sports",
+      "sport": "E-Sports",
+      "bio": "Supporting e-sports participation through strategy, focus and respectful competition."
+    },
+    {
+      "name": "Akash Alam",
+      "role": "Head of E-Sports",
+      "sport": "E-Sports",
+      "bio": "Encouraging strategic play, teamwork and sportsmanship in e-sports."
+    },
+    {
+      "name": "Mukta Singh",
+      "role": "Head of Throwball",
+      "sport": "Throwball",
+      "bio": "Supporting throwball activities with an emphasis on teamwork and coordination."
+    },
+    {
+      "name": "Umar Fazal",
+      "role": "Head of Media & IT",
+      "sport": "Media",
+      "bio": "THE ALL-ROUNDER. THE MASTERMIND. THE TECH BRAIN. The creative force behind AGNEE’s media, technology and digital presence. A strategist with an eye for detail, a problem-solver with a vision, and the mind turning ideas into reality."
+    },
+    {
+      "name": "Parul Arora",
+      "role": "Head of Fun Games",
+      "sport": "Fun Games",
+      "bio": "Coordinating fun games and encouraging participation, energy and friendly competition."
+    }
+  ],
+  "gallery": []
 }
