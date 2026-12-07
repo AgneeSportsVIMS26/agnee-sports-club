@@ -47,9 +47,9 @@
   }
   function renderFeaturedHeads(teams=[]) {
     const track=$("#featuredHeadsTrack"); if(!track) return;
-    const featured=teams.filter(t=>/^(ayush mathur|zaid quadri)$/i.test((t.name||"").replace(/^Dr\\.\\s*/i,"").trim()));
+    const featured=teams.filter(t=>/^(ayush mathur|zaid quadri)$/i.test((t.name||"").replace(/^Dr\.\s*/i,"").trim()));
     track.innerHTML=featured.map((p,index)=>{
-      const name=(p.name||"").replace(/^Dr\\.\\s*/i,"");
+      const name=(p.name||"").replace(/^Dr\.\s*/i,"");
       const phone=p.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(p.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(p.phone)+'</a>':"";
       return '<article class="patron-card leadership-slide is-signature-profile" aria-label="Featured sports head '+(index+1)+' of '+featured.length+'"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="Dr. '+escapeHTML(name)+'">':'<span>PHOTO<br>TO BE ADDED</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"HEAD OF SPORT")+'</span><h3>Dr. '+escapeHTML(name)+'</h3><p class="patron-department">'+escapeHTML(p.sport||"")+'</p><p>'+escapeHTML(p.bio||"Leading the sport with teamwork, discipline and sportsmanship.")+'</p>'+(phone?'<p>'+phone+'</p>':'')+'</div></article>';
     }).join("");
@@ -67,11 +67,11 @@
     const all=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
     renderFeaturedHeads(all);
     if(!host || !all.length) return;
-    const remaining=all.filter(t=>!/^(ayush mathur|zaid quadri)$/i.test((t.name||"").replace(/^Dr\\.\\s*/i,"").trim()));
+    const remaining=all.filter(t=>!/^(ayush mathur|zaid quadri)$/i.test((t.name||"").replace(/^Dr\.\s*/i,"").trim()));
     host.innerHTML=remaining.map((t,i)=>{
-      const initial=escapeHTML((t.name||"A").replace(/^Dr\\.\\s*/i,"").slice(0,1).toUpperCase());
+      const initial=escapeHTML((t.name||"A").replace(/^Dr\.\s*/i,"").slice(0,1).toUpperCase());
       const phone=t.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"";
-      const displayName=/^Dr\\.\\s*/i.test(t.name||"")?t.name:"Dr. "+(t.name||"");
+      const displayName=/^Dr\.\s*/i.test(t.name||"")?t.name:"Dr. "+(t.name||"");
       return '<article class="team-person team-featured"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(t.photo))+'" alt="'+escapeHTML(displayName)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(displayName)+'</button><p class="team-sport-label"><strong>SPORT</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
     }).join("");
     host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(remaining[Number(button.dataset.teamIndex)])));
