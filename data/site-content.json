@@ -274,7 +274,6 @@
       "bio": "Coordinating fun games and encouraging participation, energy and friendly competition."
     }
   ],
-  "gallery": [],
   "mediaTeam": [
     {
       "name": "Umar Fazal",
@@ -287,36 +286,37 @@
       "name": "Bhupendra Singh",
       "role": "Head of Social Media & Communication",
       "group": "leadership",
-      "photo": "",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.57 PM.jpeg",
       "bio": "Leading social media coverage, communication and the club's public updates."
     },
     {
       "name": "Agam Tyagi",
       "role": "Social Media Handler",
       "group": "handler",
-      "photo": "",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.57.34 PM-1.jpeg",
       "bio": "Social media team member"
     },
     {
-      "name": "Rutuja Kurwad",
+      "name": "Rutuja Kurwade",
       "role": "Social Media Handler",
       "group": "handler",
-      "photo": "",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.36.57 PM-1.jpeg",
       "bio": "Social media team member"
     },
     {
       "name": "Yogiraj Narkhede",
       "role": "Social Media Handler",
       "group": "handler",
-      "photo": "",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.57.34 PM.jpeg",
       "bio": "Social media team member"
     },
     {
       "name": "Anushka Rawal",
       "role": "Social Media Handler",
       "group": "handler",
-      "photo": "",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.43.48 PM.jpeg",
       "bio": "Social media team member"
     }
-  ]
+  ],
+  "gallery": []
 }
