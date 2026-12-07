@@ -495,3 +495,22 @@ body > main > section{
 @keyframes mediaCopyReveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.media-team-section{padding-top:62px;padding-bottom:65px}.media-cinematic-reveal{min-height:330px;margin:24px 0 35px}.media-cinematic-copy{padding:44px 7%}.media-team-grid{grid-template-columns:1fr}.media-team-grid .media-lead{grid-column:auto;grid-template-columns:112px minmax(0,1fr)}.media-team-grid .media-person{grid-template-columns:112px minmax(0,1fr);min-height:142px}.media-team-grid .media-person .team-mark{min-height:142px}.media-team-grid .media-lead .team-mark{min-height:160px}.media-handlers-grid .media-person{grid-template-columns:112px minmax(0,1fr);grid-template-rows:1fr}.media-handlers-grid .media-person .team-mark{height:100%;min-height:142px}.media-team-grid .media-person h3{font-size:23px}.media-team-grid .media-lead h3{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.media-cinematic-reveal>img,.media-cinematic-copy{animation:none}}
+
+
+/* PG Members — three editorial profile cards, matching AGNEE's deep navy and lime theme */
+.pg-members-section{padding-top:clamp(54px,7vw,92px);padding-bottom:clamp(54px,7vw,92px)}
+.pg-members-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pg-member-card{position:relative;overflow:hidden;min-width:0;background:linear-gradient(155deg,#172a3d 0%,#0c1b2a 72%);border:1px solid rgba(191,230,77,.24);border-radius:20px;box-shadow:0 18px 36px rgba(8,19,33,.2);transition:transform .35s ease,box-shadow .35s ease}
+.pg-member-card:hover{transform:translateY(-7px);box-shadow:0 24px 44px rgba(8,19,33,.28)}
+.pg-member-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#243b50,#132436);display:grid;place-items:center}
+.pg-member-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(8,19,33,.82));pointer-events:none}
+.pg-member-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.pg-member-card:hover .pg-member-photo img{transform:scale(1.045)}
+.pg-member-photo-fallback{font-size:3rem;font-weight:800;color:#c7e75c;letter-spacing:.04em}
+.pg-member-index{position:absolute;z-index:1;top:16px;left:16px;padding:7px 10px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(8,19,33,.5);color:#e9f5c2;font-size:.68rem;letter-spacing:.14em}
+.pg-member-copy{position:relative;padding:22px 22px 25px;color:#f4f7f1}
+.pg-member-dept{display:block;margin-bottom:9px;color:#c7e75c;font-size:.69rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.pg-member-copy h3{margin:0 0 10px;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.15}
+.pg-member-copy p{margin:0;color:rgba(244,247,241,.76);font-size:.9rem;line-height:1.65}
+@media(max-width:760px){.pg-members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:520px){.pg-members-grid{grid-template-columns:1fr}.pg-member-photo{aspect-ratio:16/10}.pg-member-copy{padding:19px}}
