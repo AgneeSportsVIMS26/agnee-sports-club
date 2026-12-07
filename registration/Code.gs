@@ -425,7 +425,7 @@ const SPORT_HEAD_EMAILS = Object.freeze({
   "Athletics": "mihirdhawale146@gmail.com",
   "Kho-Kho": "khandareyugal@gmail.com",
   "Tug of War": "25umair1999@gmail.com",
-  "E-Sports": "akashalam3007@gmail.com",
+  "E-Sports": "akashalam3007@gmail.com,Esports-Chrama2000@gmail.com",
   "Fun Games": "parularora40407@gmail.com",
   "Throwball": "mukta.singh2808@gmail.com"
 });
@@ -458,7 +458,7 @@ function setupSportsHeadWorkbooks() {
       tab.setFrozenRows(1);
       tab.getRange(1, 1, 1, SPORTS_CONFIG.headers.length).setFontWeight("bold");
     }
-    headBook.addViewer(email);
+    email.split(",").map(function(address) { headBook.addViewer(address.trim()); });
     results.push({ sport: sport, email: email, url: headBook.getUrl() });
   });
 
