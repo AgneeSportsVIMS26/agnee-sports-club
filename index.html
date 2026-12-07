@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=head-photo-overlay-3">
+  <link rel="stylesheet" href="styles.css?v=leadership-layout-2">
     <style>
       #creator-signature-lock.creator-signature{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;flex-wrap:wrap!important;padding:19px 24px!important;border-top:1px solid rgba(255,255,255,.13)!important;color:#fff!important;text-align:center!important;visibility:visible!important;opacity:1!important}
 #creator-signature-lock .creator-signature-kicker{display:inline-block!important;font-size:8px!important;font-weight:800!important;letter-spacing:2px!important;color:#aab3bd!important}
@@ -82,11 +82,15 @@
         <div><div class="section-kicker">05 / INSTITUTIONAL LEADERSHIP</div><h2 class="section-title">GUIDANCE<br><span>&amp; LEADERSHIP.</span></h2></div>
         <p class="section-side-copy">The mentors and institutional leaders supporting the AGNEE vision.</p>
       </div>
-      <div class="patrons-grid" id="patronsGrid">
-        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">DEAN &amp; PATRON</span><h3>Dr. Prabhu MH</h3><p>Institutional guidance and encouragement for student development and campus life.</p></div></article>
-        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">CO-PATRON</span><h3>Dr. Patil Suresh MS</h3><p>Supporting student participation, teamwork and the spirit of sport.</p></div></article>
-        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">CHAIRPERSON</span><h3>Dr. Vipin Kumar Varshney</h3><p>Leadership and guidance for an inclusive and energetic sporting environment.</p></div></article>
-        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">SENIOR MENTOR</span><h3>Dr. Vivek Rawat</h3><p>Mentorship promoting discipline, fair play and student engagement.</p></div></article>
+      <div class="leadership-slider" id="patronsGrid" aria-label="VIMS institutional guidance and leadership">
+        <div class="leadership-slider-viewport">
+          <div class="leadership-slider-track" id="leadershipSliderTrack" aria-live="polite"></div>
+        </div>
+        <div class="leadership-slider-controls">
+          <button class="leadership-slider-arrow" id="leadershipPrev" type="button" aria-label="Previous leader">←</button>
+          <div class="leadership-slider-status"><span id="leadershipSliderCount">01 / 04</span><div class="leadership-slider-dots" id="leadershipSliderDots"></div></div>
+          <button class="leadership-slider-arrow" id="leadershipNext" type="button" aria-label="Next leader">→</button>
+        </div>
       </div>
     </section>
 
@@ -208,6 +212,14 @@
         <div><div class="section-kicker">05 / SPORTS LEADERSHIP</div><h2 class="section-title">MEET THE<br><span>HEADS OF SPORT.</span></h2></div>
         <p class="section-side-copy">Meet the people leading each sport. Contact details are available where provided.</p>
       </div>
+      <div class="leadership-slider heads-feature-slider" id="featuredHeadsSlider" aria-label="Featured sports heads">
+        <div class="leadership-slider-viewport"><div class="leadership-slider-track" id="featuredHeadsTrack" aria-live="polite"></div></div>
+        <div class="leadership-slider-controls">
+          <button class="leadership-slider-arrow" id="headsPrev" type="button" aria-label="Previous sports head">←</button>
+          <div class="leadership-slider-status"><span id="headsCount">01 / 02</span><div class="leadership-slider-dots" id="headsDots"></div></div>
+          <button class="leadership-slider-arrow" id="headsNext" type="button" aria-label="Next sports head">→</button>
+        </div>
+      </div>
       <div class="team-placeholder">
         <article class="team-person"><div class="team-mark">V<span>✳</span></div><div class="team-person-details"><span class="team-role-badge">HEAD OF VOLLEYBALL</span><h3>Dr. Ayush Mathur</h3><p><a class="coordinator-phone" href="tel:+918130250006">+91 81302 50006</a></p></div></article>
         <article class="team-person"><div class="team-mark">F<span>✳</span></div><div class="team-person-details"><span class="team-role-badge">HEAD OF FOOTBALL</span><h3>Dr. Zaid Quadri</h3><p><a class="coordinator-phone" href="tel:9768865088">9768865088</a></p></div></article>
@@ -234,16 +246,29 @@
         <div><div class="section-kicker">06 / MEDIA &amp; TECHNOLOGY</div><h2 class="section-title">MEDIA &amp;<br><span>IT TEAM.</span></h2></div>
         <p class="section-side-copy">The people behind AGNEE's technology, social media, communication and digital presence.</p>
       </div>
-      <div class="media-cinematic-reveal" aria-label="AGNEE media and technology team">
-        <img id="mediaCinematicPhoto" src="" alt="AGNEE Media &amp; IT leadership" loading="lazy">
-        <div class="media-cinematic-shade"></div>
-        <div class="media-cinematic-copy"><span>BEHIND EVERY MOMENT</span><h3>THE STORY.<br><em>THE PEOPLE.</em></h3><p>Technology, creativity and communication — bringing the AGNEE spirit to every screen.</p></div>
-        <div class="media-cinematic-index">AGNEE / MEDIA &amp; IT</div>
+      <div class="media-layout">
+        <div class="media-featured-lead">
+          <div class="media-team-subheading"><span>01 / MEDIA &amp; IT LEAD</span><h3>THE DIGITAL DIRECTION.</h3></div>
+          <div id="mediaUmarCard"></div>
+        </div>
+        <div class="media-support-grid">
+          <div class="media-left-column">
+            <div class="media-team-subheading media-bhupendra-heading"><span>02 / COMMUNICATION LEAD</span><h3>THE VOICE OF AGNEE.</h3></div>
+            <div id="mediaBhupendraCard"></div>
+          </div>
+          <div class="media-right-column">
+            <div class="media-team-subheading"><span>03 / SOCIAL MEDIA HANDLERS</span><h3>THE CREATIVE CREW.</h3><p>Four members capturing, creating and sharing the AGNEE story.</p></div>
+            <div class="media-handler-slider" id="mediaHandlerSlider">
+              <div class="media-handler-track" id="mediaHandlersTrack" aria-live="polite"></div>
+              <div class="media-handler-controls">
+                <button class="media-handler-arrow" id="mediaHandlerPrev" type="button" aria-label="Previous handler">←</button>
+                <span id="mediaHandlerCount">01 / 04</span>
+                <button class="media-handler-arrow" id="mediaHandlerNext" type="button" aria-label="Next handler">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="media-team-subheading"><span>01 / LEADERSHIP</span><h3>THE PEOPLE LEADING THE PRESENCE.</h3></div>
-      <div class="team-placeholder media-team-grid" id="mediaLeadershipGrid"></div>
-      <div class="media-team-subheading media-handlers-heading"><span>02 / SOCIAL MEDIA HANDLERS</span><h3>THE CREATIVE CREW.</h3><p>Four members capturing, creating and sharing the AGNEE story.</p></div>
-      <div class="team-placeholder media-team-grid media-handlers-grid" id="mediaHandlersGrid"></div>
       <div class="media-credit-note">
         <span>M ✳</span><span><strong>MEDIA HEAD &amp; WEBSITE CREATOR</strong>Umar Fazal <span>· AGNEE Media &amp; Digital Presence</span></span>
       </div>
@@ -300,6 +325,6 @@
     </div>
     <div class="page-width footer-bottom"><span>© <span id="year"></span> AGNEE · Venkateshwara Institute of Medical Sciences</span><a href="#top">BACK TO TOP ↑</a></div>
   </footer>
-  <script src="script.js?v=heads-grid-1"></script>
+  <script src="script.js?v=leadership-layout-2"></script>
 </body>
 </html>

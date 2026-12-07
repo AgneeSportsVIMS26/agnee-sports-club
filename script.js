@@ -45,41 +45,61 @@
     const items=results.map(r=>'<div class="score-empty"><span class="score-icon">↗</span><strong>'+escapeHTML(r.event||r.sport||"RESULT")+'</strong><p>'+escapeHTML(r.teamA||"")+' '+escapeHTML(r.scoreA||"")+' — '+escapeHTML(r.scoreB||"")+' '+escapeHTML(r.teamB||"")+(r.status?" · "+escapeHTML(r.status):"")+'</p></div>').join("");
     const old=$(".score-empty",board); if(old) old.outerHTML=items;
   }
+  function renderFeaturedHeads(teams=[]) {
+    const track=$("#featuredHeadsTrack"); if(!track) return;
+    const featured=teams.filter(t=>/^(ayush mathur|zaid quadri)$/i.test((t.name||"").replace(/^Dr\.\s*/i,"").trim()));
+    track.innerHTML=featured.map((p,index)=>{
+      const name=(p.name||"").replace(/^Dr\.\s*/i,"");
+      const phone=p.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(p.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(p.phone)+'</a>':"";
+      return '<article class="patron-card leadership-slide is-signature-profile" aria-label="Featured sports head '+(index+1)+' of '+featured.length+'"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="Dr. '+escapeHTML(name)+'">':'<span>PHOTO<br>TO BE ADDED</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"HEAD OF SPORT")+'</span><h3>Dr. '+escapeHTML(name)+'</h3><p class="patron-department">'+escapeHTML(p.sport||"")+'</p><p>'+escapeHTML(p.bio||"Leading the sport with teamwork, discipline and sportsmanship.")+'</p>'+(phone?'<p>'+phone+'</p>':'')+'</div></article>';
+    }).join("");
+    const dots=$("#headsDots"),count=$("#headsCount"),prev=$("#headsPrev"),next=$("#headsNext");
+    if(dots)dots.innerHTML=featured.map((p,i)=>'<button type="button" class="leadership-slider-dot'+(i===0?' is-active':'')+'" data-head-slide="'+i+'" aria-label="Show '+escapeHTML(p.name)+'"></button>').join("");
+    const update=()=>{const index=Math.max(0,Math.min(featured.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(featured.length).padStart(2,"0");dots?.querySelectorAll(".leadership-slider-dot").forEach((dot,i)=>dot.classList.toggle("is-active",i===index));if(prev)prev.disabled=index===0;if(next)next.disabled=index===featured.length-1;};
+    const go=index=>track.scrollTo({left:index*track.clientWidth,behavior:"smooth"});
+    prev?.addEventListener("click",()=>go(Math.max(0,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))-1)));
+    next?.addEventListener("click",()=>go(Math.min(featured.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))+1)));
+    dots?.addEventListener("click",event=>{const dot=event.target.closest("[data-head-slide]");if(dot)go(Number(dot.dataset.headSlide));});
+    track.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
+  }
   function renderTeams(teams=[]) {
-    const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;
-    teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
-    host.innerHTML=teams.map((t,i)=>{
-      const isMedia=(t.sport||"").toLowerCase()==="media";
+    const host=$("#teams .team-placeholder");
+    const all=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
+    renderFeaturedHeads(all);
+    if(!host || !all.length) return;
+    const remaining=all.filter(t=>!/^(ayush mathur|zaid quadri)$/i.test((t.name||"").replace(/^Dr\.\s*/i,"").trim()));
+    host.innerHTML=remaining.map((t,i)=>{
       const initial=escapeHTML((t.name||"A").replace(/^Dr\.\s*/i,"").slice(0,1).toUpperCase());
       const phone=t.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"";
-      return '<article class="team-person team-featured"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(t.photo))+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
+      const displayName=/^Dr\.\s*/i.test(t.name||"")?t.name:"Dr. "+(t.name||"");
+      return '<article class="team-person team-featured team-zig-card '+(i%2===1?'team-zig-right':'team-zig-left')+'"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(t.photo))+'" alt="'+escapeHTML(displayName)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(displayName)+'</button><p class="team-sport-label"><strong>SPORT</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
     }).join("");
-    host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(teams[Number(button.dataset.teamIndex)])));
+    host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(remaining[Number(button.dataset.teamIndex)])));
   }
   function renderMediaTeam(items=[]) {
-    // Protected profile: kept in site code, outside the editable CMS list.
-    const protectedMediaLead = {
-      name: "Umar Fazal",
-      role: "Head of IT Cell & Media",
-      group: "leadership",
-      photo: "/assets/uploads/WhatsApp Image 2026-12-07 at 1.13.34 PM.jpeg",
-      bio: "Leading AGNEE's technology, website, digital systems and media direction."
-    };
-    const leaders=[protectedMediaLead,...items.filter(person=>person.group==="leadership" && !/umar fazal/i.test(person.name||""))];
+    const umar={name:"Umar Fazal",role:"Head of IT Cell & Media",group:"leadership",photo:"/assets/uploads/WhatsApp Image 2026-12-07 at 1.13.34 PM.jpeg",bio:"Leading AGNEE's technology, website, digital systems and media direction."};
+    const bhupendra=items.find(person=>/bhupendra singh/i.test(person.name||""))||{name:"Bhupendra Singh",role:"Head of Social Media & Communication",group:"leadership",photo:"/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.57 PM-1.jpeg",bio:"Leading social media coverage, communication and the club's public updates."};
     const handlers=items.filter(person=>person.group==="handler");
-    const card=person=>{
-      const name=escapeHTML(person.name||"");
-      const role=escapeHTML(person.role||"MEDIA TEAM");
-      const photo=person.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(person.photo))+'" alt="'+name+'">':escapeHTML((person.name||"A").trim().slice(0,1).toUpperCase())+'<span>✳</span>';
-      return '<article class="team-person media-person'+(person.group==="leadership" && /umar fazal/i.test(person.name||"")?' media-lead':'')+'"><div class="team-mark">'+photo+'</div><div class="team-person-details"><span class="team-role-badge">'+role+'</span><h3>'+name+'</h3><p>'+escapeHTML(person.bio||"AGNEE Media & IT team member")+'</p></div></article>';
+    const card=(person,modifier="")=>{
+      const name=escapeHTML(person.name||""),role=escapeHTML(person.role||"MEDIA TEAM");
+      const photo=person.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(person.photo))+'" alt="'+name+'">':escapeHTML((person.name||"A").trim().slice(0,1).toUpperCase());
+      return '<article class="team-person media-person '+modifier+'"><div class="team-mark">'+photo+'</div><div class="team-person-details"><span class="team-role-badge">'+role+'</span><h3>'+name+'</h3><p>'+escapeHTML(person.bio||"AGNEE Media & IT team member")+'</p></div></article>';
     };
-    const leadershipHost=$("#mediaLeadershipGrid");
-    const handlersHost=$("#mediaHandlersGrid");
-    if(leadershipHost) leadershipHost.innerHTML=leaders.map(card).join("");
-    if(handlersHost) handlersHost.innerHTML=handlers.map(card).join("");
-    const banner=$("#mediaCinematicPhoto");
-    const bannerPerson=leaders.find(person=>person.photo);
-    if(banner && bannerPerson){banner.src=imageURL(bannerPerson.photo);banner.alt=(bannerPerson.name||"AGNEE")+" — Media & IT";}
+    const umarHost=$("#mediaUmarCard"),bhupendraHost=$("#mediaBhupendraCard"),track=$("#mediaHandlersTrack");
+    if(umarHost)umarHost.innerHTML=card(umar,"media-umar-card");
+    if(bhupendraHost)bhupendraHost.innerHTML=card(bhupendra,"media-bhupendra-card");
+    if(!track)return;
+    track.innerHTML=handlers.map((person,index)=>'<div class="media-handler-slide" aria-label="Handler '+(index+1)+' of '+handlers.length+'">'+card(person,"media-handler-card")+'</div>').join("");
+    const prev=$("#mediaHandlerPrev"),next=$("#mediaHandlerNext"),count=$("#mediaHandlerCount");
+    const update=()=>{const width=Math.max(1,track.clientWidth);const index=Math.max(0,Math.min(handlers.length-1,Math.round(track.scrollLeft/width)));if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(handlers.length).padStart(2,"0");if(prev)prev.disabled=index===0;if(next)next.disabled=index>=handlers.length-1;};
+    const go=index=>track.scrollTo({left:index*track.clientWidth,behavior:"smooth"});
+    prev?.addEventListener("click",()=>go(Math.max(0,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))-1)));
+    next?.addEventListener("click",()=>go(Math.min(handlers.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))+1)));
+    track.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
+    let timer=null;
+    const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+    const start=()=>{stop();if(handlers.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{const current=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));go((current+1)%handlers.length);},5200);};
+    const slider=$("#mediaHandlerSlider");slider?.addEventListener("mouseenter",stop);slider?.addEventListener("mouseleave",start);slider?.addEventListener("focusin",stop);slider?.addEventListener("focusout",start);start();
   }
   function openTeamProfile(person) {
     const modal=$("#profileModal"); if(!modal || !person) return;
@@ -99,8 +119,18 @@
   document.querySelectorAll("[data-profile-close]").forEach(el=>el.addEventListener("click",closeTeamProfile));
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeTeamProfile();});
   function renderPatrons(items=[]) {
-    const host=$("#patronsGrid"); if(!host || !items.length) return;
-    host.innerHTML=items.map(p=>'<article class="patron-card"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>PLACEHOLDER</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name)+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
+    const host=$("#patronsGrid"),track=$("#leadershipSliderTrack");if(!host||!track)return;
+    const find=pattern=>items.find(person=>pattern.test(person.name||""))||{};
+    const leaders=[find(/prabhu/i),find(/patil suresh/i),find(/vipin kumar varshney/i),find(/vivek rawat/i)];
+    track.innerHTML=leaders.map((p,index)=>'<article class="patron-card leadership-slide is-signature-profile" aria-label="Institutional leader '+(index+1)+' of '+leaders.length+'"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>TO BE ADDED</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name||"")+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
+    const dots=$("#leadershipSliderDots"),count=$("#leadershipSliderCount"),prev=$("#leadershipPrev"),next=$("#leadershipNext");
+    if(dots)dots.innerHTML=leaders.map((p,i)=>'<button type="button" class="leadership-slider-dot'+(i===0?' is-active':'')+'" data-slide="'+i+'" aria-label="Show '+escapeHTML(p.name)+'"></button>').join("");
+    const update=()=>{const index=Math.max(0,Math.min(leaders.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(leaders.length).padStart(2,"0");dots?.querySelectorAll(".leadership-slider-dot").forEach((dot,i)=>dot.classList.toggle("is-active",i===index));if(prev)prev.disabled=index===0;if(next)next.disabled=index===leaders.length-1;};
+    const go=index=>track.scrollTo({left:index*track.clientWidth,behavior:"smooth"});
+    prev?.addEventListener("click",()=>go(Math.max(0,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))-1)));
+    next?.addEventListener("click",()=>go(Math.min(leaders.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))+1)));
+    dots?.addEventListener("click",event=>{const dot=event.target.closest("[data-slide]");if(dot)go(Number(dot.dataset.slide));});
+    track.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
   }
   function renderInstitutionalLogos(site={}) {
     [["vimsLogo",site.vimsLogo]].forEach(([id,url])=>{
