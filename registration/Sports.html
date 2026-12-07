@@ -3,116 +3,56 @@
 <style>
 :root{--navy:#081321;--lime:#c9f31d;--paper:#f3f4ef;--muted:#667382}*{box-sizing:border-box}
 body{margin:0;background:var(--navy);color:#fff;font-family:Arial,sans-serif}.top{padding:15px 22px;background:var(--lime);color:var(--navy);font-size:11px;font-weight:900;letter-spacing:2px}
-.wrap{max-width:900px;width:calc(100% - 28px);margin:30px auto 55px}.eyebrow{color:var(--lime);font-size:10px;font-weight:900;letter-spacing:2px}
+.wrap{max-width:960px;width:calc(100% - 28px);margin:30px auto 55px}.eyebrow{color:var(--lime);font-size:10px;font-weight:900;letter-spacing:2px}
 h1{font-size:clamp(38px,7vw,68px);line-height:.9;letter-spacing:-2px;margin:14px 0}.lime{color:var(--lime)}.intro{color:#bdc6cf;line-height:1.55;margin-bottom:24px}
 .panel{background:var(--paper);color:var(--navy);padding:clamp(18px,4vw,34px);border-top:5px solid var(--lime);margin:18px 0}
 h2{font-size:17px;margin:0 0 16px;letter-spacing:.5px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label,.small-label{font-size:10px;font-weight:900;letter-spacing:1px}
 input,select{font:inherit;min-height:44px;padding:10px 12px;border:1px solid #cbd1cb;background:#fff;color:#081321;width:100%}
 button{border:0;background:var(--navy);color:var(--lime);padding:14px 18px;font-weight:900;letter-spacing:1px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
 .primary{width:100%;margin-top:14px}.notice{padding:13px;background:#e8eddf;color:#334020;font-size:12px;line-height:1.5;margin:14px 0}.flash{display:none;padding:15px;margin:15px 0;background:#e5f6a9;color:#203000;font-weight:800;line-height:1.5}.flash.show{display:block}.flash.error{background:#ffe3df;color:#721d13}
-.hidden{display:none!important}.person{border:1px solid #d4d9d1;padding:13px;margin:12px 0;background:#fff}.sport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sport-card{background:#fff;border:1px solid #d4d9d1;padding:13px}.sport-card h3{font-size:14px;margin:0 0 8px}.sport-card label{font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;margin:8px 0}.sport-card input[type=radio],.sport-card input[type=checkbox]{width:auto;min-height:0;accent-color:#657d00}
-.heads{font-size:12px;line-height:1.6;color:#344152;background:#e9ece5;padding:12px;margin-top:12px}.heads b{color:#081321}.roster-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.roster-head button{padding:9px 11px;font-size:10px}.player-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.player-grid .field{margin:5px 0}.remove{background:#76291f;color:#fff;padding:8px 10px;font-size:10px;margin-top:8px}
+.hidden{display:none!important}.sport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sport-card{background:#fff;border:1px solid #d4d9d1;padding:14px}.sport-card h3{font-size:14px;margin:0 0 8px}.sport-card .sport-meta{font-size:11px;color:#526071;line-height:1.5;margin:0 0 9px}.sport-card label{font-size:12px;font-weight:700;display:flex;align-items:flex-start;gap:8px;margin:9px 0}.sport-card input[type=checkbox]{width:auto;min-height:0;margin-top:2px;accent-color:#657d00}
+.heads{font-size:12px;line-height:1.6;color:#344152;background:#e9ece5;padding:12px;margin-top:12px}.heads b{color:#081321}.roster-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.roster-head button{padding:9px 11px;font-size:10px}.player-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.player-grid .field{margin:5px 0}.person{border:1px solid #d4d9d1;padding:13px;margin:12px 0;background:#fff}.remove{background:#76291f;color:#fff;padding:8px 10px;font-size:10px;margin-top:8px}.choice-title{font-weight:900;font-size:11px;color:#526071;letter-spacing:1px;margin:22px 0 9px}
 @media(max-width:560px){.sport-grid,.player-grid{grid-template-columns:1fr}.wrap{margin-top:22px}.panel{padding:18px}}
 </style></head><body><div class="top">AGNEE · VIMS OFFICIAL SPORTS CLUB</div><main class="wrap">
 <div class="eyebrow">OFFICIAL SPORTS ENTRY · SYMPHYSIS'26</div><h1>CHOOSE YOUR<br><span class="lime">SPORTS.</span></h1>
-<p class="intro">Use your Basic Registration (BR) number first. You may register for multiple sports. Registrations are automatically approved after successful submission.</p>
+<p class="intro">Verify your Basic Registration (BR) number, then select your events. You may register for multiple events. Team captains must use their own verified BR number.</p>
 <div id="flash" class="flash" role="status" aria-live="polite"></div>
 <section class="panel" id="brPanel"><h2>01 / VERIFY YOUR BR NUMBER</h2><div class="field"><label for="br">BASIC REGISTRATION NUMBER *</label><input id="br" placeholder="SY26-BR-XXXXXXXX" maxlength="16" autocomplete="off"></div><button id="verify" class="primary" type="button">VERIFY BR NUMBER ↗</button><div id="verified" class="notice hidden"></div></section>
 <form id="sportsForm" class="hidden">
-<section class="panel"><h2>02 / INDIVIDUAL &amp; TEAM SPORTS</h2><div id="personInfo" class="notice"></div>
-<p class="small-label">INDIVIDUAL SPORTS</p><div class="sport-grid" id="individualGrid"></div>
-<p class="small-label" style="margin-top:22px">TEAM SPORTS</p><div class="sport-grid" id="teamGrid"></div>
-<div class="notice">Chess is available in both categories. Select the registration type that applies. You can choose more than one sport.</div></section>
-<div id="details"></div>
-<button class="primary" id="submit" type="submit">SUBMIT SPORTS REGISTRATION ↗</button>
-</form><div class="footer" style="text-align:center;color:#8995a1;font-size:10px;letter-spacing:1px;margin-top:22px">AGNEE · PLAY BOLD. PLAY TOGETHER.</div></main>
+<section class="panel"><h2>02 / SELECT EVENTS</h2><div id="personInfo" class="notice"></div>
+<p class="small-label">INDIVIDUAL SPORTS & EVENTS</p><div class="sport-grid" id="individualGrid"></div>
+<p class="small-label" style="margin-top:24px">TEAM SPORTS & EVENTS</p><div class="sport-grid" id="teamGrid"></div>
+<div class="notice">You can select multiple events. For doubles, relays and team competitions, select the relevant team event. Athletics relay distance is subject to final confirmation with the Athletics Head.</div></section>
+<div id="details"></div><button class="primary" id="submit" type="submit">SUBMIT SPORTS REGISTRATION ↗</button>
+</form><div style="text-align:center;color:#8995a1;font-size:10px;letter-spacing:1px;margin-top:22px">AGNEE · PLAY BOLD. PLAY TOGETHER.</div></main>
 <script>
-const individual=["Table Tennis","Badminton","Athletics","Carrom","Chess"];
-const team=["Cricket","Football","Volleyball","Kabaddi","Tug of War","Kho-Kho","Throwball","E-Sports","Chess"];
-const heads={
-"Volleyball":[["Ayush Mathur","+91 81302 50006"]],
-"Football":[["Zaid Quadri","9768865088"]],
-"Carrom":[["Umar Fazal","7418157986"]],
-"Kabaddi":[["Surya Krishnakumar","7010425699"],["Anjali Kumari","Contact not provided"]],
-"Chess":[["Vazir Quazi","8010417142"]],
-"Kho-Kho":[["Yugal Khandare","9528482767"],["Priyanka Singh","Contact not provided"]],
-"Badminton":[["Harsh Raj","9910732607"],["Vandita Shekhar","Contact not provided"]],
-"Cricket":[["Pushpender Singh","8287745568"],["Rajat Verma","8299325628"]],
-"Table Tennis":[["Bhupender Singh","8168601312"]],
-"Athletics":[["Mihir Dhawale","7709929739"]],
-"Tug of War":[["Mohd. Umair Hashmi","9520238386"]],
-"Throwball":[["Mukta Singh","Contact not provided"]],
-"E-Sports":[["Ram Chandra","9949785017"],["Akash Alam","8868852777"]]
-};
-const flash=document.getElementById("flash"),verifyBtn=document.getElementById("verify"),brInput=document.getElementById("br");
-let participant=null;
+const OPTIONS=[
+ {sport:"Athletics",type:"individual",events:["100m","200m","Shot Put","Long Jump","Javelin Throw","Discus Throw"],note:"Boys & Girls categories."},
+ {sport:"Table Tennis",type:"individual",events:["Men's Singles","Women's Singles"]},
+ {sport:"Badminton",type:"individual",events:["Individual Entry"]},
+ {sport:"Chess",type:"individual",events:["Individual"]},
+ {sport:"Kabaddi",type:"team",events:["Boys Team","Girls Team"],roster:{playing:7,subs:4},note:"7 playing + 4 substitutes per team."},
+ {sport:"Kho-Kho",type:"team",events:["Boys Team","Girls Team"],roster:{playing:9,subs:3},note:"9 playing + 3 substitutes per team."},
+ {sport:"Volleyball",type:"team",events:["Boys Team","Girls Team"],roster:{playing:6,subs:4},note:"6 playing + 4 substitutes per team."},
+ {sport:"Athletics Relay",type:"team",events:["4×100m Relay","4×400m Relay"],roster:{playing:4,subs:0},note:"4 runners. Relay distance to be confirmed with Mihir Dhawale."},
+ {sport:"Table Tennis",type:"team",events:["Men's Doubles","Women's Doubles","Mixed Doubles"],roster:{playing:2,subs:0},note:"2 players per doubles entry."},
+ {sport:"Carrom",type:"team",events:["2 vs 2"],roster:{playing:2,subs:0},note:"2 players per side."},
+ {sport:"Chess",type:"team",events:["Team Entry"],roster:{playing:3,subs:1},note:"3 playing + 1 substitute."},
+ {sport:"Cricket",type:"team",events:["Team Entry"],note:"Team roster size to be confirmed by the organisers."},
+ {sport:"Tug of War",type:"team",events:["Team Entry"],note:"Team roster size to be confirmed by the organisers."},
+ {sport:"Football",type:"team",events:["Team Entry"],note:"Team roster size to be confirmed by the organisers."},
+ {sport:"Throwball",type:"team",events:["Team Entry"],note:"Team roster size to be confirmed by the organisers."},
+ {sport:"E-Sports",type:"team",events:["Team Entry"],note:"Team roster size to be confirmed by the organisers."}
+];
+const heads={"Volleyball":[["Ayush Mathur","+91 81302 50006"]],"Football":[["Zaid Quadri","9768865088"]],"Carrom":[["Umar Fazal","7418157986"]],"Kabaddi":[["Surya Krishnakumar","7010425699"],["Anjali Kumari","Contact not provided"]],"Chess":[["Vazir Quazi","8010417142"]],"Kho-Kho":[["Yugal Khandare","9528482767"],["Priyanka Singh","Contact not provided"]],"Badminton":[["Harsh Raj","9910732607"],["Vandita Shekhar","Contact not provided"]],"Cricket":[["Pushpender Singh","8287745568"],["Rajat Verma","8299325628"]],"Table Tennis":[["Bhupender Singh","8168601312"]],"Athletics":[["Mihir Dhawale","7709929739"]],"Tug of War":[["Mohd. Umair Hashmi","9520238386"]],"Throwball":[["Mukta Singh","Contact not provided"]]};
+const flash=document.getElementById("flash"),verifyBtn=document.getElementById("verify"),brInput=document.getElementById("br");let participant=null;
 function message(t,err){flash.textContent=t;flash.className="flash show"+(err?" error":"");flash.scrollIntoView({behavior:"smooth",block:"center"});}
-function card(sport,types){const d=document.createElement("div");d.className="sport-card";d.dataset.sport=sport;d.innerHTML='<h3>'+sport+'</h3>'+types.map(t=>'<label><input type="checkbox" class="sport-choice" value="'+t+'"> '+t+'</label>').join('');d.querySelectorAll("input").forEach(x=>x.addEventListener("change",renderDetails));return d;}
-individual.forEach(s=>document.getElementById("individualGrid").appendChild(card(s, s==="Chess"?["Individual"]:["Individual"])));
-team.forEach(s=>{if(s==="Chess"){document.getElementById("teamGrid").appendChild(card(s,["Team"]));}else document.getElementById("teamGrid").appendChild(card(s,["Team"]));});
-function selected(){return [...document.querySelectorAll(".sport-choice:checked")].map(x=>({sport:x.closest(".sport-card").dataset.sport,type:x.value.toLowerCase()}));}
-function headHtml(s){return (heads[s]||[]).length?'<div class="heads"><b>SPORTS HEAD</b><br>'+heads[s].map(h=>h[0]+' · '+h[1]).join('<br>')+'</div>':'<div class="heads">Sports Head contact details will be shared by the organisers.</div>';}
-function renderDetails(){
- const host=document.getElementById("details");host.innerHTML="";
- selected().forEach((entry,i)=>{
-  const box=document.createElement("section");box.className="panel";box.dataset.sport=entry.sport;box.dataset.type=entry.type;
-  const title=entry.type==="team"?"TEAM REGISTRATION":"INDIVIDUAL REGISTRATION";
-  box.innerHTML='<h2>03 / '+(i+1)+' · '+entry.sport.toUpperCase()+' — '+title+'</h2>'+
-   '<div class="field"><label>GENDER CATEGORY *</label><select class="gender" required><option value="">Choose category</option><option>Boys</option><option>Girls</option>'+(entry.type==="team"?'<option>Mixed</option>':'')+'</select></div>'+
-   (entry.type==="team"?'<div class="notice">The BR holder is the team captain and is added automatically as the first player. Add every other team member below.</div><div class="roster-head"><b>TEAM ROSTER</b><button type="button" class="add-player">+ ADD PLAYER</button></div><div class="roster"></div>':'<div class="notice">Your verified Basic Registration details will be used for this individual entry.</div>')+
-   headHtml(entry.sport);
-  host.appendChild(box);
-  if(entry.type==="team"){
-   const roster=box.querySelector(".roster");
-   roster.appendChild(playerCard(participant,true));
-   box.querySelector(".add-player").addEventListener("click",()=>roster.appendChild(playerCard(null,false)));
-  }
- });
-}
-function playerCard(p,captain){
- const wrap=document.createElement("div");wrap.className="person";
- wrap.innerHTML='<div class="player-grid">'+
- '<div class="field"><label>PLAYER NAME *</label><input class="p-name" required maxlength="100" '+(captain?'readonly':'')+'></div>'+
- '<div class="field"><label>BATCH *</label><input class="p-batch" required maxlength="30" '+(captain?'readonly':'')+'></div>'+
- '<div class="field"><label>ROLL NUMBER *</label><input class="p-roll" required maxlength="40" '+(captain?'readonly':'')+'></div>'+
- '<div class="field"><label>CONTACT NUMBER *</label><input class="p-contact" required maxlength="14" '+(captain?'readonly':'')+'></div></div>'+
- (captain?'<b style="font-size:10px">TEAM CAPTAIN · VERIFIED BR HOLDER</b>':'<button type="button" class="remove">REMOVE PLAYER</button>');
- if(p){wrap.querySelector(".p-name").value=p.name||"";wrap.querySelector(".p-batch").value=p.batch||"";wrap.querySelector(".p-roll").value=p.rollNo||"";wrap.querySelector(".p-contact").value=p.contact||"";}
- const remove=wrap.querySelector(".remove");if(remove)remove.addEventListener("click",()=>wrap.remove());
- return wrap;
-}
-verifyBtn.addEventListener("click",()=>{
- const br=brInput.value.trim().toUpperCase();if(!br){message("Enter your BR number first.",true);return;}
- verifyBtn.disabled=true;verifyBtn.textContent="VERIFYING…";
- google.script.run.withSuccessHandler(r=>{
-  verifyBtn.disabled=false;verifyBtn.textContent="VERIFY BR NUMBER ↗";
-  if(!r||!r.valid){message(r&&r.message?r.message:"BR verification failed.",true);return;}
-  participant=r.participant;
-  document.getElementById("verified").classList.remove("hidden");
-  document.getElementById("verified").textContent="Verified: "+participant.name+" · "+participant.rollNo+" · "+participant.brNumber;
-  document.getElementById("personInfo").textContent="BR VERIFIED · "+participant.name+" · "+participant.rollNo+" · "+participant.batch;
-  document.getElementById("sportsForm").classList.remove("hidden");document.getElementById("brPanel").classList.add("hidden");
-  renderDetails();
- }).withFailureHandler(e=>{verifyBtn.disabled=false;verifyBtn.textContent="VERIFY BR NUMBER ↗";message(e&&e.message?e.message:"Could not verify BR number.",true);}).verifyBrNumber(br);
-});
-document.getElementById("sportsForm").addEventListener("submit",e=>{
- e.preventDefault();const entries=selected();if(!entries.length){message("Choose at least one sport.",true);return;}
- const payload={brNumber:participant.brNumber,entries:[]};
- for(const entry of entries){
-  const box=[...document.querySelectorAll("#details .panel")].find(x=>x.dataset.sport===entry.sport&&x.dataset.type===entry.type);
-  const gender=box.querySelector(".gender").value;if(!gender){message("Choose a gender category for "+entry.sport+".",true);box.scrollIntoView({behavior:"smooth"});return;}
-  const item={sport:entry.sport,type:entry.type,gender};
-  if(entry.type==="team"){
-   item.players=[...box.querySelectorAll(".person")].map(p=>({name:p.querySelector(".p-name").value.trim(),batch:p.querySelector(".p-batch").value.trim(),rollNo:p.querySelector(".p-roll").value.trim(),contact:p.querySelector(".p-contact").value.trim()}));
-   if(!item.players.length||item.players.some(p=>!p.name||!p.batch||!p.rollNo||!p.contact)){message("Complete all team member details for "+entry.sport+".",true);box.scrollIntoView({behavior:"smooth"});return;}
-  }
-  payload.entries.push(item);
- }
- const btn=document.getElementById("submit");btn.disabled=true;btn.textContent="SUBMITTING…";
- google.script.run.withSuccessHandler(r=>{
-  btn.disabled=false;btn.textContent="SUBMIT SPORTS REGISTRATION ↗";
-  if(r&&r.success){message("SPORTS REGISTRATION CONFIRMED · "+r.count+" sport(s) · STATUS: "+r.status+". Your BR is linked to every entry.",false);document.getElementById("sportsForm").reset();document.getElementById("sportsForm").classList.add("hidden");document.getElementById("brPanel").classList.remove("hidden");document.getElementById("brPanel").querySelector("#verified").classList.add("hidden");document.getElementById("brPanel").querySelector("#verified").textContent="";document.getElementById("details").innerHTML="";document.querySelectorAll(".sport-choice").forEach(x=>x.checked=false);participant=null;brInput.value="";}
-  else message("Submission could not be completed.",true);
- }).withFailureHandler(err=>{btn.disabled=false;btn.textContent="SUBMIT SPORTS REGISTRATION ↗";message(err&&err.message?err.message:"Sports registration failed. Please try again.",true);}).submitSportsRegistration(payload);
-});
+function renderOptions(type,id){const host=document.getElementById(id);OPTIONS.filter(o=>o.type===type).forEach((o,i)=>{const card=document.createElement("div");card.className="sport-card";card.innerHTML='<h3>'+o.sport+'</h3>'+(o.note?'<p class="sport-meta">'+o.note+'</p>':'')+o.events.map(ev=>'<label><input type="checkbox" class="event-choice" data-sport="'+o.sport+'" data-type="'+o.type+'" data-event="'+ev+'" value="1"> '+ev+'</label>').join('');card.querySelectorAll("input").forEach(x=>x.addEventListener("change",renderDetails));host.appendChild(card);});}
+renderOptions("individual","individualGrid");renderOptions("team","teamGrid");
+function selected(){return [...document.querySelectorAll(".event-choice:checked")].map(x=>({sport:x.dataset.sport,type:x.dataset.type,event:x.dataset.event,config:OPTIONS.find(o=>o.sport===x.dataset.sport&&o.type===x.dataset.type&&o.events.includes(x.dataset.event))}));}
+function headHtml(s){return (heads[s]||[]).length?'<div class="heads"><b>SPORTS HEAD</b><br>'+heads[s].map(h=>h[0]+' · '+h[1]).join('<br>')+'</div>':'';}
+function renderDetails(){const host=document.getElementById("details");host.innerHTML="";selected().forEach((entry,i)=>{const cfg=entry.config,box=document.createElement("section");box.className="panel";box.dataset.key=entry.sport+"|"+entry.type+"|"+entry.event;const isTeam=entry.type==="team";const fixed=cfg.roster?'<div class="notice">Required roster: '+cfg.roster.playing+' playing'+(cfg.roster.subs?' + '+cfg.roster.subs+' substitutes':'')+'. Enter the captain as a playing member.</div>':'';box.innerHTML='<h2>03 / '+(i+1)+' · '+entry.sport.toUpperCase()+' — '+entry.event.toUpperCase()+'</h2><div class="field"><label>GENDER CATEGORY *</label><select class="gender" required><option value="">Choose category</option><option>Boys</option><option>Girls</option>'+(entry.event==="Mixed Doubles"?'<option selected>Mixed</option>':'')+'</select></div>'+(isTeam?fixed+'<div class="notice">The verified BR holder is the team captain and is added automatically as the first playing member.</div><div class="roster-head"><b>TEAM ROSTER</b><button type="button" class="add-player">+ ADD PLAYER</button></div><div class="roster"></div>':'<div class="notice">Your verified Basic Registration details will be used for this individual event.</div>')+headHtml(entry.sport);host.appendChild(box);if(isTeam){const roster=box.querySelector(".roster");roster.appendChild(playerCard(participant,true));box.querySelector(".add-player").addEventListener("click",()=>{const count=roster.querySelectorAll(".person").length;if(cfg.roster&&count>=cfg.roster.playing+cfg.roster.subs){message("Maximum roster reached for "+entry.sport+".",true);return;}roster.appendChild(playerCard(null,false));});}});}
+function playerCard(p,captain){const wrap=document.createElement("div");wrap.className="person";wrap.innerHTML='<div class="player-grid"><div class="field"><label>PLAYER NAME *</label><input class="p-name" required maxlength="100" '+(captain?'readonly':'')+'></div><div class="field"><label>BATCH *</label><input class="p-batch" required maxlength="30" '+(captain?'readonly':'')+'></div><div class="field"><label>ROLL NUMBER *</label><input class="p-roll" required maxlength="40" '+(captain?'readonly':'')+'></div><div class="field"><label>CONTACT NUMBER *</label><input class="p-contact" required maxlength="14" '+(captain?'readonly':'')+'></div></div><div class="field"><label>PLAYER CATEGORY *</label><select class="p-role" '+(captain?'disabled':'')+'><option value="Playing" selected>Playing</option><option value="Substitute">Substitute</option></select></div>'+(captain?'<b style="font-size:10px">TEAM CAPTAIN · VERIFIED BR HOLDER</b>':'<button type="button" class="remove">REMOVE PLAYER</button>');if(p){wrap.querySelector(".p-name").value=p.name||"";wrap.querySelector(".p-batch").value=p.batch||"";wrap.querySelector(".p-roll").value=p.rollNo||"";wrap.querySelector(".p-contact").value=p.contact||"";}const rm=wrap.querySelector(".remove");if(rm)rm.addEventListener("click",()=>wrap.remove());return wrap;}
+verifyBtn.addEventListener("click",()=>{const br=brInput.value.trim().toUpperCase();if(!br){message("Enter your BR number first.",true);return;}verifyBtn.disabled=true;verifyBtn.textContent="VERIFYING…";google.script.run.withSuccessHandler(r=>{verifyBtn.disabled=false;verifyBtn.textContent="VERIFY BR NUMBER ↗";if(!r||!r.valid){message(r&&r.message?r.message:"BR verification failed.",true);return;}participant=r.participant;document.getElementById("verified").classList.remove("hidden");document.getElementById("verified").textContent="Verified: "+participant.name+" · "+participant.rollNo+" · "+participant.brNumber;document.getElementById("personInfo").textContent="BR VERIFIED · "+participant.name+" · "+participant.rollNo+" · "+participant.batch;document.getElementById("sportsForm").classList.remove("hidden");document.getElementById("brPanel").classList.add("hidden");renderDetails();}).withFailureHandler(e=>{verifyBtn.disabled=false;verifyBtn.textContent="VERIFY BR NUMBER ↗";message(e&&e.message?e.message:"Could not verify BR number.",true);}).verifyBrNumber(br);});
+document.getElementById("sportsForm").addEventListener("submit",e=>{e.preventDefault();const entries=selected();if(!entries.length){message("Choose at least one event.",true);return;}const payload={brNumber:participant.brNumber,entries:[]};for(const entry of entries){const box=[...document.querySelectorAll("#details .panel")].find(x=>x.dataset.key===entry.sport+"|"+entry.type+"|"+entry.event);const gender=box.querySelector(".gender").value;if(!gender){message("Choose a gender category for "+entry.sport+".",true);box.scrollIntoView({behavior:"smooth"});return;}const item={sport:entry.sport,type:entry.type,event:entry.event,gender};if(entry.type==="team"){item.players=[...box.querySelectorAll(".person")].map(p=>({name:p.querySelector(".p-name").value.trim(),batch:p.querySelector(".p-batch").value.trim(),rollNo:p.querySelector(".p-roll").value.trim(),contact:p.querySelector(".p-contact").value.trim(),role:p.querySelector(".p-role").value}));if(item.players.some(p=>!p.name||!p.batch||!p.rollNo||!p.contact)){message("Complete all team member details for "+entry.sport+".",true);return;}const cfg=entry.config;if(cfg.roster){const playing=item.players.filter(p=>p.role==="Playing").length,subs=item.players.filter(p=>p.role==="Substitute").length;if(playing!==cfg.roster.playing||subs!==cfg.roster.subs){message(entry.sport+" requires exactly "+cfg.roster.playing+" playing"+(cfg.roster.subs?" and "+cfg.roster.subs+" substitutes":"")+". Current: "+playing+" playing, "+subs+" substitutes.",true);box.scrollIntoView({behavior:"smooth"});return;}}if(item.players[0].name.toLowerCase()!==participant.name.toLowerCase()||item.players[0].rollNo.toLowerCase()!==participant.rollNo.toLowerCase()){message("The verified BR holder must remain the first player / captain.",true);return;}}payload.entries.push(item);}const btn=document.getElementById("submit");btn.disabled=true;btn.textContent="SUBMITTING…";google.script.run.withSuccessHandler(r=>{btn.disabled=false;btn.textContent="SUBMIT SPORTS REGISTRATION ↗";if(r&&r.success){message("SPORTS REGISTRATION CONFIRMED · "+r.count+" event(s) · STATUS: "+r.status+". Your BR is linked to every entry.",false);document.getElementById("sportsForm").reset();document.getElementById("sportsForm").classList.add("hidden");document.getElementById("brPanel").classList.remove("hidden");document.getElementById("verified").classList.add("hidden");document.getElementById("details").innerHTML="";document.querySelectorAll(".event-choice").forEach(x=>x.checked=false);participant=null;brInput.value="";}else message("Submission could not be completed.",true);}).withFailureHandler(err=>{btn.disabled=false;btn.textContent="SUBMIT SPORTS REGISTRATION ↗";message(err&&err.message?err.message:"Sports registration failed. Please try again.",true);}).submitSportsRegistration(payload);});
 </script></body></html>
