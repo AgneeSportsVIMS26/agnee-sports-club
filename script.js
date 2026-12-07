@@ -39,7 +39,7 @@
     const old=$(".score-empty",board); if(old) old.outerHTML=items;
   }
   function renderTeams(teams=[]) {
-    const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;
+    const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;\n    teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
     host.innerHTML=teams.map((t,i)=>{
       const isMedia=(t.sport||"").toLowerCase()==="media";
       const initial=escapeHTML((t.name||"A").replace(/^Dr\\.\\s*/i,"").slice(0,1).toUpperCase());
