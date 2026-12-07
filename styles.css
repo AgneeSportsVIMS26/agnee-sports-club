@@ -299,3 +299,16 @@ img,video,iframe{max-width:100%}
   }
 }
 
+
+
+/* Match the Media Head fade-out gradient on every Head card */
+#teams .team-placeholder .team-person,
+#teams .team-placeholder .team-person.team-featured{
+  background:linear-gradient(110deg,#101f31 0%,#26384a 22%,#e9ece5 72%) !important;
+}
+#teams .team-placeholder .team-person .team-person-details{
+  background:transparent !important;
+}
+#teams .team-placeholder .team-person .team-bio{
+  border-top-color:rgba(8,19,33,.18);
+}
