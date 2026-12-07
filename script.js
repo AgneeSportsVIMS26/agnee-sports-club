@@ -98,9 +98,38 @@
   }
   document.querySelectorAll("[data-profile-close]").forEach(el=>el.addEventListener("click",closeTeamProfile));
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeTeamProfile();});
-  function renderPatrons(items=[]) {
-    const host=$("#patronsGrid"); if(!host || !items.length) return;
-    host.innerHTML=items.map(p=>'<article class="patron-card"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>PLACEHOLDER</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name)+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
+  function renderPatrons(items=[], mediaItems=[]) {
+    const host=$("#patronsGrid"), track=$("#leadershipSliderTrack");
+    if(!host || !track) return;
+    const mediaLead=mediaItems.filter(person=>person.group==="leadership");
+    const umar={name:"Umar Fazal",role:"Head of IT Cell & Media",department:"AGNEE · Media & Digital Presence",photo:"/assets/uploads/WhatsApp Image 2026-12-07 at 1.13.34 PM.jpeg",bio:"Leading AGNEE's technology, website, digital systems and media direction."};
+    const bhupendra=mediaLead.find(person=>/bhupendra singh/i.test(person.name||{}))||{};
+    const findPatron=pattern=>items.find(person=>pattern.test(person.name||""))||{};
+    const vipin=findPatron(/vipin kumar varshney/i), vivek=findPatron(/vivek rawat/i), prabhu=findPatron(/prabhu/i);
+    const leaders=[
+      umar,
+      {...bhupendra,department:"AGNEE · Social Media & Communication"},
+      vipin,
+      vivek,
+      prabhu
+    ];
+    track.innerHTML=leaders.map((p,index)=>'<article class="patron-card leadership-slide" aria-label="Leader '+(index+1)+' of '+leaders.length+'"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>TO BE ADDED</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name||"")+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
+    const dots=$("#leadershipSliderDots"), count=$("#leadershipSliderCount"), prev=$("#leadershipPrev"), next=$("#leadershipNext");
+    if(dots) dots.innerHTML=leaders.map((p,i)=>'<button type="button" class="leadership-slider-dot'+(i===0?' is-active':'')+'" data-slide="'+i+'" aria-label="Show '+escapeHTML(p.name)+'"></button>').join("");
+    const update=()=>{
+      const index=Math.max(0,Math.min(leaders.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
+      if(count) count.textContent=String(index+1).padStart(2,"0")+" / "+String(leaders.length).padStart(2,"0");
+      dots?.querySelectorAll(".leadership-slider-dot").forEach((dot,i)=>dot.classList.toggle("is-active",i===index));
+      if(prev) prev.disabled=index===0;
+      if(next) next.disabled=index===leaders.length-1;
+    };
+    const go=index=>track.scrollTo({left:index*track.clientWidth,behavior:"smooth"});
+    prev?.addEventListener("click",()=>go(Math.max(0,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))-1)));
+    next?.addEventListener("click",()=>go(Math.min(leaders.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))+1)));
+    dots?.addEventListener("click",event=>{const dot=event.target.closest("[data-slide]");if(dot)go(Number(dot.dataset.slide));});
+    track.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
+    update();
   }
   function renderInstitutionalLogos(site={}) {
     [["vimsLogo",site.vimsLogo]].forEach(([id,url])=>{
@@ -136,7 +165,7 @@
     setText(".about-section .large-copy",site.aboutLead);
     const paragraphs=$(".about-copy"); if(paragraphs && Array.isArray(site.aboutParagraphs) && site.aboutParagraphs.length) paragraphs.querySelectorAll("p").forEach((p,i)=>{if(site.aboutParagraphs[i]) p.textContent=site.aboutParagraphs[i];});
     savedSports=Array.isArray(data.sports)?data.sports:[]; renderSports(savedSports);
-    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderTeams(data.teams); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
+    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons, data.mediaTeam||[]); renderTeams(data.teams); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
   }).catch(error=>console.warn("AGNEE content could not be loaded:",error));
 
   const form=$("#joinForm");
