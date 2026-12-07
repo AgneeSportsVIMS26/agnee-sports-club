@@ -76,6 +76,16 @@ content:
           - { name: sport, label: Sport or department, type: string }
           - { name: photo, label: Photo, type: image }
           - { name: bio, label: Short introduction, type: text }
+      - name: mediaTeam
+        label: Media & IT leadership and social media handlers
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: role, label: Role or position, type: string, required: true }
+          - { name: group, label: Team group, type: select, options: { values: [leadership, handler] }, required: true }
+          - { name: photo, label: Portrait photo, type: image }
+          - { name: bio, label: Short introduction, type: text }
       - name: gallery
         label: Photo gallery
         type: object
