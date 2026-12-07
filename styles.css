@@ -343,3 +343,21 @@ body > main > section{
   width:100% !important;
   max-width:100% !important;
 }
+
+
+/* Keep the dark fade on the photo side; keep names and details on the light side */
+#teams .team-placeholder .team-person,
+#teams .team-placeholder .team-person.team-featured{
+  background:linear-gradient(90deg,#101f31 0%,#26384a 12%,#e9ece5 32%,#e9ece5 100%) !important;
+}
+#teams .team-placeholder .team-person .team-person-details{
+  color:#081321 !important;
+  background:transparent !important;
+}
+#teams .team-placeholder .team-person .team-name-trigger{
+  color:#081321 !important;
+}
+#teams .team-placeholder .team-person .team-sport-label,
+#teams .team-placeholder .team-person .team-bio{
+  color:#596575 !important;
+}
