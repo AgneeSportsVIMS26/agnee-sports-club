@@ -13,11 +13,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
     <style>
-      .creator-signature{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:19px 24px;border-top:1px solid rgba(255,255,255,.13);color:#fff;text-align:center}
-      .creator-signature-kicker{font-size:8px;font-weight:800;letter-spacing:2px;color:#aab3bd}
-      .creator-signature strong{font:900 22px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:1.5px;color:#c9f31d}
-      .creator-signature-role{font-size:8px;font-weight:800;letter-spacing:1.2px;color:#aab3bd}
-      @media(max-width:640px){.creator-signature{gap:8px 11px;padding:17px 18px}.creator-signature strong{font-size:20px}}
+      #creator-signature-lock.creator-signature{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;flex-wrap:wrap!important;padding:19px 24px!important;border-top:1px solid rgba(255,255,255,.13)!important;color:#fff!important;text-align:center!important;visibility:visible!important;opacity:1!important}
+#creator-signature-lock .creator-signature-kicker{display:inline-block!important;font-size:8px!important;font-weight:800!important;letter-spacing:2px!important;color:#aab3bd!important}
+#creator-signature-lock strong{display:inline-block!important;font:900 22px/1 'Barlow Condensed',Impact,sans-serif!important;letter-spacing:1.5px!important;color:#c9f31d!important;text-transform:uppercase!important}
+#creator-signature-lock .creator-signature-role{display:inline-block!important;font-size:8px!important;font-weight:800!important;letter-spacing:1.2px!important;color:#aab3bd!important}
+@media(max-width:640px){#creator-signature-lock.creator-signature{gap:8px 11px!important;padding:17px 18px!important}#creator-signature-lock strong{font-size:20px!important}}
     </style>
 
   <link rel="icon" href="assets/agnee-logo.svg" type="image/svg+xml">
@@ -234,7 +234,7 @@
       <p>One campus. Many sports.<br><strong>One spirit.</strong></p>
       <div class="footer-links"><a href="#about">About</a><a href="#sports">Sports</a><a href="#events">Events</a><a href="#join">Join</a></div>
     </div>
-    <div class="page-width creator-signature" aria-label="Website creator credit">
+    <div id="creator-signature-lock" class="page-width creator-signature" data-signature-lock="protected" aria-label="Website creator credit">
       <span class="creator-signature-kicker">A CREATION BY</span><strong>UMAR FAZAL</strong><span class="creator-signature-role">ORIGINAL CREATOR &amp; WEBSITE ARCHITECT</span>
     </div>
     <div class="page-width footer-bottom"><span>© <span id="year"></span> AGNEE · Venkateshwara Institute of Medical Sciences</span><a href="#top">BACK TO TOP ↑</a></div>
