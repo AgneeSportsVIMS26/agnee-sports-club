@@ -567,3 +567,58 @@ body > main > section{
   #teams .team-photo-featured .team-person-details{padding:14px}
   #teams .team-photo-featured .team-name-trigger{font-size:23px}
 }
+
+
+/* Guidance and Sports Heads use the same portrait-led signature card. */
+.heads-feature-slider{max-width:860px;margin:0 auto 34px}
+.heads-feature-slider .leadership-slide{background:#e8ece4}
+.heads-feature-slider .patron-photo-slot img{object-fit:cover;object-position:center 24%}
+.heads-feature-slider .patron-copy{background:linear-gradient(135deg,#edf0e8 0%,#e2e8dc 100%)}
+.heads-feature-slider .patron-copy h3{font-size:clamp(30px,4.4vw,48px)}
+#teams .team-placeholder{margin-top:24px}
+#teams .team-placeholder .team-person{background:#e9ece5;border:1px solid rgba(154,185,26,.25);box-shadow:0 12px 28px rgba(17,30,39,.07);padding:12px}
+#teams .team-placeholder .team-mark{overflow:hidden}
+#teams .team-placeholder .team-mark img{width:100%;height:100%;object-fit:cover}
+.media-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:22px;align-items:stretch;margin-top:30px}
+.media-left-column,.media-right-column{min-width:0}
+.media-left-column{display:flex;flex-direction:column;gap:14px}
+.media-left-column .media-team-subheading{margin:0 0 4px}
+.media-left-column .media-bhupendra-heading{margin-top:18px}
+.media-umar-card .media-person{display:grid;grid-template-columns:160px minmax(0,1fr);min-height:230px;background:#e9ece5;border:1px solid rgba(201,243,29,.25);box-shadow:0 18px 42px rgba(0,0,0,.28);overflow:hidden}
+.media-umar-card .team-mark{height:100%;min-height:230px;overflow:hidden;background:#102b26}
+.media-umar-card .team-mark img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.media-umar-card .team-person-details{padding:20px 16px;display:flex;flex-direction:column;justify-content:center}
+.media-umar-card h3{font:900 34px/.95 var(--display);color:#081321;margin:0}
+.media-umar-card p,.media-bhupendra-card p{font-size:10px;line-height:1.65;color:#596575;margin:9px 0 0}
+.media-umar-card .team-role-badge,.media-bhupendra-card .team-role-badge{font-size:8px;color:#617914}
+.media-bhupendra-card .media-person{display:grid;grid-template-columns:88px minmax(0,1fr);min-height:112px;max-width:100%;background:#e9ece5;border:1px solid rgba(201,243,29,.2);box-shadow:0 12px 28px rgba(0,0,0,.2);overflow:hidden}
+.media-bhupendra-card .team-mark{height:100%;min-height:112px;overflow:hidden;background:#102b26}
+.media-bhupendra-card .team-mark img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.media-bhupendra-card .team-person-details{padding:12px;display:flex;flex-direction:column;justify-content:center}
+.media-bhupendra-card h3{font:900 22px/.98 var(--display);color:#081321;margin:0}
+.media-handler-slider{border:1px solid rgba(201,243,29,.2);background:rgba(3,15,13,.35);box-shadow:0 18px 42px rgba(0,0,0,.22);overflow:hidden}
+.media-handler-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.media-handler-track::-webkit-scrollbar{display:none}
+.media-handler-slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;padding:12px}
+.media-handler-card.media-person{display:grid;grid-template-columns:minmax(150px,42%) minmax(0,1fr);min-height:330px;background:#e9ece5;overflow:hidden}
+.media-handler-card .team-mark{height:100%;min-height:330px;overflow:hidden;background:#102b26}
+.media-handler-card .team-mark img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.media-handler-card .team-person-details{padding:22px;display:flex;flex-direction:column;justify-content:center}
+.media-handler-card h3{font:900 clamp(28px,3.2vw,40px)/.95 var(--display);color:#081321;margin:0}
+.media-handler-card p{font-size:11px;line-height:1.7;color:#596575;margin:10px 0 0}
+.media-handler-controls{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#c9f31d;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.media-handler-arrow{width:36px;height:36px;border:1px solid rgba(201,243,29,.45);background:rgba(201,243,29,.08);color:#c9f31d;font-size:20px;cursor:pointer}
+.media-handler-arrow:disabled{opacity:.3;cursor:not-allowed}
+@media(max-width:760px){
+ .media-layout{grid-template-columns:1fr;gap:30px}
+ .media-umar-card .media-person{grid-template-columns:118px minmax(0,1fr);min-height:175px}
+ .media-umar-card .team-mark{min-height:175px}
+ .media-umar-card h3{font-size:27px}
+ .media-bhupendra-card .media-person{grid-template-columns:84px minmax(0,1fr);min-height:105px}
+ .media-bhupendra-card .team-mark{min-height:105px}
+ .media-handler-card.media-person{grid-template-columns:112px minmax(0,1fr);min-height:220px}
+ .media-handler-card .team-mark{min-height:220px}
+ .media-handler-card .team-person-details{padding:14px}
+ .media-handler-card h3{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.media-handler-track,.leadership-slider-track{scroll-behavior:auto}}
