@@ -464,12 +464,15 @@ function submitSportsRegistration(data) {
     let players=[];
     if(type==="team") {
       if(!Array.isArray(entry.players)||entry.players.length<1||entry.players.length>60) throw new Error("Enter the team roster for "+sport+".");
-      players=entry.players.map(function(player) {
-        const p={name:String(player.name||"").trim().replace(/\s+/g," "),batch:String(player.batch||"").trim(),rollNo:String(player.rollNo||"").trim(),contact:String(player.contact||"").replace(/[^0-9+]/g,""),gender:String(player.gender||""),role:String(player.role||"Playing")};
-        if(!p.name||p.name.length>100||!p.batch||p.batch.length>30||!p.rollNo||p.rollNo.length>40||!/^(?:\+?[0-9]{10,13})$/.test(p.contact)||["Playing","Substitute"].indexOf(p.role)<0) throw new Error("Complete valid details for every team member in "+sport+".");
+      const isDoubles=(sport==="Table Tennis"||sport==="Badminton")&&["Men's Doubles","Women's Doubles","Mixed Doubles"].indexOf(event)>=0;
+      players=entry.players.map(function(player,index) {
+        const p={name:String(player.name||"").trim().replace(/\s+/g," "),batch:String(player.batch||"").trim(),brNumber:String(player.brNumber||"").trim().toUpperCase(),gender:String(player.gender||""),role:String(player.role||"Playing")};
+        if(!p.name||p.name.length>100||!p.batch||p.batch.length>30||["Playing","Substitute"].indexOf(p.role)<0) throw new Error("Enter a valid name and batch for every team member in "+sport+".");
+        if(isDoubles&&index===1){const second=verifyBrNumber(p.brNumber);if(!second.valid)throw new Error("Second doubles player: "+second.message);if(second.participant.name.toLowerCase()!==p.name.toLowerCase()||second.participant.batch.toLowerCase()!==p.batch.toLowerCase())throw new Error("The second player's name and batch must match the verified BR record.");p.verifiedBrNumber=second.participant.brNumber;}
         return p;
       });
-      if(players[0].name.toLowerCase()!==person.name.toLowerCase()||players[0].rollNo.toLowerCase()!==person.rollNo.toLowerCase()) throw new Error("The verified BR holder must be the team captain/first player for "+sport+".");
+      if(players[0].name.toLowerCase()!==person.name.toLowerCase()||players[0].batch.toLowerCase()!==person.batch.toLowerCase()) throw new Error("The verified BR holder must be the team captain/first player for "+sport+".");
+      if(isDoubles&&players.length!==2)throw new Error("Doubles requires exactly two verified participants.");
       if((sport==="Table Tennis"||sport==="Badminton")&&event==="Mixed Doubles"&&(players.length!==2||players.filter(function(p){return p.gender==="Male";}).length!==1||players.filter(function(p){return p.gender==="Female";}).length!==1)) throw new Error("Mixed Doubles requires exactly 2 players: 1 male + 1 female.");
       if((sport==="Table Tennis"||sport==="Badminton")&&event==="Men's Doubles"&&(players.length!==2||players.some(function(p){return p.gender!=="Male";}))) throw new Error("Men's Doubles requires exactly 2 male players.");
       if((sport==="Table Tennis"||sport==="Badminton")&&event==="Women's Doubles"&&(players.length!==2||players.some(function(p){return p.gender!=="Female";}))) throw new Error("Women's Doubles requires exactly 2 female players.");
