@@ -16,16 +16,16 @@
   },
   "sports": [
     {
-      "name": "Cricket",
+      "name": "Football",
       "category": "team",
-      "tagline": "Patience. Precision. Partnership.",
+      "tagline": "Move as one.",
       "enabled": true,
       "featured": true
     },
     {
-      "name": "Football",
+      "name": "Cricket",
       "category": "team",
-      "tagline": "Move as one.",
+      "tagline": "Patience. Precision. Partnership.",
       "enabled": true,
       "featured": false
     },
