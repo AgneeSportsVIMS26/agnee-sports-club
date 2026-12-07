@@ -124,133 +124,139 @@
   "results": [],
   "teams": [
     {
-      "name": "Dr. Ayush Mathur",
+      "name": "Ayush Mathur",
       "role": "Head of Volleyball",
       "sport": "Volleyball",
       "phone": "+91 81302 50006",
       "bio": "Leading volleyball activities with a focus on coordination, teamwork and confident play."
     },
     {
-      "name": "Dr. Zaid Quadri",
+      "name": "Zaid Quadri",
       "role": "Head of Football",
       "sport": "Football",
       "phone": "9768865088",
       "bio": "Guiding football participation and encouraging discipline, strategy and team spirit."
     },
     {
-      "name": "Dr. Umar Fazal",
+      "name": "Umar Fazal",
       "role": "Head of Carrom",
       "sport": "Carrom",
       "phone": "7418157986",
       "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
     },
     {
-      "name": "Dr. Surya Krishnakumar",
+      "name": "Surya Krishnakumar",
       "role": "Head of Kabaddi",
       "sport": "Kabaddi",
       "phone": "7010425699",
       "bio": "Supporting kabaddi players through teamwork, agility and match readiness."
     },
     {
-      "name": "Dr. Vazir Quazi",
+      "name": "Vazir Quazi",
       "role": "Head of Chess",
       "sport": "Chess",
       "phone": "8010417142",
       "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
     },
     {
-      "name": "Dr. Yugal Khandare",
+      "name": "Yugal Khandare",
       "role": "Head of Kho-Kho",
       "sport": "Kho-Kho",
       "phone": "9528482767",
       "bio": "Promoting agility, coordination and team play in kho-kho."
     },
     {
-      "name": "Dr. Harsh Raj",
+      "name": "Harsh Raj",
       "role": "Head of Badminton",
       "sport": "Badminton",
       "phone": "9910732607",
       "bio": "Encouraging skill development, speed and sportsmanship in badminton."
     },
     {
-      "name": "Dr. Vandita Shekhar",
+      "name": "Vandita Shekhar",
       "role": "Head of Badminton",
       "sport": "Badminton",
       "bio": "Supporting badminton participation with a focus on technique and confident play."
     },
     {
-      "name": "Dr. Pushpender Singh",
+      "name": "Pushpender Singh",
       "role": "Head of Cricket",
       "sport": "Cricket",
       "phone": "8287745568",
       "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
     },
     {
-      "name": "Dr. Rajat Verma",
+      "name": "Rajat Verma",
       "role": "Head of Cricket",
       "sport": "Cricket",
       "phone": "8299325628",
       "bio": "Supporting cricket activities through coordination, practice and team spirit."
     },
     {
-      "name": "Dr. Bhupender Singh",
+      "name": "Bhupender Singh",
       "role": "Head of Table Tennis",
       "sport": "Table Tennis",
       "phone": "8168601312",
       "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
     },
     {
-      "name": "Dr. Anjali Kumari",
+      "name": "Anjali Kumari",
       "role": "Head of Kabaddi",
       "sport": "Kabaddi",
       "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
     },
     {
-      "name": "Dr. Mihir Dhawale",
+      "name": "Mihir Dhawale",
       "role": "Head of Athletics",
       "sport": "Athletics",
       "phone": "7709929739",
       "bio": "Supporting athletic development through consistency, determination and personal bests."
     },
     {
-      "name": "Dr. Priyanka Singh",
+      "name": "Priyanka Singh",
       "role": "Head of Kho-Kho",
       "sport": "Kho-Kho",
       "bio": "Encouraging kho-kho participation, agility and a positive team environment."
     },
     {
-      "name": "Dr. Mohd. Umair Hashmi",
+      "name": "Mohd. Umair Hashmi",
       "role": "Head of Tug of War",
       "sport": "Tug of War",
       "phone": "9520238386",
       "bio": "Building teamwork, strength and coordination through tug of war."
     },
     {
-      "name": "Dr. Ram Chandra",
+      "name": "Ram Chandra",
       "role": "Head of E-Sports",
       "sport": "E-Sports",
       "phone": "9949785017",
       "bio": "Supporting e-sports participation through strategy, focus and respectful competition."
     },
     {
-      "name": "Dr. Akash Alam",
+      "name": "Akash Alam",
       "role": "Head of E-Sports",
       "sport": "E-Sports",
       "phone": "8868852777",
       "bio": "Encouraging strategic play, teamwork and sportsmanship in e-sports."
     },
     {
-      "name": "Dr. Mukta Singh",
+      "name": "Mukta Singh",
       "role": "Head of Throwball",
       "sport": "Throwball",
       "bio": "Supporting throwball activities with an emphasis on teamwork and coordination."
     },
     {
-      "name": "Dr. Umar Fazal",
+      "name": "Umar Fazal",
       "role": "Head of Media & IT",
       "sport": "Media",
       "phone": "7418157986",
       "bio": "THE ALL-ROUNDER. THE MASTERMIND. THE TECH BRAIN. The creative force behind AGNEE’s media, technology and digital presence. A strategist with an eye for detail, a problem-solver with a vision, and the mind turning ideas into reality."
+    },
+    {
+      "name": "Parul Arora",
+      "role": "Head of Fun Games",
+      "sport": "Fun Games",
+      "bio": "Coordinating fun games and encouraging participation, energy and friendly competition."
     }
   ],
   "gallery": [],
