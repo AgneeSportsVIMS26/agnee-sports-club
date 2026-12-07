@@ -2,7 +2,14 @@
 (() => {
   const $ = (selector, root=document) => root.querySelector(selector);
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const imageURL = value => value ? String(value) : "";
+  // GitHub Pages hosts this site under /agnee-sports-club/, not at the domain root.
+  // Resolve CMS paths against the deployed site directory.
+  const imageURL = value => {
+    if (!value) return "";
+    const raw = String(value).trim();
+    if (/^(?:https?:|data:|blob:|\/\/)/i.test(raw)) return raw;
+    return new URL(raw.replace(/^\/+/, ""), document.baseURI).href;
+  };
   const setText = (selector, value) => { const el=$(selector); if(el && value) el.textContent=value; };
   const menuToggle=$("#menuToggle"), mainNav=$("#mainNav");
   menuToggle?.addEventListener("click", () => {
@@ -30,7 +37,7 @@
     if(!e) return;
     const copy=$(".event-feature-copy",section), photo=$(".event-feature-image img",section);
     if(copy) copy.innerHTML='<span class="event-label"><i></i> '+escapeHTML((e.status||"EVENT").replaceAll("-"," ").toUpperCase())+'</span><h3>'+escapeHTML(e.title||"AGNEE EVENT")+'</h3><p>'+escapeHTML(e.description||"")+(e.date?"<br><br>"+escapeHTML(e.date):"")+(e.location?" · "+escapeHTML(e.location):"")+'</p><a href="#join" class="text-link">Get involved <span>↗</span></a>';
-    if(photo && e.image) { photo.src=e.image; photo.alt=e.title||"AGNEE event"; }
+    if(photo && e.image) { photo.src=imageURL(e.image); photo.alt=e.title||"AGNEE event"; }
     const side=$(".section-side-copy",section); if(side) side.textContent="Confirmed events, registrations and club announcements.";
   }
   function renderResults(results=[]) {
@@ -45,7 +52,7 @@
       const isMedia=(t.sport||"").toLowerCase()==="media";
       const initial=escapeHTML((t.name||"A").replace(/^Dr\.\s*/i,"").slice(0,1).toUpperCase());
       const phone=t.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"";
-      return '<article class="team-person team-featured"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
+      return '<article class="team-person team-featured"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(t.photo))+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
     }).join("");
     host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(teams[Number(button.dataset.teamIndex)])));
   }
@@ -63,7 +70,7 @@
     const card=person=>{
       const name=escapeHTML(person.name||"");
       const role=escapeHTML(person.role||"MEDIA TEAM");
-      const photo=person.photo?'<img loading="lazy" src="'+escapeHTML(person.photo)+'" alt="'+name+'">':escapeHTML((person.name||"A").trim().slice(0,1).toUpperCase())+'<span>✳</span>';
+      const photo=person.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(person.photo))+'" alt="'+name+'">':escapeHTML((person.name||"A").trim().slice(0,1).toUpperCase())+'<span>✳</span>';
       return '<article class="team-person media-person'+(person.group==="leadership" && /umar fazal/i.test(person.name||"")?' media-lead':'')+'"><div class="team-mark">'+photo+'</div><div class="team-person-details"><span class="team-role-badge">'+role+'</span><h3>'+name+'</h3><p>'+escapeHTML(person.bio||"AGNEE Media & IT team member")+'</p></div></article>';
     };
     const leadershipHost=$("#mediaLeadershipGrid");
@@ -72,7 +79,7 @@
     if(handlersHost) handlersHost.innerHTML=handlers.map(card).join("");
     const banner=$("#mediaCinematicPhoto");
     const bannerPerson=leaders.find(person=>person.photo);
-    if(banner && bannerPerson){banner.src=bannerPerson.photo;banner.alt=(bannerPerson.name||"AGNEE")+" — Media & IT";}
+    if(banner && bannerPerson){banner.src=imageURL(bannerPerson.photo);banner.alt=(bannerPerson.name||"AGNEE")+" — Media & IT";}
   }
   function openTeamProfile(person) {
     const modal=$("#profileModal"); if(!modal || !person) return;
@@ -80,7 +87,7 @@
     $("#profileModalName").textContent=person.name||"";
     $("#profileModalSport").textContent=person.sport||"";
     $("#profileModalBio").textContent=person.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.";
-    const photo=$("#profileModalPhoto"); photo.innerHTML=person.photo?'<img src="'+escapeHTML(person.photo)+'" alt="'+escapeHTML(person.name)+'">':"";
+    const photo=$("#profileModalPhoto"); photo.innerHTML=person.photo?'<img src="'+escapeHTML(imageURL(person.photo))+'" alt="'+escapeHTML(person.name)+'">':"";
     const phone=$("#profileModalPhone");
     if(person.phone){phone.hidden=false;phone.href="tel:"+person.phone.replace(/[^+0-9]/g,"");phone.textContent=person.phone;}else phone.hidden=true;
     modal.classList.add("is-open"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("profile-modal-open");
@@ -93,7 +100,7 @@
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeTeamProfile();});
   function renderPatrons(items=[]) {
     const host=$("#patronsGrid"); if(!host || !items.length) return;
-    host.innerHTML=items.map(p=>'<article class="patron-card"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(p.photo)+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>PLACEHOLDER</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name)+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
+    host.innerHTML=items.map(p=>'<article class="patron-card"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>PLACEHOLDER</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name)+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
   }
   function renderInstitutionalLogos(site={}) {
     [["vimsLogo",site.vimsLogo]].forEach(([id,url])=>{
@@ -109,7 +116,7 @@
   }
   function renderGallery(items=[]) {
     const grid=$(".gallery-grid"); if(!grid || !items.length) return;
-    grid.innerHTML=items.filter(x=>x.image).slice(0,9).map((g,i)=>'<figure class="'+(i===0?'gallery-large':'')+'"><img loading="lazy" src="'+escapeHTML(g.image)+'" alt="'+escapeHTML(g.alt||g.caption||"AGNEE gallery photo")+'"><figcaption>'+escapeHTML(g.caption||"AGNEE MOMENT")+' <span>'+String(i+1).padStart(2,"0")+'</span></figcaption></figure>').join("");
+    grid.innerHTML=items.filter(x=>x.image).slice(0,9).map((g,i)=>'<figure class="'+(i===0?'gallery-large':'')+'"><img loading="lazy" src="'+escapeHTML(imageURL(g.image))+'" alt="'+escapeHTML(g.alt||g.caption||"AGNEE gallery photo")+'"><figcaption>'+escapeHTML(g.caption||"AGNEE MOMENT")+' <span>'+String(i+1).padStart(2,"0")+'</span></figcaption></figure>').join("");
     const note=$(".gallery-disclaimer"); if(note) note.hidden=true;
   }
   document.querySelectorAll(".filter-button").forEach(button=>button.addEventListener("click",()=>{
