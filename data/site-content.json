@@ -10,7 +10,9 @@
       "AGNEE is the sports club initiative of Venkateshwara Institute of Medical Sciences, created to bring students together through the power of sport.",
       "From the first serve to the final whistle, we believe sport builds more than strength. It builds confidence, friendships, leadership and a sense of belonging that lasts well beyond the playing field."
     ],
-    "contactEmail": ""
+    "contactEmail": "",
+    "vimsLogo": "",
+    "agneeLogo": ""
   },
   "sports": [
     {
@@ -125,112 +127,161 @@
       "name": "Dr. Ayush Mathur",
       "role": "Head of Volleyball",
       "sport": "Volleyball",
-      "phone": "+91 81302 50006"
+      "phone": "+91 81302 50006",
+      "bio": "Leading volleyball activities with a focus on coordination, teamwork and confident play."
     },
     {
       "name": "Dr. Zaid Quadri",
       "role": "Head of Football",
       "sport": "Football",
-      "phone": "9768865088"
+      "phone": "9768865088",
+      "bio": "Guiding football participation and encouraging discipline, strategy and team spirit."
     },
     {
       "name": "Dr. Umar Fazal",
       "role": "Head of Carrom",
       "sport": "Carrom",
-      "phone": "7418157986"
+      "phone": "7418157986",
+      "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
     },
     {
       "name": "Dr. Surya Krishnakumar",
       "role": "Head of Kabaddi",
       "sport": "Kabaddi",
-      "phone": "7010425699"
+      "phone": "7010425699",
+      "bio": "Supporting kabaddi players through teamwork, agility and match readiness."
     },
     {
       "name": "Dr. Vazir Quazi",
       "role": "Head of Chess",
       "sport": "Chess",
-      "phone": "8010417142"
+      "phone": "8010417142",
+      "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
     },
     {
       "name": "Dr. Yugal Khandare",
       "role": "Head of Kho-Kho",
       "sport": "Kho-Kho",
-      "phone": "9528482767"
+      "phone": "9528482767",
+      "bio": "Promoting agility, coordination and team play in kho-kho."
     },
     {
       "name": "Dr. Harsh Raj",
       "role": "Head of Badminton",
       "sport": "Badminton",
-      "phone": "9910732607"
+      "phone": "9910732607",
+      "bio": "Encouraging skill development, speed and sportsmanship in badminton."
     },
     {
       "name": "Dr. Vandita Shekhar",
       "role": "Head of Badminton",
-      "sport": "Badminton"
+      "sport": "Badminton",
+      "bio": "Supporting badminton participation with a focus on technique and confident play."
     },
     {
       "name": "Dr. Pushpender Singh",
       "role": "Head of Cricket",
       "sport": "Cricket",
-      "phone": "8287745568"
+      "phone": "8287745568",
+      "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
     },
     {
       "name": "Dr. Rajat Verma",
       "role": "Head of Cricket",
       "sport": "Cricket",
-      "phone": "8299325628"
+      "phone": "8299325628",
+      "bio": "Supporting cricket activities through coordination, practice and team spirit."
     },
     {
       "name": "Dr. Bhupender Singh",
       "role": "Head of Table Tennis",
       "sport": "Table Tennis",
-      "phone": "8168601312"
+      "phone": "8168601312",
+      "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
     },
     {
       "name": "Dr. Anjali Kumari",
       "role": "Head of Kabaddi",
-      "sport": "Kabaddi"
+      "sport": "Kabaddi",
+      "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
     },
     {
       "name": "Dr. Mihir Dhawale",
       "role": "Head of Athletics",
       "sport": "Athletics",
-      "phone": "7709929739"
+      "phone": "7709929739",
+      "bio": "Supporting athletic development through consistency, determination and personal bests."
     },
     {
       "name": "Dr. Priyanka Singh",
       "role": "Head of Kho-Kho",
-      "sport": "Kho-Kho"
+      "sport": "Kho-Kho",
+      "bio": "Encouraging kho-kho participation, agility and a positive team environment."
     },
     {
       "name": "Dr. Mohd. Umair Hashmi",
       "role": "Head of Tug of War",
       "sport": "Tug of War",
-      "phone": "9520238386"
+      "phone": "9520238386",
+      "bio": "Building teamwork, strength and coordination through tug of war."
     },
     {
       "name": "Dr. Ram Chandra",
       "role": "Head of E-Sports",
       "sport": "E-Sports",
-      "phone": "9949785017"
+      "phone": "9949785017",
+      "bio": "Supporting e-sports participation through strategy, focus and respectful competition."
     },
     {
       "name": "Dr. Akash Alam",
       "role": "Head of E-Sports",
       "sport": "E-Sports",
-      "phone": "8868852777"
+      "phone": "8868852777",
+      "bio": "Encouraging strategic play, teamwork and sportsmanship in e-sports."
     },
     {
       "name": "Dr. Mukta Singh",
       "role": "Head of Throwball",
-      "sport": "Throwball"
+      "sport": "Throwball",
+      "bio": "Supporting throwball activities with an emphasis on teamwork and coordination."
     },
     {
       "name": "Dr. Umar Fazal",
       "role": "Head of Media",
       "sport": "Media",
-      "phone": "7418157986"
+      "phone": "7418157986",
+      "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
     }
   ],
-  "gallery": []
+  "gallery": [],
+  "patrons": [
+    {
+      "name": "Dr. Prabhu MH",
+      "role": "Dean & Patron",
+      "department": "Venkateshwara Institute of Medical Sciences",
+      "photo": "",
+      "bio": "Providing institutional guidance and encouragement, with a commitment to student development, excellence and a vibrant campus community."
+    },
+    {
+      "name": "Dr. Patil Suresh MS",
+      "role": "Co-Patron",
+      "department": "Venkateshwara Institute of Medical Sciences",
+      "photo": "",
+      "bio": "Supporting the vision and coordination of AGNEE, and encouraging students to grow through participation, teamwork and sportsmanship."
+    },
+    {
+      "name": "Dr. Vipin Kumar Varshney",
+      "role": "Chairperson",
+      "department": "Department of Anaesthesia",
+      "photo": "",
+      "bio": "Offering leadership and guidance to the club, helping foster an organised, inclusive and energetic sporting environment."
+    },
+    {
+      "name": "Dr. Vivek Rawat",
+      "role": "Senior Mentor",
+      "department": "Department of Forensic Medicine & Toxicology",
+      "photo": "",
+      "bio": "Sharing experience and mentorship to support the club's development and promote discipline, fair play and student engagement."
+    }
+  ]
 }
