@@ -454,7 +454,7 @@ function submitSportsRegistration(data) {
     const eventList=(type==="individual"?SPORTS_CONFIG.individualEvents:SPORTS_CONFIG.teamEvents)[sport]||[];
     if(eventList.indexOf(event)<0) throw new Error("That event is not available for "+sport+" under "+type+" sports.");
     let allowedGenders=["Open"];
-    if(sport==="Table Tennis"||sport==="Badminton"){if(event.indexOf("Men's")===0)allowedGenders=["Men"];else if(event.indexOf("Women's")===0)allowedGenders=["Women"];else if(event==="Mixed Doubles")allowedGenders=["Mixed"];else if(event==="Team Entry")allowedGenders=["Boys","Girls"];}
+    if(sport==="Table Tennis"||sport==="Badminton"){if(event.indexOf("Men's")===0)allowedGenders=["Men"];else if(event.indexOf("Women's")===0)allowedGenders=["Women"];else if(event==="Mixed Doubles")allowedGenders=["Mixed"];}
     else if(event==="Boys Team")allowedGenders=["Boys"];
     else if(event==="Girls Team"||sport==="Throwball")allowedGenders=["Girls"];
     else if(sport==="Chess"&&type==="team")allowedGenders=["Mixed"];
