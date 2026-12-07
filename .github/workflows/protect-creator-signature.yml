@@ -1,0 +1,54 @@
+name: Protect creator signature
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "registration/index.html"
+      - ".github/workflows/protect-creator-signature.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "registration/index.html"
+      - ".github/workflows/protect-creator-signature.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-signature:
+    name: Verify protected creator credit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify approved signature on both pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          pages=("index.html" "registration/index.html")
+          for page in "${pages[@]}"; do
+            if [[ ! -f "$page" ]]; then
+              echo "::error file=$page::Protected creator credit page is missing."
+              exit 1
+            fi
+
+            if ! grep -Eq 'data-signature-lock="protected"' "$page"; then
+              echo "::error file=$page::Creator signature protection marker was removed."
+              exit 1
+            fi
+
+            if ! grep -Eq '>(DR\\.?[[:space:]]*)?UMAR[[:space:]]+FAZAL<' "$page"; then
+              echo "::error file=$page::Creator name must remain UMAR FAZAL or DR. UMAR FAZAL."
+              exit 1
+            fi
+
+            if ! grep -Fq 'ORIGINAL CREATOR &amp; WEBSITE ARCHITECT' "$page"; then
+              echo "::error file=$page::Creator role/credit was removed or changed."
+              exit 1
+            fi
+            echo "Protected signature verified: $page"
+          done
