@@ -20,7 +20,7 @@ content:
           - { name: aboutParagraphs, label: About paragraphs, type: text, list: true }
           - { name: contactEmail, label: Official contact email, type: string }
           - { name: vimsLogo, label: Top-right VIMS logo, type: image }
-          - { name: agneeLogo, label: Top-right AGNEE logo, type: image }
+          - { name: agneeLogo, label: AGNEE logo upload (main website brand), type: image }
       - name: sports
         label: Sports
         type: object
