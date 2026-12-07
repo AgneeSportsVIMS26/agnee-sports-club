@@ -179,7 +179,7 @@
       "name": "Vazir Quazi",
       "role": "Head of Chess",
       "sport": "Chess",
-      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.22.52 PM.jpeg",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.22.52 PM-1.jpeg",
       "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
     },
     {
@@ -214,7 +214,7 @@
       "name": "Rajat Verma",
       "role": "Head of Cricket",
       "sport": "Cricket",
-      "photo": "/assets/uploads/r.jpeg",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 3.15.59 PM.jpeg",
       "bio": "Supporting cricket activities through coordination, practice and team spirit."
     },
     {
@@ -242,7 +242,7 @@
       "name": "Mohd. Umair Hashmi",
       "role": "Head of Tug of War",
       "sport": "Tug of War",
-      "photo": "/assets/uploads/i.jpeg",
+      "photo": "/assets/uploads/i-1.jpeg",
       "bio": "Building teamwork, strength and coordination through tug of war."
     },
     {
@@ -277,7 +277,7 @@
   "mediaTeam": [
     {
       "name": "Bhupendra Singh",
-      "role": "Head of Social Media & Communication",
+      "role": "Head of Media & Communication",
       "group": "leadership",
       "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.57 PM-1.jpeg",
       "bio": "Leading social media coverage, communication and the club's public updates."
@@ -300,6 +300,7 @@
       "name": "Yogiraj Narkhede",
       "role": "Social Media Handler",
       "group": "handler",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 3.10.55 PM.jpeg",
       "bio": "Social media team member"
     },
     {
