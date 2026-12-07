@@ -40,7 +40,37 @@
   }
   function renderTeams(teams=[]) {
     const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;
-    host.innerHTML=teams.map(t=>'<article class="team-person"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':escapeHTML((t.name||"A").slice(0,1).toUpperCase()))+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><h3>'+escapeHTML(t.name)+'</h3><p class="team-sport-label"><strong>SPORT</strong> · '+escapeHTML(t.sport||"")+(t.phone?'<br><a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"")+(t.bio?"<br>"+escapeHTML(t.bio):"")+'</p></div></article>').join("");
+    host.innerHTML=teams.map((t,i)=>'<article class="team-person"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':escapeHTML((t.name||"A").slice(0,1).toUpperCase()))+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>SPORT</strong> · '+escapeHTML(t.sport||"")+(t.phone?'<br><a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"")+'</p></div></article>').join("");
+    host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(teams[Number(button.dataset.teamIndex)])));
+  }
+  function openTeamProfile(person) {
+    const modal=$("#profileModal"); if(!modal || !person) return;
+    $("#profileModalRole").textContent=person.role||"Head of Sport";
+    $("#profileModalName").textContent=person.name||"";
+    $("#profileModalSport").textContent=person.sport||"";
+    $("#profileModalBio").textContent=person.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.";
+    const photo=$("#profileModalPhoto"); photo.innerHTML=person.photo?'<img src="'+escapeHTML(person.photo)+'" alt="'+escapeHTML(person.name)+'">':'<span>PHOTO<br>COMING SOON</span>';
+    const phone=$("#profileModalPhone");
+    if(person.phone){phone.hidden=false;phone.href="tel:"+person.phone.replace(/[^+0-9]/g,"");phone.textContent=person.phone;}else phone.hidden=true;
+    modal.classList.add("is-open"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("profile-modal-open");
+  }
+  function closeTeamProfile() {
+    const modal=$("#profileModal"); if(!modal) return;
+    modal.classList.remove("is-open"); modal.setAttribute("aria-hidden","true"); document.body.classList.remove("profile-modal-open");
+  }
+  document.querySelectorAll("[data-profile-close]").forEach(el=>el.addEventListener("click",closeTeamProfile));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeTeamProfile();});
+  function renderPatrons(items=[]) {
+    const host=$("#patronsGrid"); if(!host || !items.length) return;
+    host.innerHTML=items.map(p=>'<article class="patron-card"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(p.photo)+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>PLACEHOLDER</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name)+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
+  }
+  function renderInstitutionalLogos(site={}) {
+    [["vimsLogo",site.vimsLogo],["agneeLogo",site.agneeLogo]].forEach(([id,url])=>{
+      const img=$("#"+id); if(!img) return;
+      const slot=img.closest(".institutional-logo-slot"), fallback=slot?.querySelector("span");
+      if(url){img.src=imageURL(url);img.hidden=false;if(fallback)fallback.hidden=true;}
+      else {img.removeAttribute("src");img.hidden=true;if(fallback)fallback.hidden=false;}
+    });
   }
   function renderGallery(items=[]) {
     const grid=$(".gallery-grid"); if(!grid || !items.length) return;
@@ -54,7 +84,7 @@
   $("#sportSearch")?.addEventListener("input",refreshSports);
   let savedSports=[];
   function refreshSports(){renderSports(savedSports);}
-  fetch("data/site-content.json?v=7c23a8b", {cache:"no-store"}).then(response=>{if(!response.ok) throw new Error("Content unavailable"); return response.json();}).then(data=>{
+  fetch("data/site-content.json?v=leadership-1", {cache:"no-store"}).then(response=>{if(!response.ok) throw new Error("Content unavailable"); return response.json();}).then(data=>{
     const site=data.site||{};
     const announcement=$(".announcement"); if(announcement && site.announcement) announcement.lastElementChild.textContent=site.announcement;
     const h1=$(".hero h1"); if(h1 && site.heroHeading) { const parts=site.heroHeading.split(" JUST "); h1.innerHTML=parts.length>1?escapeHTML(parts[0])+"<br><em>JUST "+escapeHTML(parts.slice(1).join(" JUST "))+"</em>":escapeHTML(site.heroHeading); }
@@ -64,7 +94,7 @@
     setText(".about-section .large-copy",site.aboutLead);
     const paragraphs=$(".about-copy"); if(paragraphs && Array.isArray(site.aboutParagraphs) && site.aboutParagraphs.length) paragraphs.querySelectorAll("p").forEach((p,i)=>{if(site.aboutParagraphs[i]) p.textContent=site.aboutParagraphs[i];});
     savedSports=Array.isArray(data.sports)?data.sports:[]; renderSports(savedSports);
-    renderEvents(data.events); renderResults(data.results); renderTeams(data.teams); renderGallery(data.gallery);
+    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderTeams(data.teams); renderGallery(data.gallery);
   }).catch(error=>console.warn("AGNEE content could not be loaded:",error));
 
   const form=$("#joinForm");

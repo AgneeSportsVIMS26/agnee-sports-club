@@ -33,6 +33,10 @@
       <img src="assets/agnee-logo.svg" alt="AGNEE logo" class="brand-logo">
       <span class="brand-copy"><strong>AGNEE</strong><small>VIMS OFFICIAL SPORTS CLUB</small></span>
     </a>
+    <div class="institutional-logos" aria-label="Institutional logos">
+      <div class="institutional-logo-slot" data-logo-slot="vims"><img id="vimsLogo" alt="VIMS logo" hidden><span>VIMS<br><small>LOGO</small></span></div>
+      <div class="institutional-logo-slot" data-logo-slot="agnee"><img id="agneeLogo" alt="AGNEE logo" hidden><span>AGNEE<br><small>LOGO</small></span></div>
+    </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -153,6 +157,19 @@
       </div>
     </section>
 
+    <section class="section patrons-section page-width" id="leadership">
+      <div class="section-heading">
+        <div><div class="section-kicker">05 / INSTITUTIONAL LEADERSHIP</div><h2 class="section-title">GUIDANCE<br><span>&amp; LEADERSHIP.</span></h2></div>
+        <p class="section-side-copy">The mentors and institutional leaders supporting the AGNEE vision.</p>
+      </div>
+      <div class="patrons-grid" id="patronsGrid">
+        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">DEAN &amp; PATRON</span><h3>Dr. Prabhu MH</h3><p>Institutional guidance and encouragement for student development and campus life.</p></div></article>
+        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">CO-PATRON</span><h3>Dr. Patil Suresh MS</h3><p>Supporting student participation, teamwork and the spirit of sport.</p></div></article>
+        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">CHAIRPERSON</span><h3>Dr. Vipin Kumar Varshney</h3><p>Leadership and guidance for an inclusive and energetic sporting environment.</p></div></article>
+        <article class="patron-card"><div class="patron-photo-slot">PHOTO<br>PLACEHOLDER</div><div class="patron-copy"><span class="team-role-badge">SENIOR MENTOR</span><h3>Dr. Vivek Rawat</h3><p>Mentorship promoting discipline, fair play and student engagement.</p></div></article>
+      </div>
+    </section>
+
     <section class="section teams-section page-width" id="teams">
       <div class="section-heading">
         <div><div class="section-kicker">05 / SPORTS LEADERSHIP</div><h2 class="section-title">MEET THE<br><span>HEADS OF SPORT.</span></h2></div>
@@ -228,6 +245,14 @@
     </section>
   </main>
 
+    <div class="profile-modal" id="profileModal" aria-hidden="true">
+      <div class="profile-modal-backdrop" data-profile-close></div>
+      <section class="profile-modal-panel" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
+        <button class="profile-modal-close" type="button" aria-label="Close profile" data-profile-close>×</button>
+        <div class="profile-modal-photo" id="profileModalPhoto"><span>PHOTO<br>COMING SOON</span></div>
+        <div class="profile-modal-copy"><span class="team-role-badge" id="profileModalRole">HEAD OF SPORT</span><h2 id="profileModalName">Sports Head</h2><p class="profile-modal-sport" id="profileModalSport"></p><p id="profileModalBio"></p><a id="profileModalPhone" class="coordinator-phone" hidden></a></div>
+      </section>
+    </div>
   <footer class="site-footer">
     <div class="page-width footer-main">
       <a class="brand footer-brand" href="#top"><img src="assets/agnee-logo.svg" alt=""><span class="brand-copy"><strong>AGNEE</strong><small>VIMS OFFICIAL SPORTS CLUB</small></span></a>

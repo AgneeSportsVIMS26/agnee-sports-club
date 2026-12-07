@@ -19,6 +19,8 @@ content:
           - { name: aboutLead, label: About introduction, type: text }
           - { name: aboutParagraphs, label: About paragraphs, type: text, list: true }
           - { name: contactEmail, label: Official contact email, type: string }
+          - { name: vimsLogo, label: Top-right VIMS logo, type: image }
+          - { name: agneeLogo, label: Top-right AGNEE logo, type: image }
       - name: sports
         label: Sports
         type: object
@@ -54,6 +56,16 @@ content:
           - { name: teamB, label: Second team, type: string }
           - { name: scoreB, label: Second score, type: string }
           - { name: status, label: Status, type: string }
+      - name: patrons
+        label: Institutional leadership
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: role, label: Designation, type: string }
+          - { name: department, label: Department or institution, type: string }
+          - { name: photo, label: Portrait photo, type: image }
+          - { name: bio, label: Short introduction, type: text }
       - name: teams
         label: Committee and team members
         type: object
