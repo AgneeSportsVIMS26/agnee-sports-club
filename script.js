@@ -52,7 +52,7 @@
     host.innerHTML=items.slice(0,3).map((person,i)=>{
       const name=escapeHTML(person.name||"PG Member");
       const photo=person.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(person.photo))+'" alt="'+name+'">':'<span class="pg-member-photo-fallback">'+escapeHTML((person.name||"P").trim().slice(0,1).toUpperCase())+'</span>';
-      return '<article class="pg-member-card"><div class="pg-member-photo"><span class="pg-member-index">PG / 0'+(i+1)+'</span>'+photo+'</div><div class="pg-member-copy"><span class="pg-member-dept">'+escapeHTML(person.department||"VIMS")+'</span><h3>'+name+'</h3><p>'+escapeHTML(person.bio||"Supporting the AGNEE community with clinical perspective, mentorship and a spirit of collaboration.")+'</p></div></article>';
+      const photoClass=i===1?' pg-member-photo--bhargav':i===2?' pg-member-photo--aditya':''; return '<article class="pg-member-card"><div class="pg-member-photo'+photoClass+'"><span class="pg-member-index">PG / 0'+(i+1)+'</span>'+photo+'</div><div class="pg-member-copy"><span class="pg-member-dept">'+escapeHTML(person.department||"VIMS")+'</span><h3>'+name+'</h3><p>'+escapeHTML(person.bio||"Supporting the AGNEE community with clinical perspective, mentorship and a spirit of collaboration.")+'</p></div></article>';
     }).join("");
   }
   function renderTeams(teams=[]) {
