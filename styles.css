@@ -217,3 +217,52 @@ img,video,iframe{max-width:100%}
   .header-instagram b{display:none}
   .institutional-logos{margin:0 8px 0 0}
 }
+
+
+/* AGNEE heads directory — editorial sports roster */
+#teams .team-placeholder{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  align-items:stretch;padding:0;background:transparent;
+}
+#teams .team-person{
+  display:flex;flex-direction:column;align-items:stretch;gap:0;
+  padding:0;background:#e9ece5;border:1px solid #d5d9d0;min-width:0;
+  box-shadow:0 10px 28px rgba(4,15,27,.10);overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+#teams .team-person:hover{transform:translateY(-4px);border-color:#a7c52a;box-shadow:0 16px 34px rgba(4,15,27,.16)}
+#teams .team-mark{
+  width:100%;height:118px;flex:0 0 118px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#1b3045,#081321 72%);color:var(--lime);
+  font:900 58px var(--display);position:relative;overflow:hidden;
+}
+#teams .team-mark:after{content:"AGNEE";position:absolute;right:13px;bottom:9px;color:rgba(255,255,255,.18);font:800 10px var(--font);letter-spacing:3px}
+#teams .team-mark span{font-size:14px;right:12px;top:10px}
+#teams .team-mark img{width:100%;height:100%;object-fit:cover}
+#teams .team-person-details{padding:17px 18px 19px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#teams .team-role-badge{margin:0 0 10px}
+#teams .team-name-trigger{font:900 25px/.98 var(--display);overflow-wrap:anywhere}
+#teams .team-sport-label{margin-top:9px!important;font-size:10px!important}
+#teams .team-bio{margin:12px 0 0!important;padding-top:11px;border-top:1px solid #d2d8cc;color:#5d6872!important;font-size:11px!important;line-height:1.65!important}
+#teams .team-person .coordinator-phone{margin-top:8px}
+#teams .team-person.team-featured{
+  grid-column:1/-1;display:grid;grid-template-columns:220px minmax(0,1fr);
+  min-height:190px;background:linear-gradient(110deg,#101f31,#e9ece5 72%);
+}
+#teams .team-person.team-featured .team-mark{height:100%;min-height:190px;flex-basis:auto}
+#teams .team-person.team-featured .team-person-details{justify-content:center;padding:24px 28px}
+#teams .team-person.team-featured .team-name-trigger{font-size:34px}
+#teams .team-person.team-featured .team-bio{max-width:780px;font-size:12px!important;line-height:1.8!important}
+@media(max-width:900px){#teams .team-placeholder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  #teams .team-placeholder{grid-template-columns:1fr;gap:13px}
+  #teams .team-person{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:0}
+  #teams .team-mark{height:100%;min-height:150px;flex-basis:auto;font-size:43px}
+  #teams .team-person-details{padding:14px 13px}
+  #teams .team-name-trigger{font-size:22px}
+  #teams .team-person.team-featured{grid-template-columns:92px minmax(0,1fr);grid-column:auto;min-height:0}
+  #teams .team-person.team-featured .team-mark{min-height:100%;height:100%}
+  #teams .team-person.team-featured .team-person-details{padding:14px 13px}
+  #teams .team-person.team-featured .team-name-trigger{font-size:23px}
+  #teams .team-bio{font-size:10px!important;line-height:1.55!important}
+}
