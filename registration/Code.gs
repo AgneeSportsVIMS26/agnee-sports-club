@@ -380,8 +380,25 @@ function assertDeploymentUrl_() {
 const SPORTS_CONFIG = Object.freeze({
   tabName: "Sports Registrations",
   headers: ["BR Number","Timestamp (IST)","Sport","Registration Type","Gender Category","Captain / Participant","Captain Roll No.","Captain Batch","Captain Contact","Captain Email","Team Players (JSON)","Approval Status","Event / Format"],
-  individualSports: ["Athletics","Table Tennis","Badminton","Chess"],
-  teamSports: ["Kabaddi","Kho-Kho","Volleyball","Athletics Relay","Table Tennis","Carrom","Chess","Cricket","Tug of War","Football","Throwball","E-Sports"]
+  individualSports: ["Athletics","Chess"],
+  teamSports: ["Kabaddi","Kho-Kho","Volleyball","Athletics Relay","Table Tennis","Carrom","Chess","Cricket","Tug of War","Football","Throwball"],
+  individualEvents: {
+    "Athletics": ["100m","200m","Shot Put","Long Jump","Javelin Throw","Discus Throw"],
+    "Chess": ["Individual"]
+  },
+  teamEvents: {
+    "Kabaddi": ["Boys Team","Girls Team"],
+    "Kho-Kho": ["Boys Team","Girls Team"],
+    "Volleyball": ["Boys Team","Girls Team"],
+    "Athletics Relay": ["4×100m / 4×400m (pending confirmation)"],
+    "Table Tennis": ["Men's Singles","Men's Doubles","Women's Singles","Women's Doubles","Mixed Doubles"],
+    "Carrom": ["2 vs 2"],
+    "Chess": ["Team Entry"],
+    "Cricket": ["Team Entry"],
+    "Tug of War": ["Team Entry"],
+    "Football": ["Team Entry"],
+    "Throwball": ["Girls Team"]
+  }
 });
 
 function verifyBrNumber(brNumber) {
@@ -407,10 +424,13 @@ function submitSportsRegistration(data) {
   const rosterRules={
     "Kabaddi":{playing:7,subs:4},"Kho-Kho":{playing:9,subs:3},
     "Volleyball":{playing:6,subs:4},"Athletics Relay":{playing:4,subs:0},
+    "Table Tennis|Men's Singles":{playing:1,subs:0},
     "Table Tennis|Men's Doubles":{playing:2,subs:0},
+    "Table Tennis|Women's Singles":{playing:1,subs:0},
     "Table Tennis|Women's Doubles":{playing:2,subs:0},
     "Table Tennis|Mixed Doubles":{playing:2,subs:0},
-    "Carrom":{playing:2,subs:0},"Chess|Team Entry":{playing:3,subs:1}
+    "Carrom":{playing:2,subs:0},"Chess|Team Entry":{playing:3,subs:1},
+    "Throwball":{playing:7,subs:3}
   };
   const entries=data.entries.map(function(entry) {
     const sport=String(entry.sport||"").trim(),type=String(entry.type||"").trim().toLowerCase();
@@ -422,7 +442,11 @@ function submitSportsRegistration(data) {
     if(type==="team"&&SPORTS_CONFIG.teamSports.indexOf(sport)<0) throw new Error(sport+" is not available under Team Sports.");
     if(type!=="individual"&&type!=="team") throw new Error("Choose a valid registration type for "+sport+".");
     if(!event||event.length>80) throw new Error("Choose a valid event for "+sport+".");
-    if(["Boys","Girls"].indexOf(gender)<0&&!(type==="team"&&gender==="Mixed")) throw new Error("Choose a valid gender category for "+sport+".");
+    const eventList=(type==="individual"?SPORTS_CONFIG.individualEvents:SPORTS_CONFIG.teamEvents)[sport]||[];
+    if(eventList.indexOf(event)<0) throw new Error("That event is not available for "+sport+" under "+type+" sports.");
+    const allowedGenders=sport==="Table Tennis"?["Men","Women","Mixed"]:(sport==="Throwball"?["Girls"]:["Boys","Girls"]);
+    if(allowedGenders.indexOf(gender)<0) throw new Error("Choose a valid gender category for "+sport+".");
+    if(sport==="Table Tennis"&&((event.indexOf("Men's")===0&&gender!=="Men")||(event.indexOf("Women's")===0&&gender!=="Women")||(event==="Mixed Doubles"&&gender!=="Mixed"))) throw new Error("The gender category must match the selected Table Tennis event.");
     let players=[];
     if(type==="team") {
       if(!Array.isArray(entry.players)||entry.players.length<1||entry.players.length>60) throw new Error("Enter the team roster for "+sport+".");
