@@ -406,6 +406,128 @@ const SPORTS_CONFIG = Object.freeze({
     "Three-Legged Race": ["Team Entry"]
   }
 });
+
+/**
+ * Email the complete sports registration to the editor and each relevant
+ * sports-head mailbox. Multiple selected events for the same mailbox are
+ * combined into one email. A saved registration remains successful even if
+ * one or more notification emails fail.
+ */
+const SPORT_HEAD_EMAILS = Object.freeze({
+  "Volleyball": "Ayushmathur2004@gmail.com",
+  "Football": "quadrizaid570@gmail.com",
+  "Badminton": "Gamershorizon007@gmail.com",
+  "Cricket": "rajrjrvat1@gmail.com",
+  "Table Tennis": "Bhupendersinghydv@gmail.com",
+  "Carrom": "fazalmaraikayar@gmail.com",
+  "Chess": "fazalmaraikayar@gmail.com",
+  "Kabaddi": "suryak7040@gmail.com",
+  "Athletics": "mihirdhawale146@gmail.com",
+  "Kho-Kho": "khandareyugal@gmail.com",
+  "Tug of War": "25umair1999@gmail.com",
+  "E-Sports": "akashalam3007@gmail.com",
+  "Fun Games": "parularora40407@gmail.com",
+  "Throwball": "mukta.singh2808@gmail.com"
+});
+
+function getSportsHeadEmailKey_(sport) {
+  if (sport === "Athletics Relay") return "Athletics";
+  if (sport === "Three-Legged Race") return "Fun Games";
+  if (sport === "E-Sports – BGMI") return "E-Sports";
+  return sport;
+}
+
+function formatSportsNotificationEntry_(entry) {
+  const lines = [
+    "Sport: " + entry.sport,
+    "Event / Format: " + entry.event,
+    "Registration type: " + (entry.type === "team" ? "Team" : "Individual"),
+    "Gender category: " + entry.gender
+  ];
+  if (entry.type === "team") {
+    lines.push("Team roster:");
+    entry.players.forEach(function(player, index) {
+      lines.push(
+        "  " + (index + 1) + ". " + player.name +
+        " | Batch: " + player.batch +
+        " | Category: " + (player.role || "Playing") +
+        (player.gender ? " | Gender: " + player.gender : "") +
+        (player.verifiedBrNumber || player.brNumber
+          ? " | BR: " + (player.verifiedBrNumber || player.brNumber)
+          : "")
+      );
+    });
+  }
+  return lines.join("\n");
+}
+
+function buildSportsNotificationBody_(person, br, entries, heading) {
+  return [
+    heading,
+    "",
+    "SYMPHYSIS'26 SPORTS REGISTRATION",
+    "BR Number: " + br,
+    "Participant / Captain: " + person.name,
+    "Batch: " + person.batch,
+    "Roll No.: " + person.rollNo,
+    "Email: " + person.email,
+    "Contact: " + person.contact,
+    "",
+    entries.map(formatSportsNotificationEntry_).join("\n\n"),
+    "",
+    "Status: Approved",
+    "This notification was generated automatically after the registration was saved."
+  ].join("\n");
+}
+
+function sendSportsRegistrationNotifications_(person, br, entries) {
+  const grouped = {};
+  entries.forEach(function(entry) {
+    const key = getSportsHeadEmailKey_(entry.sport);
+    const email = SPORT_HEAD_EMAILS[key];
+    if (!email) {
+      console.error("No sports-head email configured for: " + entry.sport);
+      return;
+    }
+    if (!grouped[email]) grouped[email] = { sports: [], entries: [] };
+    if (grouped[email].sports.indexOf(key) < 0) grouped[email].sports.push(key);
+    grouped[email].entries.push(entry);
+  });
+
+  let sent = 0;
+  const failed = [];
+  const adminSubject = "SYMPHYSIS'26 sports registration | " + br;
+  try {
+    GmailApp.sendEmail(
+      CONFIG.editorEmail,
+      adminSubject,
+      buildSportsNotificationBody_(person, br, entries, "New sports registration received")
+    );
+    sent++;
+  } catch (error) {
+    failed.push(CONFIG.editorEmail + ": " + String(error && error.message ? error.message : error));
+    console.error("Sports registration email to editor failed for " + br + ": " + error);
+  }
+
+  Object.keys(grouped).forEach(function(email) {
+    const group = grouped[email];
+    const subject = "SYMPHYSIS'26 sports entry | " + group.sports.join(", ") + " | " + br;
+    try {
+      GmailApp.sendEmail(
+        email,
+        subject,
+        buildSportsNotificationBody_(person, br, group.entries, "New entry for your sport")
+      );
+      sent++;
+    } catch (error) {
+      failed.push(email + ": " + String(error && error.message ? error.message : error));
+      console.error("Sports-head email failed for " + email + " / " + br + ": " + error);
+    }
+  });
+
+  return { sent: sent, failed: failed };
+}
+
 function verifyBrNumber(brNumber) {
   const br=String(brNumber||"").trim().toUpperCase();
   if(!/^SY26-BR-[A-F0-9]{8}$/.test(br)) return {valid:false,message:"Enter a valid SY26 BR number."};
@@ -502,6 +624,17 @@ function submitSportsRegistration(data) {
     const timestamp=Utilities.formatDate(new Date(),CONFIG.timezone,"dd-MMM-yyyy HH:mm:ss");
     const rows=entries.map(function(entry){return [safeSheetValue_(br),timestamp,safeSheetValue_(entry.sport),entry.type==="team"?"Team":"Individual",entry.gender,safeSheetValue_(person.name),safeSheetValue_(person.rollNo),safeSheetValue_(person.batch),safeSheetValue_(person.contact),safeSheetValue_(person.email),entry.type==="team"?JSON.stringify(entry.players):"","Approved",safeSheetValue_(entry.event)];});
     sheet.getRange(sheet.getLastRow()+1,1,rows.length,SPORTS_CONFIG.headers.length).setValues(rows);
-    return {success:true,count:rows.length,sports:entries.map(function(e){return e.sport+" — "+e.event;}),status:"Approved"};
+
+    // Notify the editor and the head(s) for every selected sport. The rows are
+    // already saved, so mail failures must never cause participants to resubmit.
+    const notification = sendSportsRegistrationNotifications_(person, br, entries);
+    return {
+      success: true,
+      count: rows.length,
+      sports: entries.map(function(e){return e.sport+" — "+e.event;}),
+      status: "Approved",
+      notificationsSent: notification.sent,
+      notificationFailures: notification.failed
+    };
   } finally {lock.releaseLock();}
 }
