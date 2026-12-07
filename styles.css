@@ -522,3 +522,7 @@ body > main > section{
 .pg-member-photo:after{inset:76% 0 0!important;background:linear-gradient(transparent,rgba(8,19,33,.42))!important}
 .pg-member-copy{padding:25px 22px 27px!important}
 @media(max-width:520px){.pg-member-photo{aspect-ratio:4/5!important}.pg-member-copy{padding:22px 19px 24px!important}}
+
+
+/* Keep Dr. Aditya Malik's full face visible without changing Dr. Bhargav's correct crop */
+#pgMembersGrid .pg-member-card:nth-child(3) .pg-member-photo img{object-position:center 58%!important;}
