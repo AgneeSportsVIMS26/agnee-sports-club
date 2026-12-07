@@ -139,24 +139,44 @@
       "bio": "Sharing experience and mentorship to support the club's development and promote discipline, fair play and student engagement."
     }
   ],
+  "pgMembers": [
+    {
+      "name": "Dr. Akarsh",
+      "department": "Department of ENT",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 10.01.47 PM.jpeg",
+      "bio": "Bringing a thoughtful clinical perspective and a steady, encouraging presence to the AGNEE community. A believer in discipline, teamwork and the confidence that grows when students support one another."
+    },
+    {
+      "name": "Dr. Bhargav",
+      "department": "Department of Surgery",
+      "photo": "/assets/uploads/nnn-1.jpeg",
+      "bio": "Combining the focus and precision of surgical training with a genuine spirit of collaboration. Encouraging students to take initiative, stay resilient and give their best—on campus and beyond."
+    },
+    {
+      "name": "Dr. Aditya Malik",
+      "department": "Department of Anesthesia",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 10.01.48 PM-1.jpeg",
+      "bio": "Valuing calm decision-making, commitment and collective effort. Supporting a campus culture where participation, sportsmanship and looking out for teammates matter as much as the result."
+    }
+  ],
   "teams": {
     "head_01": {
       "name": "Ayush Mathur",
-      "role": "Head of Volleyball",
+      "role": "Head of Volleyball / Secretory",
       "sport": "Volleyball",
       "photo": "/assets/uploads/o.jpeg",
       "bio": "Leading volleyball activities with a focus on coordination, teamwork and confident play."
     },
     "head_02": {
       "name": "Zaid Quadri",
-      "role": "Head of Football",
+      "role": "Head of Football / Head of Sports",
       "sport": "Football",
       "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.31.24 PM.jpeg",
       "bio": "Guiding football participation and encouraging discipline, strategy and team spirit."
     },
     "head_03": {
       "name": "Umar Fazal",
-      "role": "Head of Carrom",
+      "role": "Head of Carrom ",
       "sport": "Carrom",
       "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.13.34 PM.jpeg",
       "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
@@ -311,25 +331,5 @@
       "bio": "Social media team member"
     }
   ],
-  "gallery": [],
-  "pgMembers": [
-    {
-      "name": "Dr. Akarsh",
-      "department": "Department of ENT",
-      "photo": "",
-      "bio": "Bringing a thoughtful clinical perspective and a steady, encouraging presence to the AGNEE community. A believer in discipline, teamwork and the confidence that grows when students support one another."
-    },
-    {
-      "name": "Dr. Bhargav",
-      "department": "Department of Surgery",
-      "photo": "",
-      "bio": "Combining the focus and precision of surgical training with a genuine spirit of collaboration. Encouraging students to take initiative, stay resilient and give their best—on campus and beyond."
-    },
-    {
-      "name": "Dr. Aditya Malik",
-      "department": "Department of Anesthesia",
-      "photo": "",
-      "bio": "Valuing calm decision-making, commitment and collective effort. Supporting a campus culture where participation, sportsmanship and looking out for teammates matter as much as the result."
-    }
-  ]
+  "gallery": []
 }
