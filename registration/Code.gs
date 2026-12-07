@@ -465,9 +465,12 @@ function submitSportsRegistration(data) {
     if(type==="team") {
       if(!Array.isArray(entry.players)||entry.players.length<1||entry.players.length>60) throw new Error("Enter the team roster for "+sport+".");
       const isDoubles=(sport==="Table Tennis"||sport==="Badminton")&&["Men's Doubles","Women's Doubles","Mixed Doubles"].indexOf(event)>=0;
-      players=entry.players.map(function(player,index) {
+      const submittedPlayers=entry.players.filter(function(player,index){
+        return index===0||String(player.name||"").trim()||String(player.batch||"").trim()||String(player.brNumber||"").trim()||String(player.gender||"").trim();
+      });
+      players=submittedPlayers.map(function(player,index) {
         const p={name:String(player.name||"").trim().replace(/\s+/g," "),batch:String(player.batch||"").trim(),brNumber:String(player.brNumber||"").trim().toUpperCase(),gender:String(player.gender||""),role:String(player.role||"Playing")};
-        if(!p.name||p.name.length>100||!p.batch||p.batch.length>30||["Playing","Substitute"].indexOf(p.role)<0) throw new Error("Enter a valid name and batch for every team member in "+sport+".");
+        if(!p.name||p.name.length>100||!p.batch||p.batch.length>30||["Playing","Substitute"].indexOf(p.role)<0) throw new Error("Complete the name and batch for each player you have started entering in "+sport+".");
         if(isDoubles&&index===1){const second=verifyBrNumber(p.brNumber);if(!second.valid)throw new Error("Second doubles player: "+second.message);if(second.participant.name.toLowerCase()!==p.name.toLowerCase()||second.participant.batch.toLowerCase()!==p.batch.toLowerCase())throw new Error("The second player's name and batch must match the verified BR record.");p.verifiedBrNumber=second.participant.brNumber;}
         return p;
       });
@@ -483,7 +486,7 @@ function submitSportsRegistration(data) {
       if(rule) {
         const playing=players.filter(function(p){return p.role==="Playing";}).length;
         const subs=players.filter(function(p){return p.role==="Substitute";}).length;
-        if(playing!==rule.playing||subs!==rule.subs) throw new Error(sport+" — "+event+" requires exactly "+rule.playing+" playing and "+rule.subs+" substitutes.");
+        if(playing<rule.playing) throw new Error(sport+" — "+event+" requires at least "+rule.playing+" playing players. Substitutes are optional.");
       }
     }
     return {sport:sport,type:type,event:event,gender:gender,players:players};
