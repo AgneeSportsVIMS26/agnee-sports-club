@@ -423,3 +423,30 @@ body > main > section{
 #teams .team-person .team-name-trigger{color:#081321 !important;}
 #teams .team-person .team-sport-label{color:#596575 !important;}
 #teams .team-person .team-bio{color:#596575 !important;}
+
+
+/* SYMPHYSIS'26 participation formats */
+.formats-section{background:#eef0e9;color:var(--ink)}
+.formats-section .section{padding-top:88px;padding-bottom:92px}
+.formats-section .section-title span{color:#8da817}
+.formats-section .section-side-copy{max-width:250px}
+.formats-block{margin-top:30px}
+.formats-block-heading{display:flex;align-items:flex-start;gap:16px;margin-bottom:17px}
+.formats-block-heading>span{font:800 12px var(--display);color:#8da817;border:1px solid rgba(20,35,48,.2);padding:8px 10px}
+.formats-block-heading h3{font:800 18px/.95 var(--display);letter-spacing:.8px;margin:0 0 6px}
+.formats-block-heading p{font-size:11px;color:#727d84;margin:0}
+.formats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.format-card{min-height:126px;background:#fff;border:1px solid rgba(15,30,40,.08);padding:20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-shadow:0 12px 28px rgba(17,30,39,.045)}
+.format-card>span{font-size:8px;letter-spacing:1.5px;font-weight:800;color:#879e18}
+.format-card strong{font:900 30px/.95 var(--display);margin:9px 0 5px}
+.format-card small,.fun-game-item small{font-size:10px;color:#727d84;line-height:1.5}
+.formats-note{font-size:10px;color:#7d878d;margin:13px 0 0}
+.fun-games-block{margin-top:42px;padding-top:32px;border-top:1px solid rgba(17,30,39,.12)}
+.fun-games-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fun-game-item{display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:center;padding:16px;background:rgba(255,255,255,.72);border:1px solid rgba(15,30,40,.07)}
+.fun-game-item>span{grid-row:span 2;font:800 11px var(--display);color:#91a91b}
+.fun-game-item strong{font-size:12px}
+.fun-game-item small{margin-top:3px}
+.fun-game-item .team-entry-label{color:#78920d;font-weight:800}
+@media(max-width:760px){.formats-section .section{padding-top:65px;padding-bottom:68px}.formats-grid,.fun-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formats-section .section-heading{align-items:flex-start;flex-direction:column;gap:10px}.format-card{padding:16px;min-height:116px}.format-card strong{font-size:26px}}
+@media(max-width:420px){.formats-grid,.fun-games-grid{grid-template-columns:1fr}.fun-game-item{padding:14px 16px}}
