@@ -45,6 +45,14 @@
     const items=results.map(r=>'<div class="score-empty"><span class="score-icon">↗</span><strong>'+escapeHTML(r.event||r.sport||"RESULT")+'</strong><p>'+escapeHTML(r.teamA||"")+' '+escapeHTML(r.scoreA||"")+' — '+escapeHTML(r.scoreB||"")+' '+escapeHTML(r.teamB||"")+(r.status?" · "+escapeHTML(r.status):"")+'</p></div>').join("");
     const old=$(".score-empty",board); if(old) old.outerHTML=items;
   }
+  function renderPGMembers(items=[]) {
+    const host=$("#pgMembersGrid"); if(!host || !Array.isArray(items) || !items.length) return;
+    host.innerHTML=items.slice(0,3).map((person,i)=>{
+      const name=escapeHTML(person.name||"PG Member");
+      const photo=person.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(person.photo))+'" alt="'+name+'">':'<span class="pg-member-photo-fallback">'+escapeHTML((person.name||"P").trim().slice(0,1).toUpperCase())+'</span>';
+      return '<article class="pg-member-card"><div class="pg-member-photo"><span class="pg-member-index">PG / 0'+(i+1)+'</span>'+photo+'</div><div class="pg-member-copy"><span class="pg-member-dept">'+escapeHTML(person.department||"VIMS")+'</span><h3>'+name+'</h3><p>'+escapeHTML(person.bio||"Supporting the AGNEE community with clinical perspective, mentorship and a spirit of collaboration.")+'</p></div></article>';
+    }).join("");
+  }
   function renderTeams(teams=[]) {
     const host=$("#teams .team-placeholder");
     // Sports Heads are stored as fixed numbered slots so the CMS cannot reorder them.
@@ -141,7 +149,7 @@
     setText(".about-section .large-copy",site.aboutLead);
     const paragraphs=$(".about-copy"); if(paragraphs && Array.isArray(site.aboutParagraphs) && site.aboutParagraphs.length) paragraphs.querySelectorAll("p").forEach((p,i)=>{if(site.aboutParagraphs[i]) p.textContent=site.aboutParagraphs[i];});
     savedSports=Array.isArray(data.sports)?data.sports:[]; renderSports(savedSports);
-    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderTeams(data.teams); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
+    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderPGMembers(data.pgMembers||[]); renderTeams(data.teams); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
   }).catch(error=>console.warn("AGNEE content could not be loaded:",error));
 
   const form=$("#joinForm");
