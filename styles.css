@@ -514,3 +514,11 @@ body > main > section{
 .pg-member-copy p{margin:0;color:rgba(244,247,241,.76);font-size:.9rem;line-height:1.65}
 @media(max-width:760px){.pg-members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:520px){.pg-members-grid{grid-template-columns:1fr}.pg-member-photo{aspect-ratio:16/10}.pg-member-copy{padding:19px}}
+
+
+/* PG member portraits: keep faces clear and place descriptions below the photo */
+.pg-member-photo{aspect-ratio:3/4!important}
+.pg-member-photo img{object-position:center 18%!important}
+.pg-member-photo:after{inset:76% 0 0!important;background:linear-gradient(transparent,rgba(8,19,33,.42))!important}
+.pg-member-copy{padding:25px 22px 27px!important}
+@media(max-width:520px){.pg-member-photo{aspect-ratio:4/5!important}.pg-member-copy{padding:22px 19px 24px!important}}
