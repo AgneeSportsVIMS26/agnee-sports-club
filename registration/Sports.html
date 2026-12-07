@@ -100,13 +100,25 @@ function renderDetails(){
   const sportHost=[...host.querySelectorAll(".sport-item")].find(el=>el.dataset.sportLabel===displaySportName(entry.sport));
   const detailHost=sportHost&&sportHost.querySelector(".sport-details");if(!detailHost)return;detailHost.appendChild(box);
   if(isTeam){
-   const doubles=isDoubles(entry),roster=box.querySelector(".roster");roster.appendChild(playerCard(participant,true,needsPlayerGender(entry),doubles,Boolean(rule&&rule.subs>0)));
+   const doubles=isDoubles(entry),roster=box.querySelector(".roster");
+   const hasSubstitutes=Boolean(rule&&rule.subs>0);
+   roster.appendChild(playerCard(participant,true,needsPlayerGender(entry),doubles,hasSubstitutes));
    const add=box.querySelector(".add-player");
-   add.addEventListener("click",()=>{
-    const count=roster.querySelectorAll(".person").length;
-    if(rule&&count>=rule.playing+rule.subs){message("Maximum roster reached for "+entry.sport+".",true);return;}
-    roster.appendChild(playerCard(null,false,needsPlayerGender(entry),doubles,Boolean(rule&&rule.subs>0)));
-   });
+   // Cricket team entry should open with its complete 16-player roster.
+   if(entry.sport==="Cricket"&&entry.event==="Team Entry"&&rule){
+    for(let slot=1;slot<rule.playing+rule.subs;slot++){
+     const card=playerCard(null,false,needsPlayerGender(entry),doubles,hasSubstitutes);
+     card.querySelector(".p-role").value=slot<rule.playing?"Playing":"Substitute";
+     roster.appendChild(card);
+    }
+    add.classList.add("hidden");
+   }else{
+    add.addEventListener("click",()=>{
+     const count=roster.querySelectorAll(".person").length;
+     if(rule&&count>=rule.playing+rule.subs){message("Maximum roster reached for "+entry.sport+".",true);return;}
+     roster.appendChild(playerCard(null,false,needsPlayerGender(entry),doubles,hasSubstitutes));
+    });
+   }
   }
   const prior=saved[box.dataset.key];
   if(prior){
