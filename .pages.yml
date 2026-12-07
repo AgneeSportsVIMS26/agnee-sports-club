@@ -66,6 +66,15 @@ content:
           - { name: department, label: Department or institution, type: string }
           - { name: photo, label: Portrait photo, type: image }
           - { name: bio, label: Short introduction, type: text }
+      - name: pgMembers
+        label: PG Members — profiles and photos
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: department, label: Department, type: string, required: true }
+          - { name: photo, label: Portrait photo, type: image }
+          - { name: bio, label: Introduction, type: text }
       - name: teams
         label: Sports Heads — fixed order (edit profiles without changing positions)
         type: object
