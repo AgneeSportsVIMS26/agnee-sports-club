@@ -139,3 +139,14 @@ body.profile-modal-open{overflow:hidden}
   .patron-photo-slot{height:135px;min-height:135px}
   .patron-copy{padding:16px}
 }
+
+/* Align numbered markers with the vertical hierarchy spine */
+.patrons-grid{counter-reset:leadership-step;padding-left:76px}
+.patrons-grid::before{left:24px}
+.patron-card{counter-increment:leadership-step}
+.patron-card::before{content:counter(leadership-step,decimal-leading-zero);left:0}
+@media(max-width:640px){
+  .patrons-grid{padding-left:44px}
+  .patrons-grid::before{left:16px}
+  .patron-card::before{left:0}
+}
