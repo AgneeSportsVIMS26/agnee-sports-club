@@ -453,7 +453,7 @@ function submitSportsRegistration(data) {
     if(!event||event.length>80) throw new Error("Choose a valid event for "+sport+".");
     const eventList=(type==="individual"?SPORTS_CONFIG.individualEvents:SPORTS_CONFIG.teamEvents)[sport]||[];
     if(eventList.indexOf(event)<0) throw new Error("That event is not available for "+sport+" under "+type+" sports.");
-    const allowedGenders=(sport==="Table Tennis"||sport==="Badminton")?["Men","Women","Mixed"]:(sport==="Throwball"?["Girls"]:(sport==="Chess"&&type==="team"?["Mixed"]:["Boys","Girls","Mixed"]));
+    const allowedGenders=sport==="Table Tennis"?["Men","Women","Mixed"]:(sport==="Badminton"?(event==="Team Entry"?["Boys","Girls"]:["Men","Women","Mixed"]):(sport==="Throwball"?["Girls"]:(sport==="Chess"&&type==="team"?["Mixed"]:["Boys","Girls","Mixed"])));
     if(allowedGenders.indexOf(gender)<0) throw new Error("Choose a valid gender category for "+sport+".");
     if((sport==="Table Tennis"||sport==="Badminton")&&((event.indexOf("Men's")===0&&gender!=="Men")||(event.indexOf("Women's")===0&&gender!=="Women")||(event==="Mixed Doubles"&&gender!=="Mixed"))) throw new Error("The gender category must match the selected doubles or singles event.");
     if(sport==="Chess"&&type==="team"&&gender!=="Mixed") throw new Error("Chess team entry must be mixed: 3 boys + 1 girl or 3 girls + 1 boy.");
