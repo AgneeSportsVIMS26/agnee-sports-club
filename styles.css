@@ -298,3 +298,11 @@ img,video,iframe{max-width:100%}
     box-shadow:0 12px 24px rgba(8,19,33,.23),0 4px 9px rgba(8,19,33,.13) !important;
   }
 }
+
+
+/* Keep the featured Media Head card visually consistent with every other Head */
+#teams .team-person.team-featured{background:#e9ece5 !important}
+#teams .team-person.team-featured .team-person-details{background:#e9ece5 !important;color:#081321 !important}
+#teams .team-person.team-featured .team-name-trigger{color:#081321 !important}
+#teams .team-person.team-featured .team-sport-label,
+#teams .team-person.team-featured .team-bio{color:#5d6872 !important}
