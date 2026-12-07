@@ -517,3 +517,53 @@ body > main > section{
 .leadership-slider-dot.is-active{width:22px;border-radius:6px;background:#c9f31d}
 @media(max-width:640px){.leadership-slider{margin-top:28px}.leadership-slider .leadership-slide{grid-template-columns:1fr;grid-template-rows:230px auto;min-height:0}.leadership-slider .patron-photo-slot{height:230px;min-height:230px}.leadership-slider .patron-copy{padding:22px 20px 25px}.leadership-slider .patron-copy h3{font-size:32px}.leadership-slider .patron-copy p{font-size:11px}.leadership-slider-controls{gap:8px}.leadership-slider-arrow{width:40px;height:40px}.leadership-slider-status{gap:10px}}
 @media(prefers-reduced-motion:reduce){.leadership-slider-track{scroll-behavior:auto}}
+
+
+/* Match the featured Umar profile treatment for institutional leaders and key sports heads. */
+.leadership-slider .leadership-slide.is-signature-profile .patron-photo-slot img{
+  object-fit:cover;
+  object-position:center 24%;
+  transform:scale(1.015);
+}
+.leadership-slider .leadership-slide.is-signature-profile .patron-copy{
+  background:linear-gradient(135deg,#edf0e8 0%,#e2e8dc 100%);
+}
+#teams .team-person.team-photo-featured{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  min-height:180px;
+  overflow:hidden;
+  background:#e9ece5;
+  border-color:rgba(154,185,26,.35);
+  box-shadow:0 15px 34px rgba(17,30,39,.08);
+}
+#teams .team-photo-featured .team-mark{
+  width:100%;
+  height:100%;
+  min-height:180px;
+  flex:none;
+  overflow:hidden;
+  background:linear-gradient(145deg,#183c32,#071a18);
+}
+#teams .team-photo-featured .team-mark img{
+  width:100%;
+  height:100%;
+  min-height:180px;
+  object-fit:cover;
+  object-position:center 24%;
+}
+#teams .team-photo-featured .team-person-details{
+  align-self:center;
+  padding:20px;
+}
+#teams .team-photo-featured .team-name-trigger{font-size:28px}
+@media(max-width:760px){
+  #teams .team-person.team-photo-featured{grid-template-columns:112px minmax(0,1fr);min-height:150px}
+  #teams .team-photo-featured .team-mark,
+  #teams .team-photo-featured .team-mark img{min-height:150px}
+  #teams .team-photo-featured .team-person-details{padding:14px}
+  #teams .team-photo-featured .team-name-trigger{font-size:23px}
+}
