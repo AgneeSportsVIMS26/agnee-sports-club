@@ -50,7 +50,15 @@
     host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(teams[Number(button.dataset.teamIndex)])));
   }
   function renderMediaTeam(items=[]) {
-    const leaders=items.filter(person=>person.group==="leadership");
+    // Protected profile: kept in site code, outside the editable CMS list.
+    const protectedMediaLead = {
+      name: "Umar Fazal",
+      role: "Head of IT Cell & Media",
+      group: "leadership",
+      photo: "/assets/uploads/WhatsApp Image 2026-12-07 at 1.13.34 PM.jpeg",
+      bio: "Leading AGNEE's technology, website, digital systems and media direction."
+    };
+    const leaders=[protectedMediaLead,...items.filter(person=>person.group==="leadership" && !/umar fazal/i.test(person.name||""))];
     const handlers=items.filter(person=>person.group==="handler");
     const card=person=>{
       const name=escapeHTML(person.name||"");
