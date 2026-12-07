@@ -458,7 +458,7 @@ function formatSportsNotificationEntry_(entry) {
       );
     });
   }
-  return lines.join("\\n");
+  return lines.join("\n");
 }
 
 function buildSportsNotificationBody_(person, br, entries, heading) {
@@ -473,11 +473,11 @@ function buildSportsNotificationBody_(person, br, entries, heading) {
     "Email: " + person.email,
     "Contact: " + person.contact,
     "",
-    entries.map(formatSportsNotificationEntry_).join("\\n\\n"),
+    entries.map(formatSportsNotificationEntry_).join("\n\n"),
     "",
     "Status: Approved",
     "This notification was generated automatically after the registration was saved."
-  ].join("\\n");
+  ].join("\n");
 }
 
 function sendSportsRegistrationNotifications_(person, br, entries) {
