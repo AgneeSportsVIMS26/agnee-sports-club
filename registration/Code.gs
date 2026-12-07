@@ -380,27 +380,32 @@ function assertDeploymentUrl_() {
 const SPORTS_CONFIG = Object.freeze({
   tabName: "Sports Registrations",
   headers: ["BR Number","Timestamp (IST)","Sport","Registration Type","Gender Category","Captain / Participant","Captain Roll No.","Captain Batch","Captain Contact","Captain Email","Team Players (JSON)","Approval Status","Event / Format"],
-  individualSports: ["Athletics","Chess"],
-  teamSports: ["Kabaddi","Kho-Kho","Volleyball","Athletics Relay","Table Tennis","Carrom","Chess","Cricket","Tug of War","Football","Throwball"],
+  individualSports: ["Athletics","Chess","Carrom","Table Tennis","Badminton","Fun Games"],
+  teamSports: ["Kabaddi","Kho-Kho","Volleyball","Athletics Relay","Table Tennis","Badminton","Chess","Cricket","Football","Tug of War","Throwball","E-Sports – BGMI","Three-Legged Race"],
   individualEvents: {
     "Athletics": ["100m","200m","Shot Put","Long Jump","Javelin Throw","Discus Throw"],
-    "Chess": ["Individual"]
+    "Chess": ["Individual"],
+    "Carrom": ["Individual"],
+    "Table Tennis": ["Men's Singles","Women's Singles"],
+    "Badminton": ["Men's Singles","Women's Singles"],
+    "Fun Games": ["Musical Chair","Lemon & Spoon Race","Trilaminar Dash","Pass the Parcel","Target Challenge"]
   },
   teamEvents: {
     "Kabaddi": ["Boys Team","Girls Team"],
     "Kho-Kho": ["Boys Team","Girls Team"],
     "Volleyball": ["Boys Team","Girls Team"],
-    "Athletics Relay": ["4×100m / 4×400m (pending confirmation)"],
-    "Table Tennis": ["Men's Singles","Men's Doubles","Women's Singles","Women's Doubles","Mixed Doubles"],
-    "Carrom": ["2 vs 2"],
+    "Athletics Relay": ["Relay"],
+    "Table Tennis": ["Men's Doubles","Women's Doubles","Mixed Doubles"],
+    "Badminton": ["Team Entry","Men's Doubles","Women's Doubles","Mixed Doubles"],
     "Chess": ["Team Entry"],
     "Cricket": ["Team Entry"],
-    "Tug of War": ["Team Entry"],
     "Football": ["Team Entry"],
-    "Throwball": ["Girls Team"]
+    "Tug of War": ["Team Entry"],
+    "Throwball": ["Girls Team"],
+    "E-Sports – BGMI": ["Team Entry"],
+    "Three-Legged Race": ["Team Entry"]
   }
 });
-
 function verifyBrNumber(brNumber) {
   const br=String(brNumber||"").trim().toUpperCase();
   if(!/^SY26-BR-[A-F0-9]{8}$/.test(br)) return {valid:false,message:"Enter a valid SY26 BR number."};
@@ -423,14 +428,18 @@ function submitSportsRegistration(data) {
   const person=verified.participant,seen={};
   const rosterRules={
     "Kabaddi":{playing:7,subs:4},"Kho-Kho":{playing:9,subs:3},
-    "Volleyball":{playing:6,subs:4},"Athletics Relay":{playing:4,subs:0},
-    "Table Tennis|Men's Singles":{playing:1,subs:0},
+    "Volleyball":{playing:6,subs:4},"Athletics Relay":{playing:4,subs:1},
     "Table Tennis|Men's Doubles":{playing:2,subs:0},
-    "Table Tennis|Women's Singles":{playing:1,subs:0},
     "Table Tennis|Women's Doubles":{playing:2,subs:0},
     "Table Tennis|Mixed Doubles":{playing:2,subs:0},
-    "Carrom":{playing:2,subs:0},"Chess|Team Entry":{playing:3,subs:1},
-    "Throwball":{playing:7,subs:3}
+    "Badminton|Team Entry":{playing:5,subs:1},
+    "Badminton|Men's Doubles":{playing:2,subs:0},
+    "Badminton|Women's Doubles":{playing:2,subs:0},
+    "Badminton|Mixed Doubles":{playing:2,subs:0},
+    "Chess|Team Entry":{playing:4,subs:0},
+    "Cricket":{playing:11,subs:5},"Football":{playing:7,subs:3},
+    "Throwball":{playing:7,subs:3},"E-Sports – BGMI":{playing:4,subs:0},
+    "Three-Legged Race":{playing:2,subs:0}
   };
   const entries=data.entries.map(function(entry) {
     const sport=String(entry.sport||"").trim(),type=String(entry.type||"").trim().toLowerCase();
@@ -444,9 +453,10 @@ function submitSportsRegistration(data) {
     if(!event||event.length>80) throw new Error("Choose a valid event for "+sport+".");
     const eventList=(type==="individual"?SPORTS_CONFIG.individualEvents:SPORTS_CONFIG.teamEvents)[sport]||[];
     if(eventList.indexOf(event)<0) throw new Error("That event is not available for "+sport+" under "+type+" sports.");
-    const allowedGenders=sport==="Table Tennis"?["Men","Women","Mixed"]:(sport==="Throwball"?["Girls"]:["Boys","Girls"]);
+    const allowedGenders=sport==="Table Tennis"?["Men","Women","Mixed"]:(sport==="Badminton"?(event==="Team Entry"?["Boys","Girls"]:["Men","Women","Mixed"]):(sport==="Throwball"?["Girls"]:(sport==="Chess"&&type==="team"?["Mixed"]:["Boys","Girls","Mixed"])));
     if(allowedGenders.indexOf(gender)<0) throw new Error("Choose a valid gender category for "+sport+".");
-    if(sport==="Table Tennis"&&((event.indexOf("Men's")===0&&gender!=="Men")||(event.indexOf("Women's")===0&&gender!=="Women")||(event==="Mixed Doubles"&&gender!=="Mixed"))) throw new Error("The gender category must match the selected Table Tennis event.");
+    if((sport==="Table Tennis"||sport==="Badminton")&&((event.indexOf("Men's")===0&&gender!=="Men")||(event.indexOf("Women's")===0&&gender!=="Women")||(event==="Mixed Doubles"&&gender!=="Mixed"))) throw new Error("The gender category must match the selected doubles or singles event.");
+    if(sport==="Chess"&&type==="team"&&gender!=="Mixed") throw new Error("Chess team entry must be mixed: 3 boys + 1 girl or 3 girls + 1 boy.");
     let players=[];
     if(type==="team") {
       if(!Array.isArray(entry.players)||entry.players.length<1||entry.players.length>60) throw new Error("Enter the team roster for "+sport+".");
@@ -456,7 +466,8 @@ function submitSportsRegistration(data) {
         return p;
       });
       if(players[0].name.toLowerCase()!==person.name.toLowerCase()||players[0].rollNo.toLowerCase()!==person.rollNo.toLowerCase()) throw new Error("The verified BR holder must be the team captain/first player for "+sport+".");
-      if(sport==="Table Tennis"&&event==="Mixed Doubles"&&(players.filter(function(p){return p.gender==="Male";}).length!==1||players.filter(function(p){return p.gender==="Female";}).length!==1)) throw new Error("Mixed Doubles requires exactly one male and one female player.");
+      if((sport==="Table Tennis"||sport==="Badminton")&&event==="Mixed Doubles"&&(players.filter(function(p){return p.gender==="Male";}).length!==1||players.filter(function(p){return p.gender==="Female";}).length!==1)) throw new Error("Mixed Doubles requires exactly one male and one female player.");
+      if(sport==="Chess"&&event==="Team Entry") {const boys=players.filter(function(p){return p.gender==="Male";}).length,girls=players.filter(function(p){return p.gender==="Female";}).length;if(!((boys===3&&girls===1)||(boys===1&&girls===3))) throw new Error("Chess team requires either 3 boys + 1 girl or 3 girls + 1 boy.");}
       const rule=rosterRules[sport+"|"+event]||rosterRules[sport];
       if(rule) {
         const playing=players.filter(function(p){return p.role==="Playing";}).length;
