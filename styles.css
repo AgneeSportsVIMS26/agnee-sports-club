@@ -385,3 +385,41 @@ body > main > section{
 #teams .team-placeholder .team-person .team-name-trigger{color:#081321 !important;}
 #teams .team-placeholder .team-person .team-sport-label,
 #teams .team-placeholder .team-person .team-bio{color:#596575 !important;}
+
+
+/* FINAL HEAD PHOTO FADE: overlay the photo itself; never tint the text panel */
+#teams .team-person .team-mark{
+  position:relative !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+  background:#101f31 !important;
+}
+#teams .team-person .team-mark img{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  z-index:0 !important;
+}
+#teams .team-person .team-mark::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+  background:linear-gradient(90deg,rgba(8,19,33,.08) 0%,rgba(8,19,33,.18) 52%,#e9ece5 100%) !important;
+}
+#teams .team-person .team-mark::after{
+  z-index:2 !important;
+  color:rgba(255,255,255,.28) !important;
+}
+#teams .team-person .team-person-details{
+  background:#e9ece5 !important;
+  color:#081321 !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+#teams .team-person .team-name-trigger{color:#081321 !important;}
+#teams .team-person .team-sport-label{color:#596575 !important;}
+#teams .team-person .team-bio{color:#596575 !important;}
