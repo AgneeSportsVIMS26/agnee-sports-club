@@ -103,7 +103,7 @@
     if(!host || !track) return;
     const mediaLead=mediaItems.filter(person=>person.group==="leadership");
     const umar={name:"Umar Fazal",role:"Head of IT Cell & Media",department:"AGNEE · Media & Digital Presence",photo:"/assets/uploads/WhatsApp Image 2026-12-07 at 1.13.34 PM.jpeg",bio:"Leading AGNEE's technology, website, digital systems and media direction."};
-    const bhupendra=mediaLead.find(person=>/bhupendra singh/i.test(person.name||{}))||{};
+    const bhupendra=mediaLead.find(person=>/bhupendra singh/i.test(person.name||""))||{};
     const findPatron=pattern=>items.find(person=>pattern.test(person.name||""))||{};
     const vipin=findPatron(/vipin kumar varshney/i), vivek=findPatron(/vivek rawat/i), prabhu=findPatron(/prabhu/i);
     const leaders=[
