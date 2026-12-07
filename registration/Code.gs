@@ -430,6 +430,134 @@ const SPORT_HEAD_EMAILS = Object.freeze({
   "Throwball": "mukta.singh2808@gmail.com"
 });
 
+
+/**
+ * Creates one private-to-the-sport Google workbook per configured sports head.
+ * Run once manually after deploying this version of Code.gs.
+ */
+function setupSportsHeadWorkbooks() {
+  const ss = getSpreadsheet_();
+  if (!ss) throw new Error("Run the existing registration setup before creating sports-head workbooks.");
+  const props = PropertiesService.getScriptProperties();
+  const results = [];
+
+  Object.keys(SPORT_HEAD_EMAILS).forEach(function(sport) {
+    const email = SPORT_HEAD_EMAILS[sport];
+    const propertyKey = "SPORT_HEAD_SHEET_ID_" + sport.replace(/[^A-Za-z0-9]/g, "_").toUpperCase();
+    let headBook = null;
+    const savedId = props.getProperty(propertyKey);
+    if (savedId) {
+      try { headBook = SpreadsheetApp.openById(savedId); } catch (ignored) {}
+    }
+    if (!headBook) {
+      headBook = SpreadsheetApp.create("SYMPHYSIS'26 — " + sport + " Registrations");
+      props.setProperty(propertyKey, headBook.getId());
+      const tab = headBook.getSheets()[0];
+      tab.setName("Registrations");
+      tab.getRange(1, 1, 1, SPORTS_CONFIG.headers.length).setValues([SPORTS_CONFIG.headers]);
+      tab.setFrozenRows(1);
+      tab.getRange(1, 1, 1, SPORTS_CONFIG.headers.length).setFontWeight("bold");
+    }
+    headBook.addViewer(email);
+    results.push({ sport: sport, email: email, url: headBook.getUrl() });
+  });
+
+  ScriptApp.getProjectTriggers()
+    .filter(function(trigger) { return trigger.getHandlerFunction() === "sendDailySportsHeadReports"; })
+    .forEach(function(trigger) { ScriptApp.deleteTrigger(trigger); });
+  ScriptApp.newTrigger("sendDailySportsHeadReports")
+    .timeBased().atHour(23).nearMinute(59).everyDays(1).inTimezone(CONFIG.timezone).create();
+
+  return results;
+}
+
+/**
+ * Copies each submitted sport entry into that sport's separate live workbook.
+ * The central master workbook remains the authoritative all-sports register.
+ */
+function syncSportsEntriesToHeadWorkbooks_(person, br, entries, timestamp) {
+  const props = PropertiesService.getScriptProperties();
+  const grouped = {};
+  const failures = [];
+  entries.forEach(function(entry) {
+    const sportKey = getSportsHeadEmailKey_(entry.sport);
+    if (!SPORT_HEAD_EMAILS[sportKey]) {
+      failures.push("No configured sports-head email for " + entry.sport);
+      return;
+    }
+    if (!grouped[sportKey]) grouped[sportKey] = [];
+    grouped[sportKey].push(entry);
+  });
+
+  Object.keys(grouped).forEach(function(sportKey) {
+    try {
+      const propertyKey = "SPORT_HEAD_SHEET_ID_" + sportKey.replace(/[^A-Za-z0-9]/g, "_").toUpperCase();
+      const id = props.getProperty(propertyKey);
+      if (!id) throw new Error("Sports-head workbook has not been initialized. Run setupSportsHeadWorkbooks().");
+      const book = SpreadsheetApp.openById(id);
+      const tab = book.getSheetByName("Registrations");
+      if (!tab) throw new Error("Registrations tab is missing.");
+      const rows = grouped[sportKey].map(function(entry) {
+        return [
+          safeSheetValue_(br), timestamp, safeSheetValue_(entry.sport),
+          entry.type === "team" ? "Team" : "Individual", entry.gender,
+          safeSheetValue_(person.name), safeSheetValue_(person.rollNo),
+          safeSheetValue_(person.batch), safeSheetValue_(person.contact),
+          safeSheetValue_(person.email),
+          entry.type === "team" ? JSON.stringify(entry.players) : "",
+          "Approved", safeSheetValue_(entry.event)
+        ];
+      });
+      tab.getRange(tab.getLastRow() + 1, 1, rows.length, SPORTS_CONFIG.headers.length).setValues(rows);
+    } catch (error) {
+      failures.push(sportKey + ": " + String(error && error.message ? error.message : error));
+      console.error("Live sports-head sheet sync failed for " + sportKey + ": " + error);
+    }
+  });
+  return failures;
+}
+
+/**
+ * Emails each configured sports head a daily Excel export of their live workbook.
+ */
+function sendDailySportsHeadReports() {
+  const props = PropertiesService.getScriptProperties();
+  const date = Utilities.formatDate(new Date(), CONFIG.timezone, "dd-MMM-yyyy");
+  const failures = [];
+  Object.keys(SPORT_HEAD_EMAILS).forEach(function(sport) {
+    const email = SPORT_HEAD_EMAILS[sport];
+    const propertyKey = "SPORT_HEAD_SHEET_ID_" + sport.replace(/[^A-Za-z0-9]/g, "_").toUpperCase();
+    const id = props.getProperty(propertyKey);
+    if (!id) {
+      failures.push(sport + ": workbook not initialized");
+      return;
+    }
+    try {
+      const book = SpreadsheetApp.openById(id);
+      const exportUrl = "https://docs.google.com/spreadsheets/d/" + id + "/export?format=xlsx";
+      const response = UrlFetchApp.fetch(exportUrl, {
+        headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() },
+        muteHttpExceptions: true
+      });
+      if (response.getResponseCode() !== 200) throw new Error("Excel export HTTP " + response.getResponseCode());
+      const attachment = response.getBlob().setName("SYMPHYSIS26-" + sport.replace(/[^A-Za-z0-9]+/g, "-") + "-" + date + ".xlsx");
+      GmailApp.sendEmail(
+        email,
+        "SYMPHYSIS'26 | " + sport + " daily registrations | " + date,
+        "Attached is today's Excel report for " + sport + ".\n\n" +
+          "Live Google Sheet: " + book.getUrl() + "\n\n" +
+          "The live sheet updates when new registrations are submitted.",
+        { attachments: [attachment], name: "AGNEE | SYMPHYSIS'26", replyTo: CONFIG.editorEmail }
+      );
+    } catch (error) {
+      failures.push(sport + " (" + email + "): " + String(error && error.message ? error.message : error));
+      console.error("Daily sports-head report failed for " + sport + ": " + error);
+    }
+  });
+  if (failures.length) throw new Error("Some sports-head reports failed: " + failures.join("; "));
+  return "Daily Excel reports sent to all configured sports-head email addresses.";
+}
+
 function getSportsHeadEmailKey_(sport) {
   if (sport === "Athletics Relay") return "Athletics";
   if (sport === "Three-Legged Race") return "Fun Games";
@@ -625,6 +753,10 @@ function submitSportsRegistration(data) {
     const rows=entries.map(function(entry){return [safeSheetValue_(br),timestamp,safeSheetValue_(entry.sport),entry.type==="team"?"Team":"Individual",entry.gender,safeSheetValue_(person.name),safeSheetValue_(person.rollNo),safeSheetValue_(person.batch),safeSheetValue_(person.contact),safeSheetValue_(person.email),entry.type==="team"?JSON.stringify(entry.players):"","Approved",safeSheetValue_(entry.event)];});
     sheet.getRange(sheet.getLastRow()+1,1,rows.length,SPORTS_CONFIG.headers.length).setValues(rows);
 
+    // Sync the same entries into each sport's separate live workbook.
+    // A workbook/mail issue must not undo a successfully saved registration.
+    const liveSheetFailures = syncSportsEntriesToHeadWorkbooks_(person, br, entries, timestamp);
+
     // Notify the editor and the head(s) for every selected sport. The rows are
     // already saved, so mail failures must never cause participants to resubmit.
     const notification = sendSportsRegistrationNotifications_(person, br, entries);
@@ -634,7 +766,8 @@ function submitSportsRegistration(data) {
       sports: entries.map(function(e){return e.sport+" — "+e.event;}),
       status: "Approved",
       notificationsSent: notification.sent,
-      notificationFailures: notification.failed
+      notificationFailures: notification.failed,
+      liveSheetFailures: liveSheetFailures
     };
   } finally {lock.releaseLock();}
 }
