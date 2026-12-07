@@ -40,7 +40,12 @@
   }
   function renderTeams(teams=[]) {
     const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;
-    host.innerHTML=teams.map((t,i)=>'<article class="team-person"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':escapeHTML((t.name||"A").slice(0,1).toUpperCase()))+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>SPORT</strong> · '+escapeHTML(t.sport||"")+(t.phone?'<br><a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"")+'</p></div></article>').join("");
+    host.innerHTML=teams.map((t,i)=>{
+      const isMedia=(t.sport||"").toLowerCase()==="media";
+      const initial=escapeHTML((t.name||"A").replace(/^Dr\\.\\s*/i,"").slice(0,1).toUpperCase());
+      const phone=t.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"";
+      return '<article class="team-person'+(isMedia?' team-featured':'')+'"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
+    }).join("");
     host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(teams[Number(button.dataset.teamIndex)])));
   }
   function openTeamProfile(person) {
