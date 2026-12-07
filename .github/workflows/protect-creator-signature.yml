@@ -41,7 +41,7 @@ jobs:
               exit 1
             fi
 
-            if ! grep -Eq '>(DR\\.?[[:space:]]*)?UMAR[[:space:]]+FAZAL<' "$page"; then
+            if ! grep -Eq '>(DR\.?[[:space:]]*)?UMAR[[:space:]]+FAZAL<' "$page"; then
               echo "::error file=$page::Creator name must remain UMAR FAZAL or DR. UMAR FAZAL."
               exit 1
             fi
