@@ -45,11 +45,11 @@
   }
   function openTeamProfile(person) {
     const modal=$("#profileModal"); if(!modal || !person) return;
-    $("#profileModalRole").textContent=person.role||"Head of Sport";
+    $("#profileModalRole").textContent=person.role||""; $("#profileModalRole").hidden=!person.role;
     $("#profileModalName").textContent=person.name||"";
     $("#profileModalSport").textContent=person.sport||"";
     $("#profileModalBio").textContent=person.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.";
-    const photo=$("#profileModalPhoto"); photo.innerHTML=person.photo?'<img src="'+escapeHTML(person.photo)+'" alt="'+escapeHTML(person.name)+'">':'<span>PHOTO<br>COMING SOON</span>';
+    const photo=$("#profileModalPhoto"); photo.innerHTML=person.photo?'<img src="'+escapeHTML(person.photo)+'" alt="'+escapeHTML(person.name)+'">':"";
     const phone=$("#profileModalPhone");
     if(person.phone){phone.hidden=false;phone.href="tel:"+person.phone.replace(/[^+0-9]/g,"");phone.textContent=person.phone;}else phone.hidden=true;
     modal.classList.add("is-open"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("profile-modal-open");
