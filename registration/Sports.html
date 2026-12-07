@@ -79,7 +79,7 @@ renderSportsList();
 function selected(){return [...document.querySelectorAll(".event-choice:checked")].map(x=>({sport:x.dataset.sport,type:x.dataset.type,event:x.dataset.event,config:OPTIONS.find(o=>o.sport===x.dataset.sport&&o.type===x.dataset.type&&o.events.includes(x.dataset.event))}));}
 function headHtml(s){return (heads[s]||[]).length?'<div class="heads"><b>SPORTS HEAD</b><br>'+heads[s].map(h=>h[1]?h[0]+' · '+h[1]:h[0]).join('<br>')+'</div>':'';}
 function rosterFor(cfg,event){return cfg.rosterByEvent?cfg.rosterByEvent[event]:(cfg.roster||null);}
-function needsPlayerGender(entry){return (entry.event==="Mixed Doubles"&&(entry.sport==="Table Tennis"||entry.sport==="Badminton"))||(entry.sport==="Chess"&&entry.event==="Team Entry");}
+function needsPlayerGender(entry){return (entry.sport==="Table Tennis"||entry.sport==="Badminton")&&(["Men's Doubles","Women's Doubles","Mixed Doubles"].includes(entry.event))||(entry.sport==="Chess"&&entry.event==="Team Entry")||entry.event==="Boys Team"||entry.event==="Girls Team";}
 function renderDetails(){
  const host=document.getElementById("details"),saved={};
  host.querySelectorAll(".panel").forEach(box=>{
@@ -92,7 +92,7 @@ function renderDetails(){
   box.dataset.key=entry.sport+"|"+entry.type+"|"+entry.event;
   const isTeam=entry.type==="team",rule=rosterFor(cfg,entry.event);
   const fixed=rule?'<div class="notice">Required roster: '+rule.playing+' playing'+(rule.subs?' + '+rule.subs+' substitutes':'')+'. Enter the captain as a playing member.</div>':'';
-  const options=(cfg.genderOptionsByEvent&&cfg.genderOptionsByEvent[entry.event])||cfg.genderOptions||["Boys","Girls"];
+  const options=(cfg.genderOptionsByEvent&&cfg.genderOptionsByEvent[entry.event])||cfg.genderOptions||(entry.event==="Boys Team"?["Boys"]:entry.event==="Girls Team"?["Girls"]:entry.event==="Men's Singles"||entry.event==="Men's Doubles"?["Men"]:entry.event==="Women's Singles"||entry.event==="Women's Doubles"?["Women"]:entry.event==="Mixed Doubles"?["Mixed"]:entry.sport==="Chess"&&entry.event==="Team Entry"?["Mixed"]:entry.sport==="Throwball"?["Girls"]:["Open"]);
   const preset=cfg.genderByEvent&&cfg.genderByEvent[entry.event]?cfg.genderByEvent[entry.event]:(options.length===1?options[0]:"");
   const genderHtml='<div class="field"><label>GENDER CATEGORY *</label><select class="gender" required>'+('<option value="">Choose category</option>')+options.map(g=>'<option '+(g===preset?'selected ':'')+'value="'+g+'">'+g+'</option>').join("")+'</select></div>';
   box.innerHTML='<h2>03 / '+(i+1)+' · '+entry.sport.toUpperCase()+' — '+entry.event.toUpperCase()+'</h2>'+genderHtml+(isTeam?fixed+'<div class="notice">The verified BR holder is the team captain and is added automatically as the first playing member.</div><div class="roster-head"><b>TEAM ROSTER</b><button type="button" class="add-player">+ ADD PLAYER</button></div><div class="roster"></div>':'<div class="notice">Your verified Basic Registration details will be used for this individual event.</div>')+headHtml(entry.sport);
