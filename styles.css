@@ -70,3 +70,72 @@ body.profile-modal-open{overflow:hidden}
 @media(max-width:900px){.patrons-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.institutional-logos{margin-right:12px}}
 @media(max-width:640px){.institutional-logos{gap:6px;margin:0 12px 0 auto}.institutional-logo-slot{width:36px;height:36px;border-radius:6px;font-size:8px}.patrons-grid{grid-template-columns:1fr 1fr;gap:9px}.patron-photo-slot{height:145px}.patron-copy{padding:13px}.patron-copy h3{font-size:19px}.patron-copy p{font-size:10px}.team-name-trigger{font-size:20px}.profile-modal-panel{grid-template-columns:1fr;max-height:90vh;overflow:auto}.profile-modal-photo,.profile-modal-photo img{min-height:190px;height:190px}.profile-modal-copy{padding:25px 24px 30px}.profile-modal-copy h2{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.profile-modal-backdrop,.profile-modal-panel,.patron-card{transition:none!important}}
+
+
+/* Institutional leadership: vertical hierarchy timeline */
+.patrons-grid{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:24px;
+  max-width:920px;
+  margin:42px auto 0;
+}
+.patrons-grid::before{
+  content:"";
+  position:absolute;
+  top:24px;
+  bottom:24px;
+  left:25px;
+  width:2px;
+  background:linear-gradient(to bottom,var(--lime),rgba(154,185,26,.12));
+}
+.patron-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:190px minmax(0,1fr);
+  width:100%;
+  min-height:190px;
+  margin:0;
+  border:1px solid rgba(154,185,26,.32);
+  border-radius:3px;
+  overflow:visible;
+  box-shadow:0 12px 30px rgba(0,0,0,.10);
+}
+.patron-card:nth-child(2){width:94%}
+.patron-card:nth-child(3){width:88%}
+.patron-card:nth-child(4){width:82%}
+.patron-card::before{
+  content:attr(data-level);
+  position:absolute;
+  z-index:2;
+  left:-56px;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--lime);
+  border-radius:50%;
+  background:#0b1928;
+  color:var(--lime);
+  font:900 14px var(--display);
+  box-shadow:0 0 0 6px rgba(154,185,26,.10);
+}
+.patron-card:first-child{
+  border-color:var(--lime);
+  box-shadow:0 16px 38px rgba(0,0,0,.16),0 0 0 1px rgba(154,185,26,.12);
+}
+.patron-photo-slot{height:100%;min-height:190px}
+.patron-copy{padding:25px 30px;align-self:center}
+.patron-copy .team-role-badge{display:inline-block}
+@media(max-width:640px){
+  .patrons-grid{gap:18px;margin-top:30px;padding-left:42px}
+  .patrons-grid::before{left:17px}
+  .patron-card,.patron-card:nth-child(n){width:100%;grid-template-columns:1fr}
+  .patron-card::before{left:-42px;width:34px;height:34px;font-size:11px}
+  .patron-photo-slot{height:135px;min-height:135px}
+  .patron-copy{padding:16px}
+}
