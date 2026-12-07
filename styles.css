@@ -205,3 +205,15 @@ img,video,iframe{max-width:100%}
   .patron-copy p{font-size:10px;line-height:1.55}
   .patron-copy .team-role-badge{font-size:7px;padding:4px 6px;margin-bottom:5px}
 }
+
+
+/* AGNEE Instagram shortcut in the header */
+.header-instagram{display:inline-flex;align-items:center;gap:7px;margin-left:auto;margin-right:18px;color:var(--lime);font-size:9px;font-weight:900;letter-spacing:1.2px;white-space:nowrap}
+.header-instagram span{font-size:25px;line-height:1}
+.header-instagram:hover{color:#fff}
+@media(max-width:640px){
+  .header-instagram{margin:0 8px 0 auto;gap:0}
+  .header-instagram span{font-size:27px}
+  .header-instagram b{display:none}
+  .institutional-logos{margin:0 8px 0 0}
+}
