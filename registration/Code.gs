@@ -453,7 +453,11 @@ function submitSportsRegistration(data) {
     if(!event||event.length>80) throw new Error("Choose a valid event for "+sport+".");
     const eventList=(type==="individual"?SPORTS_CONFIG.individualEvents:SPORTS_CONFIG.teamEvents)[sport]||[];
     if(eventList.indexOf(event)<0) throw new Error("That event is not available for "+sport+" under "+type+" sports.");
-    const allowedGenders=sport==="Table Tennis"?["Men","Women","Mixed"]:(sport==="Badminton"?(event==="Team Entry"?["Boys","Girls"]:["Men","Women","Mixed"]):(sport==="Throwball"?["Girls"]:(sport==="Chess"&&type==="team"?["Mixed"]:["Boys","Girls","Mixed"])));
+    let allowedGenders=["Open"];
+    if(sport==="Table Tennis"||sport==="Badminton"){if(event.indexOf("Men's")===0)allowedGenders=["Men"];else if(event.indexOf("Women's")===0)allowedGenders=["Women"];else if(event==="Mixed Doubles")allowedGenders=["Mixed"];}
+    else if(event==="Boys Team")allowedGenders=["Boys"];
+    else if(event==="Girls Team"||sport==="Throwball")allowedGenders=["Girls"];
+    else if(sport==="Chess"&&type==="team")allowedGenders=["Mixed"];
     if(allowedGenders.indexOf(gender)<0) throw new Error("Choose a valid gender category for "+sport+".");
     if((sport==="Table Tennis"||sport==="Badminton")&&((event.indexOf("Men's")===0&&gender!=="Men")||(event.indexOf("Women's")===0&&gender!=="Women")||(event==="Mixed Doubles"&&gender!=="Mixed"))) throw new Error("The gender category must match the selected doubles or singles event.");
     if(sport==="Chess"&&type==="team"&&gender!=="Mixed") throw new Error("Chess team entry must be mixed: 3 boys + 1 girl or 3 girls + 1 boy.");
@@ -466,7 +470,11 @@ function submitSportsRegistration(data) {
         return p;
       });
       if(players[0].name.toLowerCase()!==person.name.toLowerCase()||players[0].rollNo.toLowerCase()!==person.rollNo.toLowerCase()) throw new Error("The verified BR holder must be the team captain/first player for "+sport+".");
-      if((sport==="Table Tennis"||sport==="Badminton")&&event==="Mixed Doubles"&&(players.filter(function(p){return p.gender==="Male";}).length!==1||players.filter(function(p){return p.gender==="Female";}).length!==1)) throw new Error("Mixed Doubles requires exactly one male and one female player.");
+      if((sport==="Table Tennis"||sport==="Badminton")&&event==="Mixed Doubles"&&(players.length!==2||players.filter(function(p){return p.gender==="Male";}).length!==1||players.filter(function(p){return p.gender==="Female";}).length!==1)) throw new Error("Mixed Doubles requires exactly 2 players: 1 male + 1 female.");
+      if((sport==="Table Tennis"||sport==="Badminton")&&event==="Men's Doubles"&&(players.length!==2||players.some(function(p){return p.gender!=="Male";}))) throw new Error("Men's Doubles requires exactly 2 male players.");
+      if((sport==="Table Tennis"||sport==="Badminton")&&event==="Women's Doubles"&&(players.length!==2||players.some(function(p){return p.gender!=="Female";}))) throw new Error("Women's Doubles requires exactly 2 female players.");
+      if(event==="Boys Team"&&players.some(function(p){return p.gender!=="Male";})) throw new Error("Boys Team can include male players only.");
+      if(event==="Girls Team"&&players.some(function(p){return p.gender!=="Female";})) throw new Error("Girls Team can include female players only.");
       if(sport==="Chess"&&event==="Team Entry") {const boys=players.filter(function(p){return p.gender==="Male";}).length,girls=players.filter(function(p){return p.gender==="Female";}).length;if(!((boys===3&&girls===1)||(boys===1&&girls===3))) throw new Error("Chess team requires either 3 boys + 1 girl or 3 girls + 1 boy.");}
       const rule=rosterRules[sport+"|"+event]||rosterRules[sport];
       if(rule) {
