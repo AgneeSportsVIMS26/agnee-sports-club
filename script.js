@@ -39,10 +39,11 @@
     const old=$(".score-empty",board); if(old) old.outerHTML=items;
   }
   function renderTeams(teams=[]) {
-    const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;\n    teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
+    const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;
+    teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
     host.innerHTML=teams.map((t,i)=>{
       const isMedia=(t.sport||"").toLowerCase()==="media";
-      const initial=escapeHTML((t.name||"A").replace(/^Dr\\.\\s*/i,"").slice(0,1).toUpperCase());
+      const initial=escapeHTML((t.name||"A").replace(/^Dr\.\s*/i,"").slice(0,1).toUpperCase());
       const phone=t.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"";
       return '<article class="team-person team-featured"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(t.photo)+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
     }).join("");
