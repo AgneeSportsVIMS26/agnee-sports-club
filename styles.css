@@ -361,3 +361,27 @@ body > main > section{
 #teams .team-placeholder .team-person .team-bio{
   color:#596575 !important;
 }
+
+
+/* Correct head-card fade: confine it to the photo panel, keep all copy on a clean light surface */
+#teams .team-placeholder .team-person,
+#teams .team-placeholder .team-person.team-featured{
+  background:#e9ece5 !important;
+}
+#teams .team-placeholder .team-person .team-person-details{
+  background:#e9ece5 !important;
+  color:#081321 !important;
+  position:relative;
+  z-index:2;
+}
+#teams .team-placeholder .team-person .team-mark{
+  background:linear-gradient(90deg,#101f31 0%,#26384a 68%,#e9ece5 100%) !important;
+  isolation:isolate;
+}
+#teams .team-placeholder .team-person .team-mark img{
+  position:relative;
+  z-index:0;
+}
+#teams .team-placeholder .team-person .team-name-trigger{color:#081321 !important;}
+#teams .team-placeholder .team-person .team-sport-label,
+#teams .team-placeholder .team-person .team-bio{color:#596575 !important;}
