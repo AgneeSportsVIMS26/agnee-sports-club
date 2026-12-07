@@ -311,5 +311,25 @@
       "bio": "Social media team member"
     }
   ],
-  "gallery": []
+  "gallery": [],
+  "pgMembers": [
+    {
+      "name": "Dr. Akarsh",
+      "department": "Department of ENT",
+      "photo": "",
+      "bio": "Bringing a thoughtful clinical perspective and a steady, encouraging presence to the AGNEE community. A believer in discipline, teamwork and the confidence that grows when students support one another."
+    },
+    {
+      "name": "Dr. Bhargav",
+      "department": "Department of Surgery",
+      "photo": "",
+      "bio": "Combining the focus and precision of surgical training with a genuine spirit of collaboration. Encouraging students to take initiative, stay resilient and give their best—on campus and beyond."
+    },
+    {
+      "name": "Dr. Aditya Malik",
+      "department": "Department of Anesthesia",
+      "photo": "",
+      "bio": "Valuing calm decision-making, commitment and collective effort. Supporting a campus culture where participation, sportsmanship and looking out for teammates matter as much as the result."
+    }
+  ]
 }
