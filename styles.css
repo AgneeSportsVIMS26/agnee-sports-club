@@ -299,10 +299,3 @@ img,video,iframe{max-width:100%}
   }
 }
 
-
-/* Keep the featured Media Head card visually consistent with every other Head */
-#teams .team-person.team-featured{background:#e9ece5 !important}
-#teams .team-person.team-featured .team-person-details{background:#e9ece5 !important;color:#081321 !important}
-#teams .team-person.team-featured .team-name-trigger{color:#081321 !important}
-#teams .team-person.team-featured .team-sport-label,
-#teams .team-person.team-featured .team-bio{color:#5d6872 !important}
