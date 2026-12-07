@@ -144,6 +144,7 @@
       "name": "Ayush Mathur",
       "role": "Head of Volleyball",
       "sport": "Volleyball",
+      "photo": "/assets/uploads/o.jpeg",
       "bio": "Leading volleyball activities with a focus on coordination, teamwork and confident play."
     },
     {
@@ -163,84 +164,98 @@
       "name": "Surya Krishnakumar",
       "role": "Head of Kabaddi",
       "sport": "Kabaddi",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.48 PM.jpeg",
       "bio": "Supporting kabaddi players through teamwork, agility and match readiness."
     },
     {
       "name": "Vazir Quazi",
       "role": "Head of Chess",
       "sport": "Chess",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.22.52 PM.jpeg",
       "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
     },
     {
       "name": "Yugal Khandare",
       "role": "Head of Kho-Kho",
       "sport": "Kho-Kho",
+      "photo": "/assets/uploads/f.jpeg",
       "bio": "Promoting agility, coordination and team play in kho-kho."
     },
     {
       "name": "Harsh Raj",
       "role": "Head of Badminton",
       "sport": "Badminton",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.26.20 PM.jpeg",
       "bio": "Encouraging skill development, speed and sportsmanship in badminton."
     },
     {
       "name": "Vandita Shekhar",
       "role": "Head of Badminton",
       "sport": "Badminton",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.18.57 PM.jpeg",
       "bio": "Supporting badminton participation with a focus on technique and confident play."
     },
     {
       "name": "Pushpender Singh",
       "role": "Head of Cricket",
       "sport": "Cricket",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.26.09 PM.jpeg",
       "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
     },
     {
       "name": "Rajat Verma",
       "role": "Head of Cricket",
       "sport": "Cricket",
+      "photo": "/assets/uploads/r.jpeg",
       "bio": "Supporting cricket activities through coordination, practice and team spirit."
     },
     {
       "name": "Bhupender Singh",
       "role": "Head of Table Tennis",
       "sport": "Table Tennis",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.57 PM.jpeg",
       "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
     },
     {
       "name": "Anjali Kumari",
       "role": "Head of Kabaddi",
       "sport": "Kabaddi",
+      "photo": "/assets/uploads/j.jpeg",
       "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
     },
     {
       "name": "Mihir Dhawale",
       "role": "Head of Athletics",
       "sport": "Athletics",
+      "photo": "/assets/uploads/IMG_8021.JPG.jpeg",
       "bio": "Supporting athletic development through consistency, determination and personal bests."
     },
     {
       "name": "Priyanka Singh",
       "role": "Head of Kho-Kho",
       "sport": "Kho-Kho",
+      "photo": "/assets/uploads/b4a0e9b1-5531-40e4-99bf-143ee2a12d97-1_all_5524.jpg.jpeg",
       "bio": "Encouraging kho-kho participation, agility and a positive team environment."
     },
     {
       "name": "Mohd. Umair Hashmi",
       "role": "Head of Tug of War",
       "sport": "Tug of War",
+      "photo": "/assets/uploads/i.jpeg",
       "bio": "Building teamwork, strength and coordination through tug of war."
     },
     {
       "name": "Ram Chandra",
       "role": "Head of E-Sports",
       "sport": "E-Sports",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.50 PM.jpeg",
       "bio": "Supporting e-sports participation through strategy, focus and respectful competition."
     },
     {
       "name": "Akash Alam",
       "role": "Head of E-Sports",
       "sport": "E-Sports",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.49 PM.jpeg",
       "bio": "Encouraging strategic play, teamwork and sportsmanship in e-sports."
     },
     {
