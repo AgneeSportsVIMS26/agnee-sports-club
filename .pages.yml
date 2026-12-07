@@ -1,6 +1,8 @@
 media:
   input: assets/uploads
   output: /assets/uploads
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
 content:
   - name: site_content
     label: Website content
@@ -29,7 +31,7 @@ content:
           - { name: name, label: Sport name, type: string, required: true }
           - { name: category, label: Category, type: select, options: { values: [team, individual] } }
           - { name: tagline, label: Short description, type: string }
-          - { name: image, label: Sport photo, type: image }
+          - { name: image, label: Sport photo URL or uploaded image path, type: string }
           - { name: enabled, label: Show on website, type: boolean }
           - { name: featured, label: Feature this sport, type: boolean }
       - name: events
