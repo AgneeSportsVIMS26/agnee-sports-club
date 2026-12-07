@@ -1,4 +1,4 @@
-# AGNEE — VIMS Sports Club
+# AGNEE — VIMS Official Sports Club
 
 Public website: https://agneesportsvims26.github.io/agnee-sports-club/
 
