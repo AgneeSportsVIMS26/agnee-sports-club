@@ -50,9 +50,10 @@
     teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
     host.innerHTML=teams.map((t,i)=>{
       const isMedia=(t.sport||"").toLowerCase()==="media";
+      const isFeaturedHead=/^(ayush mathur|zaid quadri)$/i.test((t.name||"").replace(/^Dr\.\s*/i,"").trim());
       const initial=escapeHTML((t.name||"A").replace(/^Dr\.\s*/i,"").slice(0,1).toUpperCase());
       const phone=t.phone?'<a class="coordinator-phone" href="tel:'+escapeHTML(t.phone.replace(/[^+0-9]/g,""))+'">'+escapeHTML(t.phone)+'</a>':"";
-      return '<article class="team-person team-featured"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(t.photo))+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
+      return '<article class="team-person team-featured'+(isFeaturedHead?' team-photo-featured':'')+'"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(t.photo))+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
     }).join("");
     host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(teams[Number(button.dataset.teamIndex)])));
   }
@@ -107,17 +108,18 @@
     const findPatron=pattern=>items.find(person=>pattern.test(person.name||""))||{};
     const findTeam=pattern=>teamItems.find(person=>pattern.test(person.name||""))||{};
     const zaid=findTeam(/zaid quadri/i), surya=findTeam(/surya krishnakumar/i);
-    const vipin=findPatron(/vipin kumar varshney/i), vivek=findPatron(/vivek rawat/i), prabhu=findPatron(/prabhu/i);
+    const vipin=findPatron(/vipin kumar varshney/i), vivek=findPatron(/vivek rawat/i), prabhu=findPatron(/prabhu/i), patil=findPatron(/patil suresh/i);
     const leaders=[
       umar,
       {...bhupendra,department:"AGNEE · Social Media & Communication"},
-      vipin,
-      vivek,
       prabhu,
+      patil,
+      vivek,
+      vipin,
       zaid,
       surya
     ];
-    track.innerHTML=leaders.map((p,index)=>'<article class="patron-card leadership-slide" aria-label="Leader '+(index+1)+' of '+leaders.length+'"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>TO BE ADDED</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name||"")+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
+    track.innerHTML=leaders.map((p,index)=>'<article class="patron-card leadership-slide'+(/umar fazal|prabhu|patil suresh|vivek rawat|vipin kumar varshney/i.test(p.name||"")?' is-signature-profile':'')+'" aria-label="Leader '+(index+1)+' of '+leaders.length+'"><div class="patron-photo-slot">'+(p.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(p.photo))+'" alt="'+escapeHTML(p.name)+'">':'<span>PHOTO<br>TO BE ADDED</span>')+'</div><div class="patron-copy"><span class="team-role-badge">'+escapeHTML(p.role||"LEADERSHIP")+'</span><h3>'+escapeHTML(p.name||"")+'</h3><p class="patron-department">'+escapeHTML(p.department||"")+'</p><p>'+escapeHTML(p.bio||"")+'</p></div></article>').join("");
     const dots=$("#leadershipSliderDots"), count=$("#leadershipSliderCount"), prev=$("#leadershipPrev"), next=$("#leadershipNext");
     if(dots) dots.innerHTML=leaders.map((p,i)=>'<button type="button" class="leadership-slider-dot'+(i===0?' is-active':'')+'" data-slide="'+i+'" aria-label="Show '+escapeHTML(p.name)+'"></button>').join("");
     const update=()=>{
