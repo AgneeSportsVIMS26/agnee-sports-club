@@ -522,3 +522,10 @@ body > main > section{
 .pg-member-photo:after{inset:76% 0 0!important;background:linear-gradient(transparent,rgba(8,19,33,.42))!important}
 .pg-member-copy{padding:25px 22px 27px!important}
 @media(max-width:520px){.pg-member-photo{aspect-ratio:4/5!important}.pg-member-copy{padding:22px 19px 24px!important}}
+
+
+/* Individual portrait framing for PG members whose faces were cropped */
+.pg-member-photo--bhargav img{object-position:center 42%!important}
+.pg-member-photo--aditya img{object-position:center 42%!important}
+.pg-member-card:has(.pg-member-photo--bhargav):hover .pg-member-photo img,
+.pg-member-card:has(.pg-member-photo--aditya):hover .pg-member-photo img{transform:none!important}
