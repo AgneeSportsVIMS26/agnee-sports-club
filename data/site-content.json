@@ -135,7 +135,7 @@
       "name": "Dr. Vivek Rawat",
       "role": "Senior Mentor",
       "department": "Department of Forensic Medicine & Toxicology",
-      "photo": "",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.28.06 PM.jpeg",
       "bio": "Sharing experience and mentorship to support the club's development and promote discipline, fair play and student engagement."
     }
   ],
@@ -151,6 +151,7 @@
       "name": "Zaid Quadri",
       "role": "Head of Football",
       "sport": "Football",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.31.24 PM.jpeg",
       "bio": "Guiding football participation and encouraging discipline, strategy and team spirit."
     },
     {
@@ -166,6 +167,13 @@
       "sport": "Kabaddi",
       "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.48 PM.jpeg",
       "bio": "Supporting kabaddi players through teamwork, agility and match readiness."
+    },
+    {
+      "name": "Anjali Kumari",
+      "role": "Head of Kabaddi",
+      "sport": "Kabaddi",
+      "photo": "/assets/uploads/j.jpeg",
+      "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
     },
     {
       "name": "Vazir Quazi",
@@ -217,13 +225,6 @@
       "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
     },
     {
-      "name": "Anjali Kumari",
-      "role": "Head of Kabaddi",
-      "sport": "Kabaddi",
-      "photo": "/assets/uploads/j.jpeg",
-      "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
-    },
-    {
       "name": "Mihir Dhawale",
       "role": "Head of Athletics",
       "sport": "Athletics",
@@ -262,6 +263,7 @@
       "name": "Mukta Singh",
       "role": "Head of Throwball",
       "sport": "Throwball",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.29.47 PM.jpeg",
       "bio": "Supporting throwball activities with an emphasis on teamwork and coordination."
     },
     {
