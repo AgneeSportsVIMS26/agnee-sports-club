@@ -46,7 +46,12 @@
     const old=$(".score-empty",board); if(old) old.outerHTML=items;
   }
   function renderTeams(teams=[]) {
-    const host=$("#teams .team-placeholder"); if(!host || !teams.length) return;
+    const host=$("#teams .team-placeholder");
+    // Sports Heads are stored as fixed numbered slots so the CMS cannot reorder them.
+    if(teams && !Array.isArray(teams) && typeof teams==="object") {
+      teams=Object.keys(teams).sort().map(key=>teams[key]);
+    }
+    if(!host || !Array.isArray(teams) || !teams.length) return;
     teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
     host.innerHTML=teams.map((t,i)=>{
       const isMedia=(t.sport||"").toLowerCase()==="media";

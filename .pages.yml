@@ -67,15 +67,180 @@ content:
           - { name: photo, label: Portrait photo, type: image }
           - { name: bio, label: Short introduction, type: text }
       - name: teams
-        label: Committee and team members
+        label: Sports Heads — fixed order (edit profiles without changing positions)
         type: object
-        list: true
         fields:
-          - { name: name, label: Full name, type: string, required: true }
-          - { name: role, label: Role or position, type: string }
-          - { name: sport, label: Sport or department, type: string }
-          - { name: photo, label: Photo, type: image }
-          - { name: bio, label: Short introduction, type: text }
+          - name: head_01
+            label: "01 — Ayush Mathur"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_02
+            label: "02 — Zaid Quadri"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_03
+            label: "03 — Umar Fazal"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_04
+            label: "04 — Surya Krishnakumar"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_05
+            label: "05 — Anjali Kumari"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_06
+            label: "06 — Vazir Quazi"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_07
+            label: "07 — Yugal Khandare"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_08
+            label: "08 — Harsh Raj"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_09
+            label: "09 — Vandita Shekhar"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_10
+            label: "10 — Pushpender Singh"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_11
+            label: "11 — Rajat Verma"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_12
+            label: "12 — Bhupender Singh"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_13
+            label: "13 — Mihir Dhawale"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_14
+            label: "14 — Priyanka Singh"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_15
+            label: "15 — Mohd. Umair Hashmi"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_16
+            label: "16 — Ram Chandra"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_17
+            label: "17 — Akash Alam"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_18
+            label: "18 — Mukta Singh"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
+          - name: head_19
+            label: "19 — Parul Arora"
+            type: object
+            fields:
+              - { name: name, label: Full name, type: string, required: true }
+              - { name: role, label: Role or position, type: string }
+              - { name: sport, label: Sport or department, type: string }
+              - { name: photo, label: Photo, type: image }
+              - { name: bio, label: Short introduction, type: text }
       - name: mediaTeam
         label: Media & IT leadership and social media handlers
         type: object
