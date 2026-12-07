@@ -266,3 +266,16 @@ img,video,iframe{max-width:100%}
   #teams .team-person.team-featured .team-name-trigger{font-size:23px}
   #teams .team-bio{font-size:10px!important;line-height:1.55!important}
 }
+
+
+/* Consistent premium shadow treatment for every Head profile */
+#teams .team-person,
+#teams .team-person.team-featured{
+  box-shadow:0 12px 30px rgba(4,15,27,.14),0 3px 8px rgba(4,15,27,.07);
+}
+#teams .team-person:hover,
+#teams .team-person.team-featured:hover{
+  transform:translateY(-5px);
+  border-color:#a7c52a;
+  box-shadow:0 20px 42px rgba(4,15,27,.22),0 6px 14px rgba(4,15,27,.10);
+}
