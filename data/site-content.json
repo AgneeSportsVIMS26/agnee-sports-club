@@ -237,7 +237,7 @@
     },
     "head_03": {
       "name": "Zaid Quadri",
-      "role": "Sports HeadB [BOYS] & Head of Football",
+      "role": "Sports Head [BOYS] & Head of Football",
       "sport": "Football",
       "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-31-24-pm.jpeg",
       "bio": "Supporting football players through teamwork, agility and match readiness."
@@ -253,57 +253,57 @@
       "name": "Vandita Shekhar",
       "role": "Head of badminton",
       "sport": "BADMINTON",
-      "photo": "/assets/uploads/f.jpeg",
-      "bio": "Promoting agility, coordination and team play in kho-kho."
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-18-57-pm.jpeg",
+      "bio": "Promoting agility, coordination and team play in badminton."
     },
     "head_06": {
-      "name": "Harsh Raj",
-      "role": "Head of Badminton",
-      "sport": "Badminton",
-      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.26.20 PM.jpeg",
-      "bio": "Encouraging skill development, speed and sportsmanship in badminton."
-    },
-    "head_07": {
-      "name": "Vandita Shekhar",
-      "role": "Head of Badminton",
-      "sport": "Badminton",
-      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.18.57 PM.jpeg",
-      "bio": "Supporting badminton participation with a focus on technique and confident play."
-    },
-    "head_08": {
       "name": "Pushpender Singh",
       "role": "Head of Cricket",
       "sport": "Cricket",
-      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.26.09 PM.jpeg",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-26-09-pm.jpeg",
       "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
     },
-    "head_09": {
+    "head_07": {
       "name": "Rajat Verma",
-      "role": "Head of Cricket",
+      "role": "Head of Cricket ",
       "sport": "Cricket",
-      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 3.15.59 PM.jpeg",
-      "bio": "Supporting cricket activities through coordination, practice and team spirit."
+      "photo": "/assets/uploads/r-1.jpeg",
+      "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
     },
-    "head_10": {
+    "head_08": {
       "name": "Bhupender Singh",
       "role": "Head of Table Tennis",
       "sport": "Table Tennis",
-      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.57 PM.jpeg",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-17-57-pm.jpeg",
       "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
     },
+    "head_09": {
+      "name": "Vazir Quazi",
+      "role": "Head of Chess",
+      "sport": "Chess",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-22-52-pm.jpeg",
+      "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
+    },
+    "head_10": {
+      "name": "Yugal Khandare",
+      "role": "Head of Kho-Kho",
+      "sport": "Kho-Kho",
+      "photo": "/assets/uploads/f-1.jpeg",
+      "bio": "Promoting agility, coordination and team play kho-kho."
+    },
     "head_11": {
-      "name": "Ayush Mathur",
-      "role": "Head of Volleyball / Secretory",
-      "sport": "Volleyball",
-      "photo": "/assets/uploads/o.jpeg",
-      "bio": "Leading volleyball activities with a focus on coordination, teamwork and confident play."
+      "name": "Umar fazal",
+      "role": "Head of carrom",
+      "sport": "Carrom",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-13-34-pm.jpeg",
+      "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
     },
     "head_12": {
-      "name": "Mukta Singh",
-      "role": "Head of Throwball",
-      "sport": "Throwball",
-      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.29.47 PM.jpeg",
-      "bio": "Supporting throwball activities with an emphasis on teamwork and coordination."
+      "name": "Surya krishnakumar",
+      "role": "Head of kabaddi",
+      "sport": "Kabaddi",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-17-48-pm.jpeg",
+      "bio": "Supporting kabaddi players through teamwork agility and match readiness."
     },
     "head_13": {
       "name": "Anjali Kumari",
