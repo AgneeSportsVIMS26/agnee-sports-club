@@ -100,7 +100,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_03
-            label: "03 — Umar Fazal"
+            label: "03 — zaid quadri"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
