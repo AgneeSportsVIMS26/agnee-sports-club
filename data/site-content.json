@@ -144,14 +144,6 @@
       "featured": false
     },
     {
-      "name": "Trilaminar Dash",
-      "category": "individual",
-      "tagline": "A lively test of speed and coordination.",
-      "image": "https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?auto=format&fit=crop&w=1000&q=85",
-      "enabled": true,
-      "featured": false
-    },
-    {
       "name": "Pass the Parcel",
       "category": "individual",
       "tagline": "Stay sharp. Keep the fun moving.",
