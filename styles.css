@@ -529,3 +529,22 @@ body > main > section{
 .pg-member-photo--aditya img{object-position:center 42%!important}
 .pg-member-card:has(.pg-member-photo--bhargav):hover .pg-member-photo img,
 .pg-member-card:has(.pg-member-photo--aditya):hover .pg-member-photo img{transform:none!important}
+
+/* Discreet creator Easter eggs — a quiet signature, never competing with club content */
+.creator-easter-egg{
+  display:block;
+  width:fit-content;
+  margin:16px 0 0 auto;
+  font:700 7px/1.5 'DM Sans',sans-serif;
+  letter-spacing:1.45px;
+  text-align:right;
+  opacity:.28;
+  transition:opacity .25s ease;
+  pointer-events:none;
+}
+.creator-easter-egg-light{color:#52665b}
+.creator-easter-egg-dark{color:#d7e4d9;font-size:6px;letter-spacing:1.1px;margin:8px auto 0;text-align:center;opacity:.48}
+@media(max-width:600px){
+  .creator-easter-egg{font-size:6px;letter-spacing:1px;margin-top:12px}
+  .creator-easter-egg-dark{font-size:5px;margin-top:7px}
+}
