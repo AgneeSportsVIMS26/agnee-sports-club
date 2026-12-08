@@ -91,7 +91,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_02
-            label: "02 — Zaid Quadri"
+            label: "02 — Mukta Singh"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
