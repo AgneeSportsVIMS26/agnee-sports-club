@@ -28,6 +28,7 @@
 .br-easter-egg--intro{margin:17px 0 0;color:#87951d;font-size:7px;letter-spacing:1.4px}
 .br-easter-egg--sports{margin:12px 0 0;color:rgba(201,243,29,.48);font-size:7px}
 .br-easter-egg--bottom{display:inline-block;margin:8px 0;color:#9ba83b;font-size:7px}
+.creator-signature::before,.creator-signature::after{content:none!important;display:none!important;background:none!important;opacity:0!important;visibility:hidden!important}
 .creator-signature{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:92px;padding:25px 24px;border-top:1px solid rgba(255,255,255,.13);background:#050d17;color:#fff;text-align:center}
 .creator-signature-kicker,.creator-signature-role{display:inline-block;font-size:8px;font-weight:800;letter-spacing:1.5px;color:#aab3bd}
 .creator-signature strong{display:inline-block;font:900 22px/1 var(--display);letter-spacing:1.5px;color:var(--lime);text-transform:uppercase}
