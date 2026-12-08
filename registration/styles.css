@@ -20,3 +20,18 @@
 .live-registration-frame{display:block;width:100%;height:1900px;border:0;background:#fff;border-radius:2px}
 .live-portal-card .form-disclaimer{margin-top:14px}
 @media(max-width:600px){.live-portal-card{padding:14px 10px}.live-registration-frame{height:2100px}}
+
+
+/* Quiet creator signature and registration-page Easter eggs */
+.br-easter-egg{display:block;font-size:8px;font-weight:800;letter-spacing:1.7px;line-height:1.7;color:rgba(201,243,29,.58)}
+.br-easter-egg--hero{margin-top:13px;color:rgba(201,243,29,.72);font-size:7px;letter-spacing:1.35px}
+.br-easter-egg--intro{margin:17px 0 0;color:#87951d;font-size:7px;letter-spacing:1.4px}
+.br-easter-egg--sports{margin:12px 0 0;color:rgba(201,243,29,.48);font-size:7px}
+.br-easter-egg--bottom{display:inline-block;margin:8px 0;color:#9ba83b;font-size:7px}
+.creator-signature{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:92px;padding:25px 24px;border-top:1px solid rgba(255,255,255,.13);background:#050d17;color:#fff;text-align:center}
+.creator-signature-watermarked:before,.creator-signature-watermarked:after{position:absolute;z-index:-1;top:50%;white-space:nowrap;pointer-events:none;font:900 17px/1 var(--display);letter-spacing:2.5px;color:rgba(201,243,29,.105)}
+.creator-signature-watermarked:before{content:"AN ORIGINAL DIGITAL SIGNATURE";left:3%;transform:translateY(-50%) rotate(-7deg)}
+.creator-signature-watermarked:after{content:"THE SIGNATURE BEHIND THE EXPERIENCE";right:3%;transform:translateY(-50%) rotate(7deg)}
+.creator-signature-kicker,.creator-signature-role{display:inline-block;font-size:8px;font-weight:800;letter-spacing:1.5px;color:#aab3bd}
+.creator-signature strong{display:inline-block;font:900 22px/1 var(--display);letter-spacing:1.5px;color:var(--lime);text-transform:uppercase}
+@media(max-width:640px){.creator-signature{gap:8px 11px;padding:23px 14px}.creator-signature strong{font-size:20px}.creator-signature-watermarked:before{left:-12%;font-size:12px}.creator-signature-watermarked:after{right:-17%;font-size:12px}}
