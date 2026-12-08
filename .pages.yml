@@ -109,7 +109,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_04
-            label: "04 — Surya Krishnakumar"
+            label: "04 —Harsh Raj"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -118,7 +118,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_05
-            label: "05 — Anjali Kumari"
+            label: "05 — Vandita shekhar"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -127,7 +127,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_06
-            label: "06 — Vazir Quazi"
+            label: "06 — Pushpender singh"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -136,7 +136,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_07
-            label: "07 — Yugal Khandare"
+            label: "07 — Rajat verma"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -145,7 +145,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_08
-            label: "08 — Harsh Raj"
+            label: "08 — Bhupender singh"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -154,7 +154,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_09
-            label: "09 — Vandita Shekhar"
+            label: "09 — Vazir Quazi"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -163,7 +163,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_10
-            label: "10 — Pushpender Singh"
+            label: "10 — Yugal Khandare"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -172,7 +172,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_11
-            label: "11 — Rajat Verma"
+            label: "11 — Umar fazal"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -181,7 +181,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_12
-            label: "12 — Bhupender Singh"
+            label: "12 — Surya krishnakumar"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -190,7 +190,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_13
-            label: "13 — Mihir Dhawale"
+            label: "13 — Anjali kumari"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -199,7 +199,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_14
-            label: "14 — Priyanka Singh"
+            label: "14 — Mihir Dhawale"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -208,7 +208,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_15
-            label: "15 — Mohd. Umair Hashmi"
+            label: "15 — Priyanka Singh"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -217,7 +217,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_16
-            label: "16 — Ram Chandra"
+            label: "16 — MOHD. Umair Hashmi"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -226,7 +226,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_17
-            label: "17 — Akash Alam"
+            label: "17 — Ram Chandra"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -235,7 +235,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_18
-            label: "18 — Mukta Singh"
+            label: "18 — Akash Alam"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
