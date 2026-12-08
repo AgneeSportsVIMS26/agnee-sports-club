@@ -153,6 +153,13 @@ function submitRegistration(data) {
       throw new Error("Registration database is unavailable. Please contact the event organisers.");
     }
 
+    // Enforce one basic registration per Roll No., email, and contact number.
+    // This check runs while holding the script lock, before BR creation or row insertion.
+    const duplicate = findBasicRegistrationDuplicate_(sheet, clean);
+    if (duplicate) {
+      throw new Error(duplicate + " A participant can have only one basic registration. If you need a correction, contact the organisers.");
+    }
+
     const brNumber = createBrNumber_(sheet);
     const timestamp = Utilities.formatDate(new Date(), CONFIG.timezone, "dd-MMM-yyyy HH:mm:ss");
     sheet.appendRow([
@@ -250,6 +257,38 @@ function validateRegistration_(data) {
   if (data.terms !== true) throw new Error("Please accept the Terms & Conditions.");
 
   return person;
+}
+
+/**
+ * Finds an existing basic registration matching any unique participant identifier.
+ * Roll numbers are case-insensitive; emails are lowercased; phone numbers are
+ * compared by digits only so +91 / spaces / hyphens do not bypass the check.
+ */
+function findBasicRegistrationDuplicate_(sheet, person) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return "";
+
+  const rows = sheet.getRange(2, 1, lastRow - 1, CONFIG.headers.length).getDisplayValues();
+  const rollNo = String(person.rollNo || "").trim().toLowerCase();
+  const email = String(person.email || "").trim().toLowerCase();
+  const contact = String(person.contact || "").replace(/\\D/g, "");
+
+  for (let i = 0; i < rows.length; i++) {
+    const existingRoll = String(rows[i][4] || "").trim().toLowerCase();
+    const existingEmail = String(rows[i][5] || "").trim().toLowerCase();
+    const existingContact = String(rows[i][6] || "").replace(/\\D/g, "");
+
+    if (rollNo && existingRoll && rollNo === existingRoll) {
+      return "This Roll Number is already registered.";
+    }
+    if (email && existingEmail && email === existingEmail) {
+      return "This email address is already registered.";
+    }
+    if (contact && existingContact && contact === existingContact) {
+      return "This contact number is already registered.";
+    }
+  }
+  return "";
 }
 
 function createBrNumber_(sheet) {
