@@ -126,10 +126,10 @@ function decideChange(token, id, decision, note) {
   if (decision !== 'APPROVE') throw new Error('Unknown decision.');
   let payload;
   try { payload = JSON.parse(String(row[4] || '')); } catch(e) { throw new Error('This request has no valid website-content JSON.'); }
-  const prUrl = createWebsitePullRequest_(id, String(row[3]), payload);
-  sheet.getRange(index+1,6,1,5).setValues([['APPROVED — PR OPEN',new Date(),actor.username,prUrl,String(note || 'Approved by THE ARCHITECT; merge required to publish.')]]);
-  audit_(actor.username, 'CHANGE_APPROVED_PR_CREATED', id, prUrl);
-  return {ok:true,status:'APPROVED — PR OPEN',prUrl:prUrl};
+  const dispatchResult = createWebsitePullRequest_(id, String(row[3]), payload);
+  sheet.getRange(index+1,6,1,5).setValues([['APPROVED — PR REQUESTED',new Date(),actor.username,'',String(note || 'Approved by THE ARCHITECT. GitHub Actions will open a PR; the Architect must review and merge it.')]]);
+  audit_(actor.username, 'CHANGE_APPROVED_PR_DISPATCHED', id, dispatchResult);
+  return {ok:true,status:'APPROVED — PR REQUESTED',prUrl:''};
 }
 
 function createAdmin(token, username, email, temporaryPassword) {
