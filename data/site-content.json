@@ -332,11 +332,18 @@
       "bio": "Coordinating fun games and encouraging participation, energy and friendly competition."
     },
     "head_18": {
-      "name": "Ram Chandra & Akash Alam",
-      "role": "Joint Heads of E-Sports",
+      "name": "Ram Chandra",
+      "role": "Head of E-Sports",
       "sport": "E-Sports",
       "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.50 PM.jpeg",
-      "bio": "Leading E-Sports together, supporting strategic play, teamwork, focus and sportsmanship."
+      "bio": "Supporting strategic play, teamwork, focus and sportsmanship in E-Sports."
+    },
+    "head_19": {
+      "name": "Akash Alam",
+      "role": "Head of E-Sports",
+      "sport": "E-Sports",
+      "photo": "/assets/uploads/WhatsApp Image 2026-12-07 at 1.17.50 PM.jpeg",
+      "bio": "Supporting strategic play, teamwork, focus and sportsmanship in E-Sports."
     }
   },
   "mediaTeam": [
