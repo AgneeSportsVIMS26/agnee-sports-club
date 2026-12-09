@@ -213,109 +213,109 @@
   ],
   "teams": {
     "head_01": {
+      "name": "Ayush Mathur",
+      "role": "Secretary / Head of Volleyball",
+      "sport": "Volleyball",
+      "photo": "/assets/uploads/o-2.jpeg",
+      "bio": "Guiding volleyball participation and encouraging discipline, strategy and team spirit."
+    },
+    "head_02": {
       "name": "Zaid Quadri",
-      "role": "Head of Football",
+      "role": "Head of Sports / Head of Football",
       "sport": "Football",
       "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-31-24-pm.jpeg",
       "bio": "Supporting football players through teamwork, agility and match readiness."
     },
-    "head_02": {
-      "name": "Umar Fazal",
-      "role": "Head of Carrom",
-      "sport": "Carrom",
-      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-13-34-pm.jpeg",
-      "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
-    },
     "head_03": {
-      "name": "Surya Krishnakumar",
-      "role": "Head of Kabaddi",
-      "sport": "Kabaddi",
-      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-17-48-pm.jpeg",
-      "bio": "Supporting kabaddi players through teamwork agility and match readiness."
-    },
-    "head_04": {
-      "name": "Vazir Quazi",
-      "role": "Head of Chess",
-      "sport": "Chess",
-      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-22-52-pm.jpeg",
-      "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
-    },
-    "head_05": {
-      "name": "Yugal Khandare",
-      "role": "Head of Kho-Kho",
-      "sport": "Kho-Kho",
-      "photo": "/assets/uploads/f-1.jpeg",
-      "bio": "Promoting agility, coordination and team play kho-kho."
-    },
-    "head_06": {
-      "name": "Harsh Raj",
-      "role": "Head of Badminton",
-      "sport": "Badminton",
-      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-26-20-pm.jpeg",
-      "bio": "Encouraging skill development, speed and sportsmanship in badminton."
-    },
-    "head_07": {
-      "name": "Vandita Shekhar",
-      "role": "Head of Badminton",
-      "sport": "Badminton",
-      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-18-57-pm.jpeg",
-      "bio": "Promoting agility, coordination and team play in badminton."
-    },
-    "head_08": {
       "name": "Pushpender Singh",
       "role": "Head of Cricket",
       "sport": "Cricket",
       "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-26-09-pm.jpeg",
       "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
     },
-    "head_09": {
+    "head_04": {
       "name": "Rajat Verma",
       "role": "Head of Cricket",
       "sport": "Cricket",
       "photo": "/assets/uploads/r-1.jpeg",
       "bio": "Guiding cricket participation and fostering teamwork, discipline and match awareness."
     },
-    "head_10": {
-      "name": "Bhupender Singh",
-      "role": "Head of Table Tennis",
-      "sport": "Table Tennis",
-      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-17-57-pm.jpeg",
-      "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
+    "head_05": {
+      "name": "Surya Krishnakumar",
+      "role": "Head of Kabaddi",
+      "sport": "Kabaddi",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-17-48-pm.jpeg",
+      "bio": "Supporting kabaddi players through teamwork agility and match readiness."
     },
-    "head_11": {
-      "name": "Ayush Mathur",
-      "role": "Head of Volleyball",
-      "sport": "Volleyball",
-      "photo": "/assets/uploads/o-2.jpeg",
-      "bio": "Guiding volleyball participation and encouraging discipline, strategy and team spirit."
-    },
-    "head_12": {
-      "name": "Mukta Singh",
-      "role": "Head of Throwball",
-      "sport": "Throwball",
-      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-29-26-pm.jpeg",
-      "bio": "supporting throwball activities with an emphasis on teamwork and coordination"
-    },
-    "head_13": {
+    "head_06": {
       "name": "Anjali Kumari",
       "role": "Head of Kabaddi",
       "sport": "Kabaddi",
       "photo": "/assets/uploads/j.jpeg",
       "bio": "Encouraging kabaddi participation, confidence and strong team coordination."
     },
-    "head_14": {
+    "head_07": {
+      "name": "Yugal Khandare",
+      "role": "Head of Kho-Kho",
+      "sport": "Kho-Kho",
+      "photo": "/assets/uploads/f-1.jpeg",
+      "bio": "Promoting agility, coordination and team play kho-kho."
+    },
+    "head_08": {
+      "name": "Priyanka Singh",
+      "role": "Head of Kho-Kho",
+      "sport": "Kho-Kho",
+      "photo": "/assets/uploads/b4a0e9b1-5531-40e4-99bf-143ee2a12d97-1_all_5524.jpg.jpeg",
+      "bio": "Encouraging kho-kho participation, agility and a positive team environment."
+    },
+    "head_09": {
       "name": "Mihir Dhawale",
       "role": "Head of Athletics",
       "sport": "Athletics",
       "photo": "/assets/uploads/IMG_8021.JPG.jpeg",
       "bio": "Supporting athletic development through consistency, determination and personal bests."
     },
+    "head_10": {
+      "name": "Mukta Singh",
+      "role": "Head of Throwball",
+      "sport": "Throwball",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-29-26-pm.jpeg",
+      "bio": "supporting throwball activities with an emphasis on teamwork and coordination"
+    },
+    "head_11": {
+      "name": "Harsh Raj",
+      "role": "Head of Badminton",
+      "sport": "Badminton",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-26-20-pm.jpeg",
+      "bio": "Encouraging skill development, speed and sportsmanship in badminton."
+    },
+    "head_12": {
+      "name": "Vandita Shekhar",
+      "role": "Head of Badminton",
+      "sport": "Badminton",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-18-57-pm.jpeg",
+      "bio": "Promoting agility, coordination and team play in badminton."
+    },
+    "head_13": {
+      "name": "Umar Fazal",
+      "role": "Head of Carrom",
+      "sport": "Carrom",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-13-34-pm.jpeg",
+      "bio": "Leading carrom activities with an emphasis on precision, focus and thoughtful competition."
+    },
+    "head_14": {
+      "name": "Vazir Quazi",
+      "role": "Head of Chess",
+      "sport": "Chess",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-22-52-pm.jpeg",
+      "bio": "Encouraging strategic thinking, concentration and sportsmanship in chess."
+    },
     "head_15": {
-      "name": "Priyanka Singh",
-      "role": "Head of Kho-Kho",
-      "sport": "Kho-Kho",
-      "photo": "/assets/uploads/b4a0e9b1-5531-40e4-99bf-143ee2a12d97-1_all_5524.jpg.jpeg",
-      "bio": "Encouraging kho-kho participation, agility and a positive team environment."
+      "name": "Bhupender Singh",
+      "role": "Head of Table Tennis",
+      "sport": "Table Tennis",
+      "photo": "/assets/uploads/whatsapp-image-2026-12-07-at-1-17-57-pm.jpeg",
+      "bio": "Promoting focus, quick reflexes and friendly competition in table tennis."
     },
     "head_16": {
       "name": "Mohd. Umair Hashmi",
