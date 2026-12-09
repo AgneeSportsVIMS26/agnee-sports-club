@@ -10,7 +10,7 @@ This folder contains the Google Apps Script source for **THE ARCHITECT · BASE**
 - Standard admins can submit change requests; they cannot approve or publish.
 - Only the configured Super Admin can approve/reject and create standard admin accounts.
 - Requests and decisions are recorded in a private Google Sheet.
-- An approved full replacement for `data/site-content.json` creates a GitHub pull request. It does **not** bypass branch protection; the PR must pass the repository's required checks/review and be merged before GitHub Pages publishes.
+- An approved full replacement for `data/site-content.json` dispatches the repository workflow `.github/workflows/agnee-base-approved-change.yml`. GitHub Actions creates the content branch and opens the pull request as the automation identity, allowing THE ARCHITECT to provide the human review. It does **not** bypass branch protection; the PR must pass required checks/review and be merged before GitHub Pages publishes.
 
 ## Create the separate Apps Script project
 
@@ -34,7 +34,7 @@ This folder contains the Google Apps Script source for **THE ARCHITECT · BASE**
 - Never commit the GitHub token, bootstrap key, passwords, or Script Properties to the repository.
 - Store the GitHub token only in Apps Script Script Properties. Restrict it to this repository and rotate it if exposed. It only triggers the repository-dispatch event; the GitHub Actions workflow uses its own limited token to create the PR as automation, so THE ARCHITECT can provide the human review.
 - The first administrator created by bootstrap is the only Super Admin. The UI cannot create another Super Admin.
-- Keep GitHub branch protection enabled. Approval in BASE creates a PR; it does not merge or bypass GitHub protection.
+- Keep GitHub branch protection enabled. Approval in BASE only requests a PR through GitHub Actions; it does not merge or bypass GitHub protection. The workflow must first be merged to `main` before the dispatch endpoint can create future PRs.
 - Apps Script cache sessions expire after six hours. Email verification codes expire after ten minutes.
 - This is a first production foundation. Before wider staff rollout, test login, email delivery, request submission, PR creation, rejection, and branch-protection behavior with non-sensitive sample content.
 - A request without a complete valid `data/site-content.json` object is a discussion/request record only and cannot be approved for publishing.
