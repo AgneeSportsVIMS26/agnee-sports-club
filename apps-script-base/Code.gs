@@ -49,7 +49,7 @@ function loginStart(username, password) {
     throw new Error('Invalid credentials.');
   }
   if (!user.email) throw new Error('This account has no recovery email. Ask THE ARCHITECT to update it.');
-  const otp = String(Math.floor(100000 + Math.random() * 900000));
+  const otpSeed = Utilities.getUuid().replace(/-/g, '').slice(0, 8);\n  const otp = String(parseInt(otpSeed, 16) % 1000000).padStart(6, '0');
   cache.put('otp_' + username, passwordHash_(otp, user.salt), 600);
   MailApp.sendEmail(user.email, 'AGNEE BASE sign-in verification', 'Your AGNEE BASE verification code is ' + otp + '. It expires in 10 minutes. If you did not request this, ignore this email.');
   return {ok:true, message:'Verification code sent to your registered email.'};
