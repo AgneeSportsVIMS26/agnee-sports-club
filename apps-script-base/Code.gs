@@ -9,7 +9,7 @@ function isSetupRequired() { return !PROP.getProperty('BASE_SUPERADMIN'); }
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('AGNEE BASE | THE ARCHITECT')
+    .setTitle('AGNEE Admin Portal')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
@@ -72,6 +72,7 @@ function verifyLogin(username, code) {
 
 function getDashboard(token) {
   const actor = requireSession_(token);
+  if (actor.role !== 'superadmin' || actor.username !== PROP.getProperty('BASE_SUPERADMIN')) throw new Error('Access denied.');
   const ss = getBaseSpreadsheet_();
   const sheet = ss.getSheetByName('Requests');
   const rows = sheet.getDataRange().getValues();
