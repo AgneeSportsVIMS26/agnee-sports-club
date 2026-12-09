@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081321">
+<title>Fun Games | AGNEE – VIMS Official Sports Club</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.fun-page{min-height:100vh;background:var(--ink);color:white}.fun-hero{padding:70px 0 38px}.fun-hero .section-kicker{color:var(--lime)}.fun-hero h1{font:900 clamp(58px,9vw,100px)/.86 var(--display);margin:18px 0;color:white}.fun-hero h1 span{color:var(--lime)}.fun-intro{color:#b8c2cc;max-width:540px;line-height:1.8;font-size:13px}.fun-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:90px}.fun-card{background:#14263a;border:1px solid rgba(255,255,255,.12);padding:25px;min-height:150px}.fun-card small{color:var(--lime);font-weight:800;letter-spacing:1.5px}.fun-card h2{font:800 30px var(--display);margin:14px 0 8px}.fun-card p{font-size:11px;color:#b8c2cc;line-height:1.7}.fun-back{display:inline-block;color:var(--lime);font-size:11px;font-weight:800;margin-top:24px}@media(max-width:640px){.fun-grid{grid-template-columns:1fr 1fr;gap:9px}.fun-card{padding:17px;min-height:140px}.fun-card h2{font-size:25px}}
+</style>
+</head>
+<body class="fun-page">
+<header class="site-header"><a class="brand" href="index.html#top"><img class="brand-logo" src="assets/uploads/1F9E890B-5480-4887-9A19-FBF3324F7518_L0_001-13_8_2025, 1_09_15 PM.jpg" alt="AGNEE logo"><span class="brand-copy"><strong>AGNEE</strong><small>VIMS OFFICIAL SPORTS CLUB</small></span></a><a class="filter-button" href="index.html#sports">← Back to playground</a></header>
+<main class="page-width"><section class="fun-hero"><div class="section-kicker">04 / THE FUN ZONE</div><h1>FUN <span>GAMES.</span></h1><p class="fun-intro">A little friendly rivalry, a lot of laughter. Explore the fun games planned for the AGNEE community.</p><a class="fun-back" href="index.html#sports">← BACK TO ALL SPORTS</a></section><section class="fun-grid" id="funGamesGrid" aria-live="polite"><p>Loading games…</p></section></main>
+<script>
+(()=>{const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));fetch("data/site-content.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{const games=(d.sports||[]).filter(s=>s.enabled!==false&&s.category==="fun");document.getElementById("funGamesGrid").innerHTML=games.map((g,i)=>'<article class="fun-card"><small>FUN GAME / '+String(i+1).padStart(2,"0")+'</small><h2>'+esc(g.name)+'</h2><p>'+esc(g.tagline||"Bring your energy and enjoy the game.")+'</p></article>').join("")||"<p>Games will be announced soon.</p>"}).catch(()=>{document.getElementById("funGamesGrid").textContent="Games could not be loaded. Please try again later."})})();
+</script>
+</body></html>
