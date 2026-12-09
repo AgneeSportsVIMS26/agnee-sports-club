@@ -4,10 +4,12 @@ This folder contains the Google Apps Script source for **THE ARCHITECT · BASE**
 
 ## What this first implementation does
 
-- One shared portal with separate Standard Admin and Super Admin usernames/passwords.
+- One shared, neutral AGNEE Admin Portal with separate Standard Admin and Super Admin usernames/passwords.
+- After email verification, Standard Admins see only the existing Website Editor launch screen; the Super Admin account is routed to the private approval dashboard. The Super Admin interface is not shown to Standard Admins.
 - First-use one-time bootstrap to create the single Super Admin.
 - Email verification code at every sign-in.
-- Standard admins can submit change requests; they cannot approve or publish.
+- Standard admins are routed to the existing Pages CMS visual editor. They do not see the private approval dashboard.
+- Super Admin-only dashboard, audit, decision, and administrator-creation operations are enforced by backend role checks.
 - Only the configured Super Admin can approve/reject and create standard admin accounts.
 - Requests and decisions are recorded in a private Google Sheet.
 - An approved full replacement for `data/site-content.json` dispatches the repository workflow `.github/workflows/agnee-base-approved-change.yml`. GitHub Actions creates the content branch and opens the pull request as the automation identity, allowing THE ARCHITECT to provide the human review. It does **not** bypass branch protection; the PR must pass required checks/review and be merged before GitHub Pages publishes.
@@ -39,6 +41,10 @@ This folder contains the Google Apps Script source for **THE ARCHITECT · BASE**
 - This is a first production foundation. Before wider staff rollout, test login, email delivery, request submission, PR creation, rejection, and branch-protection behavior with non-sensitive sample content.
 - A request without a complete valid `data/site-content.json` object is a discussion/request record only and cannot be approved for publishing.
 
-## Current limitation
+## Current integration boundary
 
-The portal currently uses a structured change-request workflow. It is not yet a visual, field-by-field website editor. The approved content payload is a complete JSON object, so keep Pages CMS as the existing content editor until a visual editor is added and tested.
+The shared login and role-based routing are implemented in the Apps Script portal. Standard Admins are sent to Pages CMS after successful AGNEE credential and email verification. Pages CMS still performs its own GitHub authorization; AGNEE login does not silently sign a user into GitHub.
+
+The public website's `admin.html` still needs the deployed Apps Script Web App URL added as its single Admin Portal destination. Do not invent or guess that URL: copy it from the Apps Script deployment and configure it in the website admin page before announcing the new login entry point.
+
+The CMS-originated pull-request workflow and the private approval dashboard are not yet unified. The CMS workflow currently opens its own GitHub PRs. A later integration must make those CMS PRs visible to the Super Admin approval workflow and ensure they cannot bypass the chosen approval gate. Do not claim that CMS changes are already routed through the private dashboard.
