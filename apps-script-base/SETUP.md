@@ -72,3 +72,8 @@ The premium hosted workspace is served from `/admin/` on GitHub Pages. The Apps 
 - The Standard Admin view does not display Architect-only approval, account-management or audit controls. Server-side role checks remain authoritative.
 - Pages CMS still uses its own GitHub authorization. Its pull requests are not yet listed inside the BASE approval chamber; the GitHub branch-protection review remains the gate for those CMS changes. Direct proposals submitted in the BASE approval chamber are recorded in the private approval spreadsheet and dispatched to the existing BASE GitHub Actions workflow after Architect approval.
 - This branch is a release candidate. Do not merge it or switch the live admin route until the Bridge file has been added to the existing Apps Script project, the web app has been redeployed, and login/OTP/role-routing/approval tests pass.
+
+
+### GitHub Actions setting
+
+Before using the BASE approval dispatch, open the repository's **Settings → Actions → General → Workflow permissions** and ensure workflows have the required read/write permissions. Also enable **Allow GitHub Actions to create and approve pull requests** if that option is available. Keep the `main` branch protection/ruleset enabled and require the Architect's human review before merge. Do not give Standard Admins permission to bypass those rules.
