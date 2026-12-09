@@ -62,7 +62,7 @@
       teams=Object.keys(teams).sort().map(key=>teams[key]);
     }
     if(!host || !Array.isArray(teams) || !teams.length) return;
-    teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
+    teams=teams.filter(t=>!["media","fun games"].includes((t.sport||"").toLowerCase()));
     host.innerHTML=teams.map((t,i)=>{
       const isMedia=(t.sport||"").toLowerCase()==="media";
       const initial=escapeHTML((t.name||"A").replace(/^Dr\.\s*/i,"").slice(0,1).toUpperCase());
@@ -70,6 +70,11 @@
       return '<article class="team-person team-featured"><div class="team-mark">'+(t.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(t.photo))+'" alt="'+escapeHTML(t.name)+'">':initial)+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(t.role||"Head of Sport")+'</span><button class="team-name-trigger" type="button" data-team-index="'+i+'">'+escapeHTML(t.name)+'</button><p class="team-sport-label"><strong>'+ (isMedia?'AREA':'SPORT') +'</strong> · '+escapeHTML(t.sport||"")+(phone?'<br>'+phone:'')+'</p><p class="team-bio">'+escapeHTML(t.bio||"Supporting AGNEE sports activities and encouraging participation, teamwork and sportsmanship.")+'</p></div></article>';
     }).join("");
     host.querySelectorAll(".team-name-trigger").forEach(button=>button.addEventListener("click",()=>openTeamProfile(teams[Number(button.dataset.teamIndex)])));
+  }
+  function renderFunGamesHead(person={}) {
+    const host=$("#funGamesHeadCard"); if(!host || !person.name) return;
+    const photo=person.photo?'<img loading="lazy" src="'+escapeHTML(imageURL(person.photo))+'" alt="'+escapeHTML(person.name)+'">':escapeHTML((person.name||"P").trim().slice(0,1).toUpperCase());
+    host.innerHTML='<article class="team-person media-person"><div class="team-mark">'+photo+'</div><div class="team-person-details"><span class="team-role-badge">'+escapeHTML(person.role||"HEAD OF FUN GAMES")+'</span><h3>'+escapeHTML(person.name)+'</h3><p class="team-sport-label"><strong>AREA</strong> · FUN GAMES</p><p class="team-bio">'+escapeHTML(person.bio||"Coordinating fun games and encouraging participation, energy and friendly competition.")+'</p></div></article>';
   }
   function renderMediaTeam(items=[]) {
     // Protected profile: kept in site code, outside the editable CMS list.
@@ -151,7 +156,7 @@
     setText(".about-section .large-copy",site.aboutLead);
     const paragraphs=$(".about-copy"); if(paragraphs && Array.isArray(site.aboutParagraphs) && site.aboutParagraphs.length) paragraphs.querySelectorAll("p").forEach((p,i)=>{if(site.aboutParagraphs[i]) p.textContent=site.aboutParagraphs[i];});
     savedSports=Array.isArray(data.sports)?data.sports:[]; renderSports(savedSports);
-    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderPGMembers(data.pgMembers||[]); renderTeams(data.teams); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
+    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderPGMembers(data.pgMembers||[]); renderTeams(data.teams); renderFunGamesHead(data.funGamesHead||{}); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
   }).catch(error=>console.warn("AGNEE content could not be loaded:",error));
 
   const form=$("#joinForm");
