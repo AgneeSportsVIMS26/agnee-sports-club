@@ -548,3 +548,6 @@ body > main > section{
   .creator-easter-egg{font-size:6px;letter-spacing:1px;margin-top:12px}
   .creator-easter-egg-dark{font-size:5px;margin-top:7px}
 }
+
+/* Four-playground navigation */
+.fun-games-link{display:inline-flex;align-items:center;text-decoration:none}.fun-games-link:hover{border-color:var(--lime);color:var(--lime)}
