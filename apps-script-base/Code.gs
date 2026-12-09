@@ -8,6 +8,14 @@ const REQUEST_HEADERS = ['id','createdAt','createdBy','summary','proposedJson','
 function isSetupRequired() { return !PROP.getProperty('BASE_SUPERADMIN'); }
 
 function doGet(e) {
+  if (String(e && e.parameter && e.parameter.bridge || '') === '1') {
+    const bridge = HtmlService.createTemplateFromFile('Bridge');
+    bridge.parentOrigin = 'https://agneesportsvims26.github.io';
+    return bridge.evaluate()
+      .setTitle('AGNEE BASE secure bridge')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  }
   const ticket = String(e && e.parameter && e.parameter.ticket || '');
   if (ticket) {
     const cache = CacheService.getScriptCache();
@@ -75,19 +83,40 @@ function loginStart(username, password) {
 }
 
 function verifyLogin(username, code) {
+  const token = createSessionFromOtp_(username, code);
+  const ticket = Utilities.getUuid().replace(/-/g, '');
+  CacheService.getScriptCache().put('portal_ticket_' + ticket, JSON.stringify({token:token}), 60);
+  return {ok:true, redirect:ScriptApp.getService().getUrl() + '?ticket=' + ticket};
+}
+
+/** Used only by the origin-locked hosted portal bridge. Token is returned by postMessage, never placed in a URL. */
+function bridgeVerifyLogin(username, code) {
+  const token = createSessionFromOtp_(username, code);
+  return {ok:true, token:token, actor:requireSession_(token)};
+}
+
+function createSessionFromOtp_(username, code) {
   username = cleanUsername_(username);
   const user = getUserRecord_(username);
   const cache = CacheService.getScriptCache();
+  const attemptKey = 'otp_attempt_' + username;
+  const attempts = Number(cache.get(attemptKey) || 0);
+  if (attempts >= 5) {
+    cache.remove('otp_' + username);
+    throw new Error('Too many verification attempts. Request a new code.');
+  }
   const saved = cache.get('otp_' + username);
-  if (!user || !saved || !safeEqual_(passwordHash_(String(code || ''), user.salt), saved)) throw new Error('Invalid or expired verification code.');
+  if (!user || !saved || !safeEqual_(passwordHash_(String(code || ''), user.salt), saved)) {
+    cache.put(attemptKey, String(attempts + 1), 600);
+    throw new Error('Invalid or expired verification code.');
+  }
   cache.remove('otp_' + username);
+  cache.remove(attemptKey);
   cache.remove('login_attempt_' + username);
   const token = Utilities.getUuid() + Utilities.getUuid();
   cache.put('session_' + token, JSON.stringify({username:username, role:user.role}), 21600);
-  const ticket = Utilities.getUuid().replace(/-/g, '');
-  cache.put('portal_ticket_' + ticket, JSON.stringify({token:token}), 60);
   audit_(username, 'LOGIN', '', 'Email verification completed');
-  return {ok:true, redirect:ScriptApp.getService().getUrl() + '?ticket=' + ticket};
+  return token;
 }
 
 function getDashboard(token) {
