@@ -33,4 +33,5 @@ function submitChange(){msg('submitMsg','Submitting…');google.script.run.withS
 function decide(id,decision){const note=decision==='REJECT'?prompt('Reason for rejection (optional):')||'':'Approved by THE ARCHITECT';google.script.run.withSuccessHandler(r=>{alert(r.prUrl?'Approved. Pull request created; merge is still subject to GitHub protection.':'Request rejected.');refresh()}).withFailureHandler(e=>alert(e.message)).decideChange(token,id,decision,note)}
 function createAdmin(){google.script.run.withSuccessHandler(()=>{msg('adminMsg','Standard admin created. Share credentials securely.','success');document.getElementById('newPass').value=''}).withFailureHandler(e=>msg('adminMsg',e.message,'error')).createAdmin(token,document.getElementById('newUser').value,document.getElementById('newEmail').value,document.getElementById('newPass').value)}
 function signOut(){google.script.run.withSuccessHandler(()=>{token='';location.reload()}).logout(token)}
+window.addEventListener('load',()=>google.script.run.withSuccessHandler(required=>{if(required)document.getElementById('setup').classList.remove('hidden')}).isSetupRequired());
 </script></body></html>
