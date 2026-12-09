@@ -22,6 +22,7 @@
 <p class="small">Security: credentials are stored as salted hashes in Apps Script properties; email verification is required at sign-in. Approved content changes create a GitHub pull request. GitHub branch protection and required review remain in force before the public site changes.</p>
 </main>
 <script>
+google.script.run.withSuccessHandler(required=>{if(required)document.getElementById("setup").classList.remove("hidden")}).withFailureHandler(()=>{}).isSetupRequired();
 let token='',role='',currentUser='';
 function msg(id,text,cls){const e=document.getElementById(id);e.textContent=text;e.className=cls||'small'}
 function startLogin(){const u=document.getElementById('username').value,p=document.getElementById('password').value;msg('loginMsg','Checking credentials…');google.script.run.withSuccessHandler(r=>{document.getElementById('loginFields').classList.add('hidden');document.getElementById('otpFields').classList.remove('hidden');msg('loginMsg',r.message,'success')}).withFailureHandler(e=>msg('loginMsg',e.message,'error')).loginStart(u,p)}
