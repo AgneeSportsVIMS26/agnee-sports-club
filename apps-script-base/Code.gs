@@ -163,27 +163,32 @@ function submitChange(token, summary, proposedJson) {
 function decideChange(token, id, decision, note) {
   const actor = requireSession_(token);
   if (actor.role !== 'superadmin' || actor.username !== PROP.getProperty('BASE_SUPERADMIN')) throw new Error('Only THE ARCHITECT can decide requests.');
-  const sheet = getBaseSpreadsheet_().getSheetByName('Requests');
-  const values = sheet.getDataRange().getValues();
-  const index = values.findIndex((r,i) => i > 0 && String(r[0]) === String(id));
-  if (index < 1) throw new Error('Request not found.');
-  const row = values[index];
-  if (row[5] !== 'PENDING') throw new Error('This request has already been decided.');
-  decision = String(decision || '').toUpperCase();
-  if (decision === 'REJECT') {
-    sheet.getRange(index+1,6,1,5).setValues([['REJECTED',new Date(),actor.username,'',String(note || 'Rejected by THE ARCHITECT')]]);
-    audit_(actor.username, 'CHANGE_REJECTED', id, String(note || ''));
-    return {ok:true,status:'REJECTED'};
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = getBaseSpreadsheet_().getSheetByName('Requests');
+    const values = sheet.getDataRange().getValues();
+    const index = values.findIndex((r,i) => i > 0 && String(r[0]) === String(id));
+    if (index < 1) throw new Error('Request not found.');
+    const row = values[index];
+    if (row[5] !== 'PENDING') throw new Error('This request has already been decided.');
+    decision = String(decision || '').toUpperCase();
+    if (decision === 'REJECT') {
+      sheet.getRange(index+1,6,1,5).setValues([['REJECTED',new Date(),actor.username,'',String(note || 'Rejected by THE ARCHITECT')]]);
+      audit_(actor.username, 'CHANGE_REJECTED', id, String(note || ''));
+      return {ok:true,status:'REJECTED'};
+    }
+    if (decision !== 'APPROVE') throw new Error('Unknown decision.');
+    let payload;
+    try { payload = JSON.parse(String(row[4] || '')); } catch(e) { throw new Error('This request has no valid website-content JSON.'); }
+    const dispatchResult = createWebsitePullRequest_(id, String(row[3]), payload);
+    sheet.getRange(index+1,6,1,5).setValues([['APPROVED — PR REQUESTED',new Date(),actor.username,'',String(note || 'Approved by THE ARCHITECT. GitHub Actions will open a PR; the Architect must review and merge it.') ]]);
+    audit_(actor.username, 'CHANGE_APPROVED_PR_DISPATCHED', id, dispatchResult);
+    return {ok:true,status:'APPROVED — PR REQUESTED',prUrl:''};
+  } finally {
+    lock.releaseLock();
   }
-  if (decision !== 'APPROVE') throw new Error('Unknown decision.');
-  let payload;
-  try { payload = JSON.parse(String(row[4] || '')); } catch(e) { throw new Error('This request has no valid website-content JSON.'); }
-  const dispatchResult = createWebsitePullRequest_(id, String(row[3]), payload);
-  sheet.getRange(index+1,6,1,5).setValues([['APPROVED — PR REQUESTED',new Date(),actor.username,'',String(note || 'Approved by THE ARCHITECT. GitHub Actions will open a PR; the Architect must review and merge it.')]]);
-  audit_(actor.username, 'CHANGE_APPROVED_PR_DISPATCHED', id, dispatchResult);
-  return {ok:true,status:'APPROVED — PR REQUESTED',prUrl:''};
 }
-
 function createAdmin(token, username, email, temporaryPassword) {
   const actor = requireSession_(token);
   if (actor.role !== 'superadmin' || actor.username !== PROP.getProperty('BASE_SUPERADMIN')) throw new Error('Only THE ARCHITECT can create administrators.');
