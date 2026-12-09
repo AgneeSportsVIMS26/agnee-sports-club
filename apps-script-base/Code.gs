@@ -5,6 +5,8 @@
 const PROP = PropertiesService.getScriptProperties();
 const REQUEST_HEADERS = ['id','createdAt','createdBy','summary','proposedJson','status','decisionAt','decisionBy','prUrl','notes'];
 
+function isSetupRequired() { return !PROP.getProperty('BASE_SUPERADMIN'); }
+
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('AGNEE BASE | THE ARCHITECT')
@@ -36,16 +38,16 @@ function bootstrapBase(input) {
 
 function loginStart(username, password) {
   username = cleanUsername_(username);
-  const user = getUserRecord_(username);
-  if (!user || !safeEqual_(passwordHash_(String(password || ''), user.salt), user.hash)) {
-    Utilities.sleep(600);
-    throw new Error('Invalid credentials.');
-  }
   const cache = CacheService.getScriptCache();
   const key = 'login_attempt_' + username;
   const attempts = Number(cache.get(key) || 0);
   if (attempts >= 6) throw new Error('Too many attempts. Try again in 15 minutes.');
   cache.put(key, String(attempts + 1), 900);
+  const user = getUserRecord_(username);
+  if (!user || !safeEqual_(passwordHash_(String(password || ''), user.salt), user.hash)) {
+    Utilities.sleep(600);
+    throw new Error('Invalid credentials.');
+  }
   if (!user.email) throw new Error('This account has no recovery email. Ask THE ARCHITECT to update it.');
   const otp = String(Math.floor(100000 + Math.random() * 900000));
   cache.put('otp_' + username, passwordHash_(otp, user.salt), 600);
