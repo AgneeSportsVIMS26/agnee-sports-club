@@ -82,7 +82,7 @@ content:
         type: object
         fields:
           - name: head_01
-            label: "01 — Ayush Mathur"
+            label: "01 — Zaid Quadri"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -91,7 +91,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_02
-            label: "02 — Mukta Singh"
+            label: "02 — Umar Fazal"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -100,7 +100,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_03
-            label: "03 — zaid quadri"
+            label: "03 — Surya Krishnakumar"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -109,7 +109,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_04
-            label: "04 —Harsh Raj"
+            label: "04 — Vazir Quazi"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -118,7 +118,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_05
-            label: "05 — Vandita shekhar"
+            label: "05 — Yugal Khandare"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -127,7 +127,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_06
-            label: "06 — Pushpender singh"
+            label: "06 — Harsh Raj"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -136,7 +136,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_07
-            label: "07 — Rajat verma"
+            label: "07 — Vandita Shekhar"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -145,7 +145,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_08
-            label: "08 — Bhupender singh"
+            label: "08 — Pushpender Singh"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -154,7 +154,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_09
-            label: "09 — Vazir Quazi"
+            label: "09 — Rajat Verma"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -163,7 +163,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_10
-            label: "10 — Yugal Khandare"
+            label: "10 — Bhupender Singh"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -172,7 +172,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_11
-            label: "11 — Umar fazal"
+            label: "11 — Ayush Mathur"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -181,7 +181,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_12
-            label: "12 — Surya krishnakumar"
+            label: "12 — Mukta Singh"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -190,7 +190,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_13
-            label: "13 — Anjali kumari"
+            label: "13 — Anjali Kumari"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -217,7 +217,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_16
-            label: "16 — MOHD. Umair Hashmi"
+            label: "16 — Mohd. Umair Hashmi"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
@@ -226,25 +226,7 @@ content:
               - { name: photo, label: Photo, type: image }
               - { name: bio, label: Short introduction, type: text }
           - name: head_17
-            label: "17 — Ram Chandra"
-            type: object
-            fields:
-              - { name: name, label: Full name, type: string, required: true }
-              - { name: role, label: Role or position, type: string }
-              - { name: sport, label: Sport or department, type: string }
-              - { name: photo, label: Photo, type: image }
-              - { name: bio, label: Short introduction, type: text }
-          - name: head_18
-            label: "18 — Akash Alam"
-            type: object
-            fields:
-              - { name: name, label: Full name, type: string, required: true }
-              - { name: role, label: Role or position, type: string }
-              - { name: sport, label: Sport or department, type: string }
-              - { name: photo, label: Photo, type: image }
-              - { name: bio, label: Short introduction, type: text }
-          - name: head_19
-            label: "19 — Parul Arora"
+            label: "17 — Ram Chandra & Akash Alam"
             type: object
             fields:
               - { name: name, label: Full name, type: string, required: true }
