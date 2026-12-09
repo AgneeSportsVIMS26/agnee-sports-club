@@ -7,9 +7,27 @@ const REQUEST_HEADERS = ['id','createdAt','createdBy','summary','proposedJson','
 
 function isSetupRequired() { return !PROP.getProperty('BASE_SUPERADMIN'); }
 
-function doGet() {
+function doGet(e) {
+  const ticket = String(e && e.parameter && e.parameter.ticket || '');
+  if (ticket) {
+    const cache = CacheService.getScriptCache();
+    const raw = cache.get('portal_ticket_' + ticket);
+    cache.remove('portal_ticket_' + ticket);
+    if (raw) {
+      const session = JSON.parse(raw);
+      const actor = requireSession_(session.token);
+      const file = actor.role === 'superadmin' && actor.username === PROP.getProperty('BASE_SUPERADMIN')
+        ? 'ArchitectPortal' : 'StandardPortal';
+      const page = HtmlService.createTemplateFromFile(file);
+      page.sessionToken = session.token;
+      page.portalUrl = ScriptApp.getService().getUrl();
+      return page.evaluate()
+        .setTitle(file === 'ArchitectPortal' ? 'Private Administration' : 'AGNEE Admin Portal')
+        .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    }
+  }
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('AGNEE BASE | THE ARCHITECT')
+    .setTitle('AGNEE Admin Portal')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
@@ -66,12 +84,15 @@ function verifyLogin(username, code) {
   cache.remove('login_attempt_' + username);
   const token = Utilities.getUuid() + Utilities.getUuid();
   cache.put('session_' + token, JSON.stringify({username:username, role:user.role}), 21600);
+  const ticket = Utilities.getUuid().replace(/-/g, '');
+  cache.put('portal_ticket_' + ticket, JSON.stringify({token:token}), 60);
   audit_(username, 'LOGIN', '', 'Email verification completed');
-  return {ok:true, token:token, role:user.role, display:user.role === 'superadmin' ? 'THE ARCHITECT' : 'STANDARD ADMIN'};
+  return {ok:true, redirect:ScriptApp.getService().getUrl() + '?ticket=' + ticket};
 }
 
 function getDashboard(token) {
   const actor = requireSession_(token);
+  if (actor.role !== 'superadmin' || actor.username !== PROP.getProperty('BASE_SUPERADMIN')) throw new Error('Access denied.');
   const ss = getBaseSpreadsheet_();
   const sheet = ss.getSheetByName('Requests');
   const rows = sheet.getDataRange().getValues();
