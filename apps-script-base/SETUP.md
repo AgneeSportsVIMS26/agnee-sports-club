@@ -20,7 +20,7 @@ This folder contains the Google Apps Script source for **THE ARCHITECT · BASE**
 4. Add an HTML file named exactly `Index` and paste this folder's `Index.html`.
 5. In **Project Settings → Script Properties**, add:
    - `BASE_BOOTSTRAP_TOKEN` = a newly generated random one-time value (at least 32 random characters). Keep it private; do not put it in GitHub or send it in chat.
-   - `BASE_GITHUB_TOKEN` = a fine-grained GitHub token with **Contents: Read and write** and **Pull requests: Read and write** for only `AgneeSportsVIMS26/agnee-sports-club`.
+   - `BASE_GITHUB_TOKEN` = a fine-grained GitHub token with **Contents: Read and write** for only `AgneeSportsVIMS26/agnee-sports-club`.
    - `BASE_GITHUB_OWNER` = `AgneeSportsVIMS26`
    - `BASE_GITHUB_REPO` = `agnee-sports-club`
    - `BASE_GITHUB_BRANCH` = `main`
@@ -32,7 +32,7 @@ This folder contains the Google Apps Script source for **THE ARCHITECT · BASE**
 ## Important security and publishing notes
 
 - Never commit the GitHub token, bootstrap key, passwords, or Script Properties to the repository.
-- Store the GitHub token only in Apps Script Script Properties. Restrict it to this repository and rotate it if exposed.
+- Store the GitHub token only in Apps Script Script Properties. Restrict it to this repository and rotate it if exposed. It only triggers the repository-dispatch event; the GitHub Actions workflow uses its own limited token to create the PR as automation, so THE ARCHITECT can provide the human review.
 - The first administrator created by bootstrap is the only Super Admin. The UI cannot create another Super Admin.
 - Keep GitHub branch protection enabled. Approval in BASE creates a PR; it does not merge or bypass GitHub protection.
 - Apps Script cache sessions expire after six hours. Email verification codes expire after ten minutes.
