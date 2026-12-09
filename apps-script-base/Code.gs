@@ -152,25 +152,16 @@ function createWebsitePullRequest_(requestId, summary, payload) {
   const githubToken = PROP.getProperty('BASE_GITHUB_TOKEN');
   const owner = PROP.getProperty('BASE_GITHUB_OWNER') || 'AgneeSportsVIMS26';
   const repo = PROP.getProperty('BASE_GITHUB_REPO') || 'agnee-sports-club';
-  const base = PROP.getProperty('BASE_GITHUB_BRANCH') || 'main';
-  if (!githubToken) throw new Error('GitHub publishing is not configured. Add BASE_GITHUB_TOKEN in Script Properties.');
+  if (!githubToken) throw new Error('GitHub dispatch is not configured. Add BASE_GITHUB_TOKEN in Script Properties.');
+  const url = 'https://api.github.com/repos/' + owner + '/' + repo + '/dispatches';
   const headers = {Authorization:'Bearer ' + githubToken, Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'};
-  const api = 'https://api.github.com/repos/' + owner + '/' + repo;
-  const ref = githubRequest_(api + '/git/ref/heads/' + base, 'get', null, headers);
-  const branch = 'architect/' + requestId.toLowerCase();
-  githubRequest_(api + '/git/refs', 'post', {ref:'refs/heads/' + branch, sha:ref.object.sha}, headers);
-  const current = githubRequest_(api + '/contents/data/site-content.json?ref=' + encodeURIComponent(branch), 'get', null, headers);
-  const content = JSON.stringify(payload, null, 2) + '\n';
-  const updated = githubRequest_(api + '/contents/data/site-content.json', 'put', {
-    message:'AGNEE BASE: ' + summary, content:Utilities.base64Encode(content, Utilities.Charset.UTF_8),
-    sha:current.sha, branch:branch
-  }, headers);
-  const pr = githubRequest_(api + '/pulls', 'post', {
-    title:'AGNEE BASE approval: ' + summary,
-    head:branch, base:base,
-    body:'Approved by THE ARCHITECT in AGNEE BASE.\n\nRequest: ' + requestId + '\n\nThis pull request contains the approved website content change. Merge only after the repository checks and required GitHub review pass.'
-  }, headers);
-  return pr.html_url;
+  const response = UrlFetchApp.fetch(url, {
+    method:'post', headers:headers, contentType:'application/json', muteHttpExceptions:true,
+    payload:JSON.stringify({event_type:'agnee_base_approved_change', client_payload:{requestId:requestId, summary:summary, proposedContent:payload}})
+  });
+  const status = response.getResponseCode();
+  if (status !== 204) throw new Error('GitHub dispatch returned ' + status + ': ' + response.getContentText().slice(0,300));
+  return 'GITHUB_ACTIONS_DISPATCHED';
 }
 
 function githubRequest_(url, method, body, headers) {
