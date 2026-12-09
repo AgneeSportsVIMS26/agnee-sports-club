@@ -33,7 +33,7 @@ jobs:
 
             const existing = await github.rest.repos.getContent({owner, repo, path: 'data/site-content.json', ref: branch});
             if (Array.isArray(existing.data) || !existing.data.sha) throw new Error('Expected data/site-content.json file was not found.');
-            const body = JSON.stringify(content, null, 2) + '\\n';
+            const body = JSON.stringify(content, null, 2) + '\n';
             await github.rest.repos.createOrUpdateFileContents({
               owner, repo, path: 'data/site-content.json', branch,
               message: 'AGNEE BASE approved: ' + summary,
@@ -44,6 +44,6 @@ jobs:
             const pr = await github.rest.pulls.create({
               owner, repo, head: branch, base,
               title: 'AGNEE BASE approval: ' + summary,
-              body: 'Approved by THE ARCHITECT in AGNEE BASE.\\n\\nRequest: ' + requestId + '\\n\\nThis PR was opened by GitHub Actions so the designated human approver can review and merge it. Existing branch protection and required reviews remain in force.'
+              body: 'Approved by THE ARCHITECT in AGNEE BASE.\n\nRequest: ' + requestId + '\n\nThis PR was opened by GitHub Actions so the designated human approver can review and merge it. Existing branch protection and required reviews remain in force.'
             });
             core.notice('Created pull request ' + pr.data.html_url);
