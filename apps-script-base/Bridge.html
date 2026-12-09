@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AGNEE BASE secure bridge</title>
+</head>
+<body>
+<script>
+'use strict';
+const PARENT_ORIGIN = <?!= JSON.stringify(parentOrigin) ?>;
+const ALLOWED = new Set([
+  'isSetupRequired','bootstrapBase','loginStart','bridgeVerifyLogin',
+  'getDashboard','getAuditLog','submitChange','decideChange','createAdmin','logout'
+]);
+function reply(id, ok, result) {
+  parent.postMessage({source:'AGNEE_BASE_BRIDGE', id:id, ok:ok, result:result}, PARENT_ORIGIN);
+}
+window.addEventListener('message', function(event) {
+  if (event.source !== parent || event.origin !== PARENT_ORIGIN) return;
+  const message = event.data || {};
+  if (message.channel !== 'AGNEE_BASE' || !ALLOWED.has(message.method) || !Array.isArray(message.args)) return;
+  const id = String(message.id || '');
+  if (!id || id.length > 100 || message.args.length > 5) return;
+  const runner = google.script.run
+    .withSuccessHandler(function(result) { reply(id, true, result); })
+    .withFailureHandler(function(error) {
+      reply(id, false, error && error.message ? error.message : 'The request could not be completed.');
+    });
+  try {
+    runner[message.method].apply(runner, message.args);
+  } catch (error) {
+    reply(id, false, error && error.message ? error.message : 'The request could not be completed.');
+  }
+});
+parent.postMessage({source:'AGNEE_BASE_BRIDGE', ready:true}, PARENT_ORIGIN);
+</script>
+</body>
+</html>
