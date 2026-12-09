@@ -548,3 +548,15 @@ body > main > section{
   .creator-easter-egg{font-size:6px;letter-spacing:1px;margin-top:12px}
   .creator-easter-egg-dark{font-size:5px;margin-top:7px}
 }
+
+/* Four-playground navigation */
+.fun-games-link{display:inline-flex;align-items:center;text-decoration:none}.fun-games-link:hover{border-color:var(--lime);color:var(--lime)}
+
+/* Playground category touch feedback and card transitions */
+#sportFilters .filter-button{transition:background .28s ease,color .28s ease,border-color .28s ease,transform .28s ease,box-shadow .28s ease;touch-action:manipulation}
+#sportFilters .filter-button:active{transform:scale(.96)}
+#sportFilters .filter-button.active{box-shadow:0 0 0 1px rgba(201,243,29,.24),0 8px 24px rgba(0,0,0,.16)}
+#sportsGrid .sport-card{animation:playgroundReveal .48s cubic-bezier(.2,.7,.2,1) both}
+#sportsGrid .sport-card:nth-child(2){animation-delay:.045s}#sportsGrid .sport-card:nth-child(3){animation-delay:.09s}#sportsGrid .sport-card:nth-child(4){animation-delay:.135s}
+@keyframes playgroundReveal{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#sportFilters .filter-button,#sportsGrid .sport-card{animation:none;transition:none}}

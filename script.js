@@ -24,14 +24,15 @@
 
   function renderSports(sports=[]) {
     const grid=$("#sportsGrid"); if(!grid) return;
-    const active=document.querySelector(".filter-button.active")?.dataset.filter || "all";
+    const active=document.querySelector(".filter-button.active")?.dataset.filter || "team";
     const term=($("#sportSearch")?.value || "").trim().toLowerCase();
-    const visible=sports.filter(s=>{const cats=Array.isArray(s.categories)?s.categories:[s.category];return s.enabled!==false && (active==="all" || cats.includes(active)) && (s.name||"").toLowerCase().includes(term);});
-    const counts={all:sports.filter(s=>s.enabled!==false).length,team:sports.filter(s=>s.enabled!==false && (Array.isArray(s.categories)?s.categories:[s.category]).includes("team")).length,individual:sports.filter(s=>s.enabled!==false && (Array.isArray(s.categories)?s.categories:[s.category]).includes("individual")).length};
-    document.querySelectorAll(".filter-button").forEach(b=>{const n=b.querySelector("span");if(n)n.textContent=counts[b.dataset.filter]??"";});
-    grid.innerHTML=visible.map((s,i)=>'<article class="sport-card '+(s.featured?'sport-featured':'')+'" data-type="'+escapeHTML(s.category)+'" data-name="'+escapeHTML((s.name||"").toLowerCase())+'"><img loading="lazy" src="'+escapeHTML(imageURL(s.image))+'" alt="'+escapeHTML(s.name)+'"><div class="sport-overlay"></div><div class="sport-number">'+String(i+1).padStart(2,"0")+'</div><div class="sport-info"><span>'+escapeHTML((Array.isArray(s.categories)?s.categories:[s.category]).length>1?"TEAM + INDIVIDUAL":(s.category==="team"?"TEAM SPORT":"INDIVIDUAL SPORT"))+'</span><h3>'+escapeHTML((s.name||"").toUpperCase())+'</h3><p>'+escapeHTML(s.tagline)+'</p></div><span class="sport-arrow" aria-hidden="true">↗</span></article>').join("");
+    const official=sports.filter(s=>s.enabled!==false && s.category!=="fun");
+    const visible=official.filter(s=>s.category===active && (s.name||"").toLowerCase().includes(term));
+    const counts={mind:official.filter(s=>s.category==="mind").length,team:official.filter(s=>s.category==="team").length,individual:official.filter(s=>s.category==="individual").length};
+    document.querySelectorAll(".filter-button[data-filter]").forEach(button=>{const n=button.querySelector("span");if(n)n.textContent=counts[button.dataset.filter]??"";});
+    grid.innerHTML=visible.map((s,i)=>'<article class="sport-card '+(s.featured?'sport-featured':'')+'" data-type="'+escapeHTML(s.category)+'" data-name="'+escapeHTML((s.name||"").toLowerCase())+'"><img loading="lazy" src="'+escapeHTML(imageURL(s.image))+'" alt="'+escapeHTML(s.name)+'"><div class="sport-overlay"></div><div class="sport-number">'+String(i+1).padStart(2,"0")+'</div><div class="sport-info"><span>'+escapeHTML(({mind:"MIND SPORT",team:"TEAM SPORT",individual:"INDIVIDUAL SPORT"})[s.category]||"SPORT")+'</span><h3>'+escapeHTML((s.name||"").toUpperCase())+'</h3><p>'+escapeHTML(s.tagline||"")+'</p></div><span class="sport-arrow" aria-hidden="true">↗</span></article>').join("");
     const empty=$("#sportsEmpty"); if(empty) empty.hidden=visible.length!==0;
-    document.querySelectorAll(".filter-button").forEach(b=>b.classList.toggle("active",b.dataset.filter===active));
+    document.querySelectorAll(".filter-button[data-filter]").forEach(button=>button.classList.toggle("active",button.dataset.filter===active));
   }
   function renderEvents(events=[]) {
     const section=$("#events"); if(!section || !events.length) return;

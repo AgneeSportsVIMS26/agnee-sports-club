@@ -29,7 +29,7 @@ content:
         list: true
         fields:
           - { name: name, label: Sport name, type: string, required: true }
-          - { name: category, label: Category, type: select, options: { values: [team, individual] } }
+          - { name: category, label: Category, type: select, options: { values: [mind, team, individual, fun] } }
           - { name: tagline, label: Short description, type: string }
           - { name: image, label: Sport photo URL or uploaded image path, type: string }
           - { name: enabled, label: Show on website, type: boolean }
