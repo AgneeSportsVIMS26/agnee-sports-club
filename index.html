@@ -145,10 +145,12 @@
           <p class="section-side-copy">Different games. One community.<br>Find the sport that moves you.</p>
         </div>
         <div class="sports-toolbar">
-          <div class="sport-filters" id="sportFilters">
-            <button class="filter-button active" data-filter="all">All sports <span>13</span></button>
-            <button class="filter-button" data-filter="team">Team sports</button>
-            <button class="filter-button" data-filter="individual">Individual sports</button>
+          <div class="sport-filters" id="sportFilters" aria-label="Choose a playground category">
+            <button class="filter-button active" data-filter="all">All <span>13</span></button>
+            <button class="filter-button" data-filter="mind">Mind sports <span>2</span></button>
+            <button class="filter-button" data-filter="team">Team sports <span>9</span></button>
+            <button class="filter-button" data-filter="individual">Individual sports <span>2</span></button>
+            <a class="filter-button fun-games-link" href="fun-games.html">Fun games <span>↗</span></a>
           </div>
           <label class="search-box"><span>⌕</span><input id="sportSearch" type="search" placeholder="Find a sport..." aria-label="Search sports"></label>
         </div>
