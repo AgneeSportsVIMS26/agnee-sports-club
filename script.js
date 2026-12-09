@@ -63,7 +63,7 @@
       teams=Object.keys(teams).sort().map(key=>teams[key]);
     }
     if(!host || !Array.isArray(teams) || !teams.length) return;
-    teams=teams.filter(t=>!["media","fun games"].includes((t.sport||"").toLowerCase()));
+    teams=teams.filter(t=>(t.sport||"").toLowerCase()!=="media");
     host.innerHTML=teams.map((t,i)=>{
       const isMedia=(t.sport||"").toLowerCase()==="media";
       const initial=escapeHTML((t.name||"A").replace(/^Dr\.\s*/i,"").slice(0,1).toUpperCase());
@@ -157,7 +157,7 @@
     setText(".about-section .large-copy",site.aboutLead);
     const paragraphs=$(".about-copy"); if(paragraphs && Array.isArray(site.aboutParagraphs) && site.aboutParagraphs.length) paragraphs.querySelectorAll("p").forEach((p,i)=>{if(site.aboutParagraphs[i]) p.textContent=site.aboutParagraphs[i];});
     savedSports=Array.isArray(data.sports)?data.sports:[]; renderSports(savedSports);
-    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderPGMembers(data.pgMembers||[]); renderTeams(data.teams); renderFunGamesHead(data.funGamesHead||{}); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
+    renderEvents(data.events); renderResults(data.results); renderInstitutionalLogos(site); renderPatrons(data.patrons); renderPGMembers(data.pgMembers||[]); renderTeams(data.teams); renderMediaTeam(data.mediaTeam||[]); renderGallery(data.gallery);
   }).catch(error=>console.warn("AGNEE content could not be loaded:",error));
 
   const form=$("#joinForm");
