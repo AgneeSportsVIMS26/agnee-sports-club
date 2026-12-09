@@ -84,6 +84,15 @@ function getDashboard(token) {
   return {actor:actor, requests:items, pending:pending};
 }
 
+function getAuditLog(token) {
+  const actor = requireSession_(token);
+  if (actor.role !== 'superadmin' || actor.username !== PROP.getProperty('BASE_SUPERADMIN')) throw new Error('Only THE ARCHITECT can view the audit log.');
+  const rows = getBaseSpreadsheet_().getSheetByName('Audit').getDataRange().getValues();
+  return rows.slice(1).reverse().slice(0,100).map(r => ({
+    timestamp:String(r[0]), actor:String(r[1]), action:String(r[2]), requestId:String(r[3] || ''), details:String(r[4] || '')
+  }));
+}
+
 function submitChange(token, summary, proposedJson) {
   const actor = requireSession_(token);
   summary = String(summary || '').trim();
