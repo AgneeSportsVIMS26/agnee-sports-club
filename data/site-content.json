@@ -72,7 +72,7 @@
     },
     {
       "name": "Carrom",
-      "category": "individual",
+      "category": "mind",
       "tagline": "Precision wins.",
       "image": "https://t4.ftcdn.net/jpg/22/42/98/59/360_F_2242985982_hisi6AepDkQo6eOwAzC9xskT2pUgsQ0m.jpg",
       "enabled": true,
@@ -80,7 +80,7 @@
     },
     {
       "name": "Chess",
-      "category": "individual",
+      "category": "mind",
       "tagline": "Think ahead. Play smart.",
       "image": "https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=1000&q=85",
       "enabled": true,
@@ -120,7 +120,7 @@
     },
     {
       "name": "Musical Chair",
-      "category": "individual",
+      "category": "fun",
       "tagline": "Quick reflexes. One seat. One winner.",
       "image": "https://t4.ftcdn.net/jpg/21/88/99/31/360_F_2188993124_g8Uom4OF6bKzfYTBOYFCTVCz6Rrkhja9.jpg",
       "enabled": true,
@@ -128,7 +128,7 @@
     },
     {
       "name": "Three-Legged Race",
-      "category": "team",
+      "category": "fun",
       "tagline": "Find your rhythm. Move together.",
       "image": "https://t3.ftcdn.net/jpg/21/91/48/74/360_F_2191487457_fzZQXL9Gutc4qrHFcP9igflDXb1I73Dz.jpg",
       "enabled": true,
@@ -136,7 +136,7 @@
     },
     {
       "name": "Lemon & Spoon Race",
-      "category": "individual",
+      "category": "fun",
       "tagline": "Balance, focus and a steady pace.",
       "image": "https://pluspng.com/img-png/lemon-and-spoon-race-png-tumhari-sulu-poster-vidya-balan-seen-in-a-lemon-and-spoon-race-644.jpg",
       "enabled": true,
@@ -144,7 +144,7 @@
     },
     {
       "name": "Pass the Parcel",
-      "category": "individual",
+      "category": "fun",
       "tagline": "Stay sharp. Keep the fun moving.",
       "image": "https://media.gettyimages.com/id/113803568/photo/pass-the-parcel-childhood-party-game.jpg?s=612x612&w=0&k=20&c=rqo4ANkumwsxnxyYmMd1alnXRCEMQ-CZRkp83t4IwxY=",
       "enabled": true,
@@ -152,7 +152,7 @@
     },
     {
       "name": "Target Challenge",
-      "category": "individual",
+      "category": "fun",
       "tagline": "Aim true. Stay focused.",
       "image": "https://m.media-amazon.com/images/M/MV5BODkzMWFmMjktMDhiOC00N2RjLWIwOGMtNWFlZjUyOGIzYjUxXkEyXkFqcGc@.jpg",
       "enabled": true,
