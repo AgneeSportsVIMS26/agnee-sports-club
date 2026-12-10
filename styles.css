@@ -560,3 +560,12 @@ body > main > section{
 #sportsGrid .sport-card:nth-child(2){animation-delay:.045s}#sportsGrid .sport-card:nth-child(3){animation-delay:.09s}#sportsGrid .sport-card:nth-child(4){animation-delay:.135s}
 @keyframes playgroundReveal{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#sportFilters .filter-button,#sportsGrid .sport-card{animation:none;transition:none}}
+
+
+/* SYMPHYSIS registration CTA within Explore Sports */
+.sports-register-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 28px}
+.sports-register-cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 22px;border:1px solid #c9f31d;background:#c9f31d;color:#081321;text-decoration:none;font:800 12px/1 'DM Sans',sans-serif;letter-spacing:1.15px;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.sports-register-cta span{font-size:17px;line-height:1}
+.sports-register-cta:hover{transform:translateY(-2px);background:#d9ff45;border-color:#fff}
+.sports-register-row p{margin:0;color:rgba(255,255,255,.66);font-size:12px;letter-spacing:.2px}
+@media(max-width:640px){.sports-register-row{align-items:flex-start;gap:10px;margin-bottom:22px}.sports-register-cta{width:100%;padding:15px 18px}.sports-register-row p{font-size:11px}}
