@@ -571,9 +571,9 @@ body > main > section{
 @media(max-width:640px){.sports-register-row{align-items:flex-start;gap:10px;margin-bottom:22px}.sports-register-cta{width:100%;padding:15px 18px}.sports-register-row p{font-size:11px}}
 
 
-/* Registration link sits directly beneath the Explore Sports hero button */
-.hero-explore-stack{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-.hero-register-link{display:inline-flex;align-items:center;gap:10px;padding:8px 11px;border:1px solid rgba(201,243,29,.8);color:var(--lime);background:rgba(8,19,33,.62);text-decoration:none;font-size:9px;font-weight:900;letter-spacing:1px;transition:background .2s ease,color .2s ease,transform .2s ease}
-.hero-register-link span{font-size:13px}
+/* SYMPHYSIS registration CTA: separate centered row below both hero buttons */
+.hero-register-row{display:flex;justify-content:center;width:100%;margin-top:18px}
+.hero-register-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:12px 20px;border:1px solid rgba(201,243,29,.9);color:var(--lime);background:rgba(8,19,33,.72);text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1.1px;text-align:center;transition:background .2s ease,color .2s ease,transform .2s ease}
+.hero-register-link span{font-size:15px}
 .hero-register-link:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
-@media(max-width:600px){.hero-actions{align-items:flex-start;flex-wrap:wrap}.hero-explore-stack{width:max-content;max-width:100%}.hero-register-link{font-size:8px;letter-spacing:.7px;padding:8px 9px}}
+@media(max-width:600px){.hero-register-row{margin-top:18px;justify-content:center}.hero-register-link{width:min(100%,320px);min-height:46px;padding:12px 14px;font-size:9px;letter-spacing:.8px}}
