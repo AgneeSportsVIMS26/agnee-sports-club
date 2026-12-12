@@ -6,7 +6,7 @@ Public website: https://agneesportsvims26.github.io/agnee-sports-club/
 
 The website now includes a visual editor configuration powered by [Pages CMS](https://pagescms.org/).
 
-1. Open the admin page: https://agneesportsvims26.github.io/agnee-sports-club/admin.html
+1. Open the hosted AGNEE BASE workspace: https://agneesportsvims26.github.io/agnee-sports-club/admin/ (the legacy `admin.html` route forwards here).
 2. Sign in with GitHub.
 3. Install/authorize the Pages CMS GitHub App for the AGNEE organization.
 4. Select **agnee-sports-club** from the repository list.
@@ -48,3 +48,8 @@ The CMS edits the file `data/site-content.json`. Its fields are described in `.p
 ## Local content test
 
 The site fetches `data/site-content.json` from the same project. Keep that file and the public page in the repository. When changing image paths manually, use paths relative to the repository root, such as `assets/uploads/team-photo.jpg`.
+
+
+## AGNEE BASE rollout note
+
+The GitHub Pages admin workspace requires the matching `Bridge.html` and updated `Code.gs` to be installed in the existing AGNEE BASE Apps Script project and redeployed as a new web-app version. See [the BASE setup guide](apps-script-base/SETUP.md). Until that one-time backend update and smoke test are complete, keep using the currently deployed admin entry point.

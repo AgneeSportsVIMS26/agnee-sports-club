@@ -8,6 +8,14 @@ const REQUEST_HEADERS = ['id','createdAt','createdBy','summary','proposedJson','
 function isSetupRequired() { return !PROP.getProperty('BASE_SUPERADMIN'); }
 
 function doGet(e) {
+  if (String(e && e.parameter && e.parameter.bridge || '') === '1') {
+    const bridge = HtmlService.createTemplateFromFile('Bridge');
+    bridge.parentOrigin = 'https://agneesportsvims26.github.io';
+    return bridge.evaluate()
+      .setTitle('AGNEE BASE secure bridge')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  }
   const ticket = String(e && e.parameter && e.parameter.ticket || '');
   if (ticket) {
     const cache = CacheService.getScriptCache();
@@ -69,25 +77,47 @@ function loginStart(username, password) {
   if (!user.email) throw new Error('This account has no recovery email. Ask THE ARCHITECT to update it.');
   const otpSeed = Utilities.getUuid().replace(/-/g, '').slice(0, 8);
   const otp = String(parseInt(otpSeed, 16) % 1000000).padStart(6, '0');
+  cache.remove('otp_attempt_' + username);
   cache.put('otp_' + username, passwordHash_(otp, user.salt), 600);
   MailApp.sendEmail(user.email, 'AGNEE BASE sign-in verification', 'Your AGNEE BASE verification code is ' + otp + '. It expires in 10 minutes. If you did not request this, ignore this email.');
   return {ok:true, message:'Verification code sent to your registered email.'};
 }
 
 function verifyLogin(username, code) {
+  const token = createSessionFromOtp_(username, code);
+  const ticket = Utilities.getUuid().replace(/-/g, '');
+  CacheService.getScriptCache().put('portal_ticket_' + ticket, JSON.stringify({token:token}), 60);
+  return {ok:true, redirect:ScriptApp.getService().getUrl() + '?ticket=' + ticket};
+}
+
+/** Used only by the origin-locked hosted portal bridge. Token is returned by postMessage, never placed in a URL. */
+function bridgeVerifyLogin(username, code) {
+  const token = createSessionFromOtp_(username, code);
+  return {ok:true, token:token, actor:requireSession_(token)};
+}
+
+function createSessionFromOtp_(username, code) {
   username = cleanUsername_(username);
   const user = getUserRecord_(username);
   const cache = CacheService.getScriptCache();
+  const attemptKey = 'otp_attempt_' + username;
+  const attempts = Number(cache.get(attemptKey) || 0);
+  if (attempts >= 5) {
+    cache.remove('otp_' + username);
+    throw new Error('Too many verification attempts. Request a new code.');
+  }
   const saved = cache.get('otp_' + username);
-  if (!user || !saved || !safeEqual_(passwordHash_(String(code || ''), user.salt), saved)) throw new Error('Invalid or expired verification code.');
+  if (!user || !saved || !safeEqual_(passwordHash_(String(code || ''), user.salt), saved)) {
+    cache.put(attemptKey, String(attempts + 1), 600);
+    throw new Error('Invalid or expired verification code.');
+  }
   cache.remove('otp_' + username);
+  cache.remove(attemptKey);
   cache.remove('login_attempt_' + username);
   const token = Utilities.getUuid() + Utilities.getUuid();
   cache.put('session_' + token, JSON.stringify({username:username, role:user.role}), 21600);
-  const ticket = Utilities.getUuid().replace(/-/g, '');
-  cache.put('portal_ticket_' + ticket, JSON.stringify({token:token}), 60);
   audit_(username, 'LOGIN', '', 'Email verification completed');
-  return {ok:true, redirect:ScriptApp.getService().getUrl() + '?ticket=' + ticket};
+  return token;
 }
 
 function getDashboard(token) {
@@ -133,27 +163,32 @@ function submitChange(token, summary, proposedJson) {
 function decideChange(token, id, decision, note) {
   const actor = requireSession_(token);
   if (actor.role !== 'superadmin' || actor.username !== PROP.getProperty('BASE_SUPERADMIN')) throw new Error('Only THE ARCHITECT can decide requests.');
-  const sheet = getBaseSpreadsheet_().getSheetByName('Requests');
-  const values = sheet.getDataRange().getValues();
-  const index = values.findIndex((r,i) => i > 0 && String(r[0]) === String(id));
-  if (index < 1) throw new Error('Request not found.');
-  const row = values[index];
-  if (row[5] !== 'PENDING') throw new Error('This request has already been decided.');
-  decision = String(decision || '').toUpperCase();
-  if (decision === 'REJECT') {
-    sheet.getRange(index+1,6,1,5).setValues([['REJECTED',new Date(),actor.username,'',String(note || 'Rejected by THE ARCHITECT')]]);
-    audit_(actor.username, 'CHANGE_REJECTED', id, String(note || ''));
-    return {ok:true,status:'REJECTED'};
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = getBaseSpreadsheet_().getSheetByName('Requests');
+    const values = sheet.getDataRange().getValues();
+    const index = values.findIndex((r,i) => i > 0 && String(r[0]) === String(id));
+    if (index < 1) throw new Error('Request not found.');
+    const row = values[index];
+    if (row[5] !== 'PENDING') throw new Error('This request has already been decided.');
+    decision = String(decision || '').toUpperCase();
+    if (decision === 'REJECT') {
+      sheet.getRange(index+1,6,1,5).setValues([['REJECTED',new Date(),actor.username,'',String(note || 'Rejected by THE ARCHITECT')]]);
+      audit_(actor.username, 'CHANGE_REJECTED', id, String(note || ''));
+      return {ok:true,status:'REJECTED'};
+    }
+    if (decision !== 'APPROVE') throw new Error('Unknown decision.');
+    let payload;
+    try { payload = JSON.parse(String(row[4] || '')); } catch(e) { throw new Error('This request has no valid website-content JSON.'); }
+    const dispatchResult = createWebsitePullRequest_(id, String(row[3]), payload);
+    sheet.getRange(index+1,6,1,5).setValues([['APPROVED — PR REQUESTED',new Date(),actor.username,'',String(note || 'Approved by THE ARCHITECT. GitHub Actions will open a PR; the Architect must review and merge it.') ]]);
+    audit_(actor.username, 'CHANGE_APPROVED_PR_DISPATCHED', id, dispatchResult);
+    return {ok:true,status:'APPROVED — PR REQUESTED',prUrl:''};
+  } finally {
+    lock.releaseLock();
   }
-  if (decision !== 'APPROVE') throw new Error('Unknown decision.');
-  let payload;
-  try { payload = JSON.parse(String(row[4] || '')); } catch(e) { throw new Error('This request has no valid website-content JSON.'); }
-  const dispatchResult = createWebsitePullRequest_(id, String(row[3]), payload);
-  sheet.getRange(index+1,6,1,5).setValues([['APPROVED — PR REQUESTED',new Date(),actor.username,'',String(note || 'Approved by THE ARCHITECT. GitHub Actions will open a PR; the Architect must review and merge it.')]]);
-  audit_(actor.username, 'CHANGE_APPROVED_PR_DISPATCHED', id, dispatchResult);
-  return {ok:true,status:'APPROVED — PR REQUESTED',prUrl:''};
 }
-
 function createAdmin(token, username, email, temporaryPassword) {
   const actor = requireSession_(token);
   if (actor.role !== 'superadmin' || actor.username !== PROP.getProperty('BASE_SUPERADMIN')) throw new Error('Only THE ARCHITECT can create administrators.');

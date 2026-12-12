@@ -48,3 +48,32 @@ The shared login and role-based routing are implemented in the Apps Script porta
 The public website's `admin.html` still needs the deployed Apps Script Web App URL added as its single Admin Portal destination. Do not invent or guess that URL: copy it from the Apps Script deployment and configure it in the website admin page before announcing the new login entry point.
 
 The CMS-originated pull-request workflow and the private approval dashboard are not yet unified. The CMS workflow currently opens its own GitHub PRs. A later integration must make those CMS PRs visible to the Super Admin approval workflow and ensure they cannot bypass the chosen approval gate. Do not claim that CMS changes are already routed through the private dashboard.
+
+
+## Hosted AGNEE BASE workspace (GitHub Pages front end)
+
+The premium hosted workspace is served from `/admin/` on GitHub Pages. The Apps Script project remains the private backend and authentication service. The hosted page communicates with it through a hidden, origin-locked HTMLService bridge; it does not put session tokens in URL parameters and does not expose Script Properties to the browser.
+
+### One-time update to the existing AGNEE BASE Apps Script project
+
+1. Open the **existing AGNEE BASE standalone Apps Script project**. Do not use or alter the SYMPHYSIS'26 registration project.
+2. Replace its `Code.gs` with the updated `apps-script-base/Code.gs` from this branch.
+3. Add a new HTML file named exactly `Bridge` and paste `apps-script-base/Bridge.html`.
+4. Keep the existing Script Properties, approval spreadsheet, user properties, bootstrap state and GitHub token. Do not initialize BASE again if it has already been initialized.
+5. Save, then open **Deploy → Manage deployments → Edit** the existing web app deployment. Select **New version** and deploy with the same execution/access settings as the current BASE deployment.
+6. Keep the deployment URL unchanged. The hosted page currently points to the existing AGNEE BASE web app URL. If the deployment URL changes, update the `SCRIPT` constant in `admin/index.html` before publishing.
+7. After the GitHub Pages branch is published, open `https://agneesportsvims26.github.io/agnee-sports-club/admin/` and test with a non-sensitive account. The Apps Script bridge is intentionally invisible; the user-facing interface is hosted on GitHub Pages.
+
+### Security and current integration boundary
+
+- The bridge accepts messages only from `https://agneesportsvims26.github.io`, checks the parent window, and exposes an explicit allowlist of backend functions. Do not widen this allowlist casually.
+- Session tokens are held in page memory and passed through the origin-locked bridge. They are not written to local storage or placed in the page URL. Closing the tab clears the local token; the server session still expires after six hours.
+- OTP verification is limited to five incorrect attempts per issued code.
+- The Standard Admin view does not display Architect-only approval, account-management or audit controls. Server-side role checks remain authoritative.
+- Pages CMS still uses its own GitHub authorization. Its pull requests are not yet listed inside the BASE approval chamber; the GitHub branch-protection review remains the gate for those CMS changes. Direct proposals submitted in the BASE approval chamber are recorded in the private approval spreadsheet and dispatched to the existing BASE GitHub Actions workflow after Architect approval.
+- This branch is a release candidate. Do not merge it or switch the live admin route until the Bridge file has been added to the existing Apps Script project, the web app has been redeployed, and login/OTP/role-routing/approval tests pass.
+
+
+### GitHub Actions setting
+
+Before using the BASE approval dispatch, open the repository's **Settings → Actions → General → Workflow permissions** and ensure workflows have the required read/write permissions. Also enable **Allow GitHub Actions to create and approve pull requests** if that option is available. Keep the `main` branch protection/ruleset enabled and require the Architect's human review before merge. Do not give Standard Admins permission to bypass those rules.
